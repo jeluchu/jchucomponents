@@ -67,5 +67,6 @@ include(
         ":jchucomponents-supabase",
         "app",
         ":samples:web",
-        ":samples:compose"
+        ":samples:compose",
+        ":samples:androidApp"
 )

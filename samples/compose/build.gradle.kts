@@ -1,10 +1,22 @@
 plugins {
     alias(libs.plugins.jetbrains.kotlin.multiplatform)
+    alias(libs.plugins.android.kmp.library)
     alias(libs.plugins.compose.multiplatform)
     alias(libs.plugins.compose.compiler)
 }
 
 kotlin {
+    android {
+        namespace = "com.jeluchu.catalog.compose"
+        compileSdk {
+            version =
+                release(libs.versions.android.compile.sdk.get().toInt()) {
+                    minorApiLevel = libs.versions.android.compile.minor.api.get().toInt()
+                }
+        }
+        minSdk = libs.versions.android.min.sdk.get().toInt()
+    }
+
     listOf(iosArm64(), iosSimulatorArm64()).forEach { target ->
         target.binaries.framework {
             baseName = "CatalogApp"
