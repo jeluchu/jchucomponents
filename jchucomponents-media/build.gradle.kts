@@ -36,6 +36,9 @@ kotlin {
             api(compose.runtime)
             implementation(compose.ui)
             implementation(compose.foundation)
+            implementation(compose.animation)
+            implementation(libs.compose.material3.expressive)
+            implementation(compose.materialIconsExtended)
             implementation(libs.org.jetbrains.kotlinx.kotlinx.coroutines.core)
         }
 

@@ -14,6 +14,7 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -123,23 +124,32 @@ actual fun rememberJchuMediaPlayer(
 }
 
 @Composable
-actual fun JchuVideoPlayer(
+internal actual fun JchuVideoSurface(
     player: JchuMediaPlayer,
     modifier: Modifier,
-    showControls: Boolean
+    scale: JchuVideoScale,
+    showNativeControls: Boolean
 ) {
     val exoPlayer = (player as AndroidJchuMediaPlayer).exoPlayer
+    val resizeMode =
+        when (scale) {
+            JchuVideoScale.Fit -> AspectRatioFrameLayout.RESIZE_MODE_FIT
+            JchuVideoScale.Crop -> AspectRatioFrameLayout.RESIZE_MODE_ZOOM
+            JchuVideoScale.Fill -> AspectRatioFrameLayout.RESIZE_MODE_FILL
+        }
     AndroidView(
         modifier = modifier.background(Color.Black),
         factory = { context ->
             PlayerView(context).apply {
                 this.player = exoPlayer
-                useController = showControls
+                useController = showNativeControls
+                this.resizeMode = resizeMode
             }
         },
         update = {
             it.player = exoPlayer
-            it.useController = showControls
+            it.useController = showNativeControls
+            it.resizeMode = resizeMode
         }
     )
 }

@@ -7,7 +7,6 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
 
 /** Where a [JchuMediaPlayer] is in its lifecycle. */
 enum class JchuPlaybackState {
@@ -116,14 +115,3 @@ expect fun rememberJchuMediaPlayer(
     autoPlay: Boolean = false,
     loop: Boolean = false
 ): JchuMediaPlayer
-
-/**
- * Shows the video of [player] with the platform's native controls ([showControls]).
- * Does nothing visible for audio-only media.
- */
-@Composable
-expect fun JchuVideoPlayer(
-    player: JchuMediaPlayer,
-    modifier: Modifier = Modifier,
-    showControls: Boolean = true
-)

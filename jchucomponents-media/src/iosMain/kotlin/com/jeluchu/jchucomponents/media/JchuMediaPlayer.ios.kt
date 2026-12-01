@@ -19,6 +19,9 @@ import kotlinx.coroutines.launch
 import platform.AVFAudio.AVAudioSession
 import platform.AVFAudio.AVAudioSessionCategoryPlayback
 import platform.AVFAudio.setActive
+import platform.AVFoundation.AVLayerVideoGravityResize
+import platform.AVFoundation.AVLayerVideoGravityResizeAspect
+import platform.AVFoundation.AVLayerVideoGravityResizeAspectFill
 import platform.AVFoundation.AVPlayer
 import platform.AVFoundation.AVPlayerItem
 import platform.AVFoundation.AVPlayerItemDidPlayToEndTimeNotification
@@ -184,24 +187,34 @@ actual fun rememberJchuMediaPlayer(
 }
 
 @Composable
-actual fun JchuVideoPlayer(
+internal actual fun JchuVideoSurface(
     player: JchuMediaPlayer,
     modifier: Modifier,
-    showControls: Boolean
+    scale: JchuVideoScale,
+    showNativeControls: Boolean
 ) {
     val avPlayer = (player as IosJchuMediaPlayer).avPlayer
+    val gravity =
+        when (scale) {
+            JchuVideoScale.Fit -> AVLayerVideoGravityResizeAspect
+            JchuVideoScale.Crop -> AVLayerVideoGravityResizeAspectFill
+            JchuVideoScale.Fill -> AVLayerVideoGravityResize
+        }
     UIKitViewController(
         factory = {
             AVPlayerViewController().also {
                 it.player = avPlayer
-                it.showsPlaybackControls = showControls
+                it.showsPlaybackControls = showNativeControls
+                it.videoGravity = gravity
             }
         },
         modifier = modifier.background(Color.Black),
         update = {
             it.player = avPlayer
-            it.showsPlaybackControls = showControls
+            it.showsPlaybackControls = showNativeControls
+            it.videoGravity = gravity
         },
-        properties = UIKitInteropProperties(isInteractive = true, isNativeAccessibilityEnabled = true)
+        // With custom controls the Compose layer on top has to receive the touches.
+        properties = UIKitInteropProperties(isInteractive = showNativeControls, isNativeAccessibilityEnabled = true)
     )
 }
