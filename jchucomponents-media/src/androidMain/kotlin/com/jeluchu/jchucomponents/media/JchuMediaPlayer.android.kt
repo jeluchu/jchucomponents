@@ -153,7 +153,9 @@ internal class AndroidJchuMediaPlayer(
     override fun previous() = exoPlayer.seekToPrevious()
 
     override fun seekToItem(index: Int) {
-        if (index in items.indices) exoPlayer.seekTo(index, 0L)
+        if (index !in items.indices) return
+        exoPlayer.seekTo(index, 0L)
+        exoPlayer.play()
     }
 
     override fun release() {
@@ -257,3 +259,13 @@ internal actual fun JchuVideoSurface(
 }
 
 internal actual val unsupportedExtensions: Set<String> = commonUnsupportedExtensions
+
+/**
+ * Creates a [JchuMediaPlayer] outside of a composition, for example inside a ViewModel that lives longer than any screen.
+ * Call [JchuMediaPlayer.release] when you are done with it. Inside composables prefer [rememberJchuMediaPlayer].
+ */
+@androidx.annotation.OptIn(UnstableApi::class)
+fun createJchuMediaPlayer(
+    context: Context,
+    config: JchuMediaPlayerConfig = JchuMediaPlayerConfig()
+): JchuMediaPlayer = AndroidJchuMediaPlayer(context, config)
