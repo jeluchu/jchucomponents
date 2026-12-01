@@ -2,8 +2,6 @@ package com.jeluchu.jchucomponents.media
 
 import androidx.compose.foundation.background
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -28,6 +26,7 @@ import platform.AVFoundation.AVPlayerItemDidPlayToEndTimeNotification
 import platform.AVFoundation.AVPlayerItemStatusFailed
 import platform.AVFoundation.AVPlayerTimeControlStatusPlaying
 import platform.AVFoundation.AVPlayerTimeControlStatusWaitingToPlayAtSpecifiedRate
+import platform.AVFoundation.AVURLAsset
 import platform.AVFoundation.currentItem
 import platform.AVFoundation.currentTime
 import platform.AVFoundation.defaultRate
@@ -48,17 +47,25 @@ import platform.Foundation.NSURL
 
 private const val POSITION_TICK_MS = 250L
 
-internal class IosJchuMediaPlayer : JchuMediaPlayer() {
+/** Past this position, [JchuMediaPlayer.previous] restarts the item instead of going to the previous one. */
+private const val RESTART_THRESHOLD_MS = 3_000L
+
+internal class IosJchuMediaPlayer(
+    private val config: JchuMediaPlayerConfig
+) : JchuMediaPlayer() {
     internal val avPlayer = AVPlayer()
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var endObserver: Any? = null
     private var hasEnded = false
+    private var items: List<JchuMediaItem> = emptyList()
 
     init {
-        // Without this, audio is muted by the silent switch and stops when the app is not in the foreground.
-        AVAudioSession.sharedInstance().apply {
-            setCategory(AVAudioSessionCategoryPlayback, error = null)
-            setActive(true, error = null)
+        if (config.handleAudioFocus) {
+            // Without this, audio is muted by the silent switch and stops when the app is not in the foreground.
+            AVAudioSession.sharedInstance().apply {
+                setCategory(AVAudioSessionCategoryPlayback, error = null)
+                setActive(true, error = null)
+            }
         }
         scope.launch {
             while (true) {
@@ -71,7 +78,7 @@ internal class IosJchuMediaPlayer : JchuMediaPlayer() {
     private fun refresh() {
         val item = avPlayer.currentItem
         if (item == null) {
-            state = JchuPlaybackState.Idle
+            if (items.isEmpty()) state = JchuPlaybackState.Idle
             isPlaying = false
             return
         }
@@ -96,38 +103,81 @@ internal class IosJchuMediaPlayer : JchuMediaPlayer() {
 
     private fun seconds(time: kotlinx.cinterop.CValue<platform.CoreMedia.CMTime>): Double = CMTimeGetSeconds(time)
 
-    override fun setSource(url: String?) {
+    override fun setPlaylist(
+        items: List<JchuMediaItem>,
+        startIndex: Int
+    ) {
+        this.items = items
         error = null
-        hasEnded = false
-        positionMs = 0L
-        durationMs = 0L
-        removeEndObserver()
-        if (url == null) {
+        itemCount = items.size
+        if (items.isEmpty()) {
+            removeEndObserver()
             avPlayer.pause()
             avPlayer.replaceCurrentItemWithPlayerItem(null)
+            currentIndex = 0
+            currentItem = null
+            positionMs = 0L
+            durationMs = 0L
             state = JchuPlaybackState.Idle
             return
         }
-        val nsUrl = NSURL.URLWithString(url)?.takeIf { it.scheme != null } ?: NSURL.fileURLWithPath(url)
-        val item = AVPlayerItem(uRL = nsUrl)
+        load(startIndex.coerceIn(0, items.lastIndex))
+    }
+
+    /** Prepares the item at [index] and leaves it paused. */
+    private fun load(index: Int) {
+        val item = items[index]
+        removeEndObserver()
+        hasEnded = false
+        error = null
+        positionMs = 0L
+        durationMs = 0L
+        currentIndex = index
+        currentItem = item
+        val url = NSURL.URLWithString(item.url)?.takeIf { it.scheme != null } ?: NSURL.fileURLWithPath(item.url)
+        val asset =
+            if (config.httpHeaders.isEmpty()) {
+                AVURLAsset(uRL = url, options = null)
+            } else {
+                // Documented by Apple in practice only; the key is the one every iOS player library uses for custom headers.
+                AVURLAsset(uRL = url, options = mapOf<Any?, Any?>("AVURLAssetHTTPHeaderFieldsKey" to config.httpHeaders))
+            }
+        val playerItem = AVPlayerItem(asset = asset)
         endObserver =
             NSNotificationCenter.defaultCenter.addObserverForName(
                 name = AVPlayerItemDidPlayToEndTimeNotification,
-                `object` = item,
+                `object` = playerItem,
                 queue = NSOperationQueue.mainQueue
-            ) {
-                if (isLooping) {
-                    seekTo(0L)
-                    play()
-                } else {
-                    hasEnded = true
-                    isPlaying = false
-                    positionMs = durationMs
-                    state = JchuPlaybackState.Ended
-                }
-            }
-        avPlayer.replaceCurrentItemWithPlayerItem(item)
+            ) { onItemEnded() }
+        avPlayer.replaceCurrentItemWithPlayerItem(playerItem)
         state = JchuPlaybackState.Buffering
+    }
+
+    private fun onItemEnded() {
+        when {
+            repeatMode == JchuRepeatMode.One -> {
+                seekTo(0L)
+                play()
+            }
+            currentIndex < items.lastIndex -> {
+                load(currentIndex + 1)
+                play()
+            }
+            repeatMode == JchuRepeatMode.All && items.size > 1 -> {
+                load(0)
+                play()
+            }
+            repeatMode == JchuRepeatMode.All -> {
+                seekTo(0L)
+                play()
+            }
+            else -> {
+                hasEnded = true
+                isPlaying = false
+                positionMs = durationMs
+                state = JchuPlaybackState.Ended
+            }
+        }
     }
 
     override fun play() {
@@ -144,6 +194,36 @@ internal class IosJchuMediaPlayer : JchuMediaPlayer() {
         hasEnded = false
         avPlayer.seekToTime(CMTimeMakeWithSeconds(positionMs.coerceAtLeast(0L) / 1000.0, 1000))
         this.positionMs = positionMs.coerceAtLeast(0L)
+    }
+
+    override fun next() {
+        if (items.isEmpty()) return
+        val target =
+            when {
+                currentIndex < items.lastIndex -> currentIndex + 1
+                repeatMode == JchuRepeatMode.All -> 0
+                else -> return
+            }
+        val wasPlaying = isPlaying || hasEnded
+        load(target)
+        if (wasPlaying) play()
+    }
+
+    override fun previous() {
+        if (items.isEmpty()) return
+        if (positionMs > RESTART_THRESHOLD_MS || (currentIndex == 0 && repeatMode != JchuRepeatMode.All)) {
+            seekTo(0L)
+            return
+        }
+        val wasPlaying = isPlaying || hasEnded
+        load(if (currentIndex > 0) currentIndex - 1 else items.lastIndex)
+        if (wasPlaying) play()
+    }
+
+    override fun seekToItem(index: Int) {
+        if (index !in items.indices) return
+        load(index)
+        play()
     }
 
     override fun release() {
@@ -167,24 +247,11 @@ internal class IosJchuMediaPlayer : JchuMediaPlayer() {
         if (isPlaying) avPlayer.rate = value
     }
 
-    override fun applyLooping(value: Boolean) = Unit
+    override fun applyRepeatMode(mode: JchuRepeatMode) = Unit
 }
 
 @Composable
-actual fun rememberJchuMediaPlayer(
-    url: String?,
-    autoPlay: Boolean,
-    loop: Boolean
-): JchuMediaPlayer {
-    val player = remember { IosJchuMediaPlayer() }
-    DisposableEffect(player) { onDispose { player.release() } }
-    LaunchedEffect(player, loop) { player.isLooping = loop }
-    LaunchedEffect(player, url) {
-        player.setSource(url)
-        if (url != null && autoPlay) player.play()
-    }
-    return player
-}
+internal actual fun rememberPlatformMediaPlayer(config: JchuMediaPlayerConfig): JchuMediaPlayer = remember(config) { IosJchuMediaPlayer(config) }
 
 @Composable
 internal actual fun JchuVideoSurface(
@@ -218,3 +285,5 @@ internal actual fun JchuVideoSurface(
         properties = UIKitInteropProperties(isInteractive = showNativeControls, isNativeAccessibilityEnabled = true)
     )
 }
+
+internal actual val unsupportedExtensions: Set<String> = commonUnsupportedExtensions + setOf("mkv", "webm", "ogg", "oga", "ogv", "opus", "wma", "amr", "mid", "midi")

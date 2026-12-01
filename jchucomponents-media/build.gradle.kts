@@ -43,7 +43,12 @@ kotlin {
         }
 
         androidMain.dependencies {
+            implementation(libs.androidx.core.core.ktx)
+            // HLS, DASH and Smooth Streaming: without these modules Media3 only plays plain files.
             implementation(libs.androidx.media3.exoplayer)
+            implementation(libs.androidx.media3.exoplayer.hls)
+            implementation(libs.androidx.media3.exoplayer.dash)
+            implementation(libs.androidx.media3.exoplayer.smoothstreaming)
             implementation(libs.androidx.media3.ui)
         }
 

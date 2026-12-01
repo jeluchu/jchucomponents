@@ -21,7 +21,11 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Forward10
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.Repeat
+import androidx.compose.material.icons.rounded.RepeatOne
 import androidx.compose.material.icons.rounded.Replay10
+import androidx.compose.material.icons.rounded.SkipNext
+import androidx.compose.material.icons.rounded.SkipPrevious
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledIconToggleButton
 import androidx.compose.material3.FilledTonalButton
@@ -95,6 +99,14 @@ fun BoxScope.JchuPlayerControls(
                     horizontalArrangement = Arrangement.spacedBy(20.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
+                    if (player.itemCount > 1) {
+                        IconButton(onClick = {
+                            interactions++
+                            player.previous()
+                        }, enabled = player.hasPrevious || player.positionMs > 0L) {
+                            Icon(Icons.Rounded.SkipPrevious, contentDescription = "Previous", tint = Color.White, modifier = Modifier.size(32.dp))
+                        }
+                    }
                     IconButton(onClick = {
                         interactions++
                         player.seekTo(player.positionMs - SKIP_MS)
@@ -104,6 +116,23 @@ fun BoxScope.JchuPlayerControls(
                         interactions++
                         player.seekTo((player.positionMs + SKIP_MS).coerceAtMost(player.durationMs.takeIf { it > 0 } ?: Long.MAX_VALUE))
                     }) { Icon(Icons.Rounded.Forward10, contentDescription = "Forward 10 seconds", tint = Color.White, modifier = Modifier.size(32.dp)) }
+                    if (player.itemCount > 1) {
+                        IconButton(onClick = {
+                            interactions++
+                            player.next()
+                        }, enabled = player.hasNext) {
+                            Icon(Icons.Rounded.SkipNext, contentDescription = "Next", tint = Color.White, modifier = Modifier.size(32.dp))
+                        }
+                    }
+                }
+                player.currentItem?.title?.let {
+                    Text(
+                        it,
+                        modifier = Modifier.align(Alignment.TopStart).padding(16.dp),
+                        style = MaterialTheme.typography.titleMedium,
+                        color = Color.White,
+                        maxLines = 1
+                    )
                 }
 
                 Column(modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) {
@@ -151,19 +180,39 @@ fun JchuAudioPlayerBar(
 ) {
     Surface(modifier = modifier, shape = MaterialTheme.shapes.extraLarge, color = MaterialTheme.colorScheme.surfaceContainerHigh) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                JchuPlayPauseButton(player, containerColor = MaterialTheme.colorScheme.primary, contentColor = MaterialTheme.colorScheme.onPrimary)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Column(modifier = Modifier.weight(1f)) {
-                    title?.let { Text(it, style = MaterialTheme.typography.titleMedium, maxLines = 1) }
+                    (player.currentItem?.title ?: title)?.let { Text(it, style = MaterialTheme.typography.titleMedium, maxLines = 1) }
+                    player.currentItem?.artist?.let {
+                        Text(it, style = MaterialTheme.typography.bodySmall, maxLines = 1, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                     Text(
                         "${formatMillis(player.positionMs)} / ${formatMillis(player.durationMs)}",
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
+                JchuRepeatButton(player)
                 JchuSpeedButton(player, tonal = true)
             }
             JchuSeekBar(player)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                if (player.itemCount > 1) {
+                    IconButton(onClick = { player.previous() }, enabled = player.hasPrevious || player.positionMs > 0L) {
+                        Icon(Icons.Rounded.SkipPrevious, contentDescription = "Previous", modifier = Modifier.size(32.dp))
+                    }
+                }
+                JchuPlayPauseButton(player, containerColor = MaterialTheme.colorScheme.primary, contentColor = MaterialTheme.colorScheme.onPrimary)
+                if (player.itemCount > 1) {
+                    IconButton(onClick = { player.next() }, enabled = player.hasNext) {
+                        Icon(Icons.Rounded.SkipNext, contentDescription = "Next", modifier = Modifier.size(32.dp))
+                    }
+                }
+            }
         }
     }
 }
@@ -235,6 +284,32 @@ fun JchuSeekBar(
                 inactiveTrackColor = contentColor.copy(alpha = 0.3f)
             )
     )
+}
+
+/** Button that cycles [JchuMediaPlayer.repeatMode] through off, repeat one and repeat all. */
+@Composable
+fun JchuRepeatButton(
+    player: JchuMediaPlayer,
+    modifier: Modifier = Modifier
+) {
+    val active = player.repeatMode != JchuRepeatMode.Off
+    IconButton(
+        onClick = {
+            player.repeatMode =
+                when (player.repeatMode) {
+                    JchuRepeatMode.Off -> JchuRepeatMode.All
+                    JchuRepeatMode.All -> JchuRepeatMode.One
+                    JchuRepeatMode.One -> JchuRepeatMode.Off
+                }
+        },
+        modifier = modifier
+    ) {
+        Icon(
+            imageVector = if (player.repeatMode == JchuRepeatMode.One) Icons.Rounded.RepeatOne else Icons.Rounded.Repeat,
+            contentDescription = "Repeat ${player.repeatMode.name}",
+            tint = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
 }
 
 /** Button that cycles the playback speed through 1x, 1.5x, 2x and 0.5x. */
