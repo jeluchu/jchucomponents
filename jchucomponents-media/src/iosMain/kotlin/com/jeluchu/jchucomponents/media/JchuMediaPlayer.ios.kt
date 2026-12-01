@@ -119,6 +119,7 @@ internal class IosJchuMediaPlayer : JchuMediaPlayer() {
                 } else {
                     hasEnded = true
                     isPlaying = false
+                    positionMs = durationMs
                     state = JchuPlaybackState.Ended
                 }
             }

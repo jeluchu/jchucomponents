@@ -91,6 +91,7 @@ internal class AndroidJchuMediaPlayer(
                 Player.STATE_ENDED -> JchuPlaybackState.Ended
                 else -> if (exoPlayer.mediaItemCount == 0) JchuPlaybackState.Idle else state
             }
+        if (playbackState == Player.STATE_ENDED) positionMs = exoPlayer.duration.takeIf { it >= 0L } ?: positionMs
         if (playbackState == Player.STATE_READY) durationMs = exoPlayer.duration.takeIf { it >= 0L } ?: 0L
     }
 
