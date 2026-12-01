@@ -11,3 +11,10 @@ actual fun ImageBitmap.toPngBytesOrNull(): ByteArray? =
             if (asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, out)) out.toByteArray() else null
         }
     }.getOrNull()
+
+actual fun ImageBitmap.toJpegBytesOrNull(quality: Int): ByteArray? =
+    runCatching {
+        ByteArrayOutputStream().use { out ->
+            if (asAndroidBitmap().compress(Bitmap.CompressFormat.JPEG, quality.coerceIn(0, 100), out)) out.toByteArray() else null
+        }
+    }.getOrNull()

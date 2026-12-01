@@ -1201,7 +1201,22 @@ public final class com/jeluchu/jchucomponents/ui/foundation/text/MarqueeTextComm
 }
 
 public final class com/jeluchu/jchucomponents/ui/graphics/ImageEncoding_jvmKt {
+	public static final fun toJpegBytesOrNull (Landroidx/compose/ui/graphics/ImageBitmap;I)[B
+	public static synthetic fun toJpegBytesOrNull$default (Landroidx/compose/ui/graphics/ImageBitmap;IILjava/lang/Object;)[B
 	public static final fun toPngBytesOrNull (Landroidx/compose/ui/graphics/ImageBitmap;)[B
+}
+
+public final class com/jeluchu/jchucomponents/ui/graphics/JchuCaptureKt {
+	public static final fun captureable (Landroidx/compose/ui/Modifier;Lcom/jeluchu/jchucomponents/ui/graphics/JchuCaptureState;)Landroidx/compose/ui/Modifier;
+	public static final fun rememberJchuCaptureState (Landroidx/compose/runtime/Composer;I)Lcom/jeluchu/jchucomponents/ui/graphics/JchuCaptureState;
+}
+
+public final class com/jeluchu/jchucomponents/ui/graphics/JchuCaptureState {
+	public static final field $stable I
+	public final fun capture (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun captureToJpegBytes (ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun captureToJpegBytes$default (Lcom/jeluchu/jchucomponents/ui/graphics/JchuCaptureState;ILkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun captureToPngBytes (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
 public final class com/jeluchu/jchucomponents/ui/modifiers/DashedBorderKt {

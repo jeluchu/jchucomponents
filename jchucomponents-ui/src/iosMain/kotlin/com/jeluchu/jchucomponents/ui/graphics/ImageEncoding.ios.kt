@@ -7,3 +7,8 @@ import org.jetbrains.skia.Image
 
 actual fun ImageBitmap.toPngBytesOrNull(): ByteArray? =
     runCatching { Image.makeFromBitmap(asSkiaBitmap()).encodeToData(EncodedImageFormat.PNG)?.bytes }.getOrNull()
+
+actual fun ImageBitmap.toJpegBytesOrNull(quality: Int): ByteArray? =
+    runCatching {
+        Image.makeFromBitmap(asSkiaBitmap()).encodeToData(EncodedImageFormat.JPEG, quality.coerceIn(0, 100))?.bytes
+    }.getOrNull()
