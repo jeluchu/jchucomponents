@@ -21,13 +21,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import com.jeluchu.jchucomponents.media.JchuAudioPlayerBar
+import com.jeluchu.jchucomponents.media.JchuMediaItem
 import com.jeluchu.jchucomponents.media.JchuPlayerControls
 import com.jeluchu.jchucomponents.media.JchuVideoPlayer
 import com.jeluchu.jchucomponents.media.JchuVideoScale
+import com.jeluchu.jchucomponents.media.isMediaFormatLikelySupported
+import com.jeluchu.jchucomponents.media.rememberJchuPictureInPicture
 import com.jeluchu.jchucomponents.media.rememberJchuMediaPlayer
 
 private const val VIDEO_URL = "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
-private const val AUDIO_URL = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
 
 /** The three ways to show a player from `jchucomponents-media`: library controls, your own controls, and an audio bar. */
 @Composable
@@ -69,9 +71,23 @@ fun MediaDemo() {
             }
         )
 
-        // 3. Audio: no surface, just the bar.
-        Text("Audio bar", style = MaterialTheme.typography.titleSmall)
-        val audio = rememberJchuMediaPlayer(url = AUDIO_URL)
-        JchuAudioPlayerBar(audio, title = "SoundHelix Song 1", modifier = Modifier.fillMaxWidth())
+        // 3. Audio playlist: no surface, just the bar with previous, next and repeat.
+        Text("Audio playlist", style = MaterialTheme.typography.titleSmall)
+        val audio =
+            rememberJchuMediaPlayer(
+                items = remember { (1..3).map { JchuMediaItem("https://www.soundhelix.com/examples/mp3/SoundHelix-Song-$it.mp3", "SoundHelix Song $it", "SoundHelix") } }
+            )
+        JchuAudioPlayerBar(audio, modifier = Modifier.fillMaxWidth())
+        Text("Track ${audio.currentIndex + 1} of ${audio.itemCount}", style = MaterialTheme.typography.bodyMedium)
+
+        // 4. Picture-in-picture (Android) and format check.
+        val pip = rememberJchuPictureInPicture()
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            if (pip.isSupported) Button(onClick = { pip.enter() }) { Text("Picture in picture") }
+            Text(
+                ".mkv: ${isMediaFormatLikelySupported("https://x.test/a.mkv")}, .mp4: ${isMediaFormatLikelySupported("https://x.test/a.mp4")}",
+                style = MaterialTheme.typography.bodyMedium
+            )
+        }
     }
 }
