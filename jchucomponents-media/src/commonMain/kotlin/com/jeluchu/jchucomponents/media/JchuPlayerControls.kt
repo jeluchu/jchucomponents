@@ -143,8 +143,8 @@ fun BoxScope.JchuPlayerControls(
                         Modifier
                             .align(Alignment.TopCenter)
                             .fillMaxWidth()
-                            .background(Brush.verticalGradient(listOf(Color.Black.copy(alpha = 0.6f), Color.Transparent)))
-                            .padding(horizontal = 8.dp, vertical = 8.dp),
+                            .background(Brush.verticalGradient(listOf(Color.Black.copy(alpha = 0.7f), Color.Transparent)))
+                            .padding(start = 8.dp, end = 8.dp, top = 8.dp, bottom = 32.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     if (onBack != null) {
@@ -187,24 +187,24 @@ fun BoxScope.JchuPlayerControls(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     if (player.itemCount > 1) {
-                        IconButton(onClick = {
+                        IconButton(colors = overlayIconButtonColors(), onClick = {
                             interactions++
                             player.previous()
                         }, enabled = player.hasPrevious || player.positionMs > 0L) {
                             Icon(Icons.Rounded.SkipPrevious, contentDescription = labels.previous, tint = Color.White, modifier = Modifier.size(32.dp))
                         }
                     }
-                    IconButton(onClick = {
+                    IconButton(colors = overlayIconButtonColors(), onClick = {
                         interactions++
                         player.seekTo(player.positionMs - skipMillis)
                     }) { Icon(skipBackIcon(skipMillis), contentDescription = labels.skipBack, tint = Color.White, modifier = Modifier.size(36.dp)) }
                     JchuPlayPauseButton(player, labels = labels, onClick = { interactions++ })
-                    IconButton(onClick = {
+                    IconButton(colors = overlayIconButtonColors(), onClick = {
                         interactions++
                         player.seekTo((player.positionMs + skipMillis).coerceAtMost(player.durationMs.takeIf { it > 0 } ?: Long.MAX_VALUE))
                     }) { Icon(skipForwardIcon(skipMillis), contentDescription = labels.skipForward, tint = Color.White, modifier = Modifier.size(36.dp)) }
                     if (player.itemCount > 1) {
-                        IconButton(onClick = {
+                        IconButton(colors = overlayIconButtonColors(), onClick = {
                             interactions++
                             player.next()
                         }, enabled = player.hasNext) {
@@ -219,8 +219,8 @@ fun BoxScope.JchuPlayerControls(
                         Modifier
                             .align(Alignment.BottomCenter)
                             .fillMaxWidth()
-                            .background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.6f))))
-                            .padding(horizontal = 16.dp, vertical = 8.dp)
+                            .background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.75f))))
+                            .padding(start = 16.dp, end = 16.dp, top = 40.dp, bottom = 8.dp)
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(formatMillis(player.positionMs), style = MaterialTheme.typography.labelLarge, color = Color.White)
@@ -253,6 +253,15 @@ fun BoxScope.JchuPlayerControls(
         }
     }
 }
+
+@Composable
+private fun overlayIconButtonColors() =
+    IconButtonDefaults.iconButtonColors(
+        containerColor = Color.Black.copy(alpha = 0.4f),
+        contentColor = Color.White,
+        disabledContainerColor = Color.Black.copy(alpha = 0.2f),
+        disabledContentColor = Color.White.copy(alpha = 0.4f)
+    )
 
 private fun skipBackIcon(skipMillis: Long) =
     when (skipMillis) {
