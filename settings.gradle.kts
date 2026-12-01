@@ -65,5 +65,6 @@ include(
         ":jchucomponents-network",
         ":jchucomponents-supabase",
         "app",
-        ":samples:web"
+        ":samples:web",
+        ":samples:compose"
 )
