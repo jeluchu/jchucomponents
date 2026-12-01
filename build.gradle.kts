@@ -52,6 +52,7 @@ dependencies {
     dokka(project(":jchucomponents-ui"))
     dokka(project(":jchucomponents-navigation3"))
     dokka(project(":jchucomponents-pdf"))
+    dokka(project(":jchucomponents-media"))
 }
 
 apiValidation {

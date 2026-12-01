@@ -53,6 +53,7 @@ include(
         ":jchucomponents-bom",
         ":jchucomponents-ui",
         ":jchucomponents-pdf",
+        ":jchucomponents-media",
         ":jchucomponents-navigation3",
         ":jchucomponents-android",
         ":jchucomponents-qr",
