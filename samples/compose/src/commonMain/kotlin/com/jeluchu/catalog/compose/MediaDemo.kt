@@ -40,12 +40,23 @@ fun MediaDemo() {
         // 1. Material 3 Expressive controls from the library, with a selectable scale.
         Text("Library controls (Material 3 Expressive)", style = MaterialTheme.typography.titleSmall)
         var scale by remember { mutableStateOf(JchuVideoScale.Fit) }
+        var expanded by remember { mutableStateOf(false) }
+        val pip = rememberJchuPictureInPicture()
         val video = rememberJchuMediaPlayer(url = VIDEO_URL, loop = true)
         JchuVideoPlayer(
             player = video,
             scale = scale,
-            modifier = Modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(24.dp)),
-            controls = { JchuPlayerControls(video) }
+            modifier = Modifier.fillMaxWidth().aspectRatio(if (expanded) 1f else 16f / 9f).clip(RoundedCornerShape(24.dp)),
+            controls = {
+                JchuPlayerControls(
+                    player = video,
+                    title = "Flower",
+                    onBack = {},
+                    onToggleFullScreen = { expanded = !expanded },
+                    isFullScreen = expanded,
+                    pictureInPicture = pip
+                )
+            }
         )
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             JchuVideoScale.entries.forEach {
@@ -81,7 +92,6 @@ fun MediaDemo() {
         Text("Track ${audio.currentIndex + 1} of ${audio.itemCount}", style = MaterialTheme.typography.bodyMedium)
 
         // 4. Picture-in-picture (Android) and format check.
-        val pip = rememberJchuPictureInPicture()
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             if (pip.isSupported) Button(onClick = { pip.enter() }) { Text("Picture in picture") }
             Text(
