@@ -22,6 +22,7 @@ fun CatalogApp() {
         ) {
             Text("JchuComponents", style = MaterialTheme.typography.headlineMedium)
             CaptureDemo()
+            MediaDemo()
         }
     }
 }

@@ -16,6 +16,7 @@ kotlin {
         commonMain.dependencies {
             implementation(project(":jchucomponents-ui"))
             implementation(project(":jchucomponents-foundation"))
+            implementation(project(":jchucomponents-media"))
             implementation(compose.runtime)
             implementation(compose.foundation)
             implementation(compose.material3)

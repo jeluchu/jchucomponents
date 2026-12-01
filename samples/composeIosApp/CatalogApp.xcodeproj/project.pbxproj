@@ -181,6 +181,7 @@
 					"$(SRCROOT)/../compose/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
 				);
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = CatalogApp/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = JchuCompose;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				MARKETING_VERSION = 1.0;
@@ -207,6 +208,7 @@
 					"$(SRCROOT)/../compose/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
 				);
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = CatalogApp/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = JchuCompose;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				MARKETING_VERSION = 1.0;
