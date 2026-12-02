@@ -25,6 +25,10 @@ expect fun rememberJchuPictureInPicture(): JchuPictureInPicture
 /**
  * While it is in the composition, forces landscape and hides the system bars (Android). On iOS orientation is decided by the
  * host app, so it does nothing there.
+ *
+ * On Android, declare `android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"` on the activity.
+ * Otherwise forcing landscape recreates it: the video starts over, and an edge-to-edge app can be left with black strips
+ * behind the system bars after leaving the screen.
  */
 @Composable
 expect fun JchuLandscapeImmersiveEffect()
