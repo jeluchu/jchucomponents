@@ -12,7 +12,6 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.platform.LocalContext
-import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 
@@ -50,20 +49,15 @@ actual fun JchuLandscapeImmersiveEffect() {
         val controller = window?.let { WindowInsetsControllerCompat(it, it.decorView) }
 
         activity?.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
-        window?.let {
-            WindowCompat.setDecorFitsSystemWindows(it, false)
-            controller?.hide(WindowInsetsCompat.Type.systemBars())
-        }
+        // Only the bars are hidden: changing decorFitsSystemWindows would leave edge-to-edge apps with black bars afterwards.
+        controller?.hide(WindowInsetsCompat.Type.systemBars())
 
         onDispose {
             // When the activity is only being recreated (the rotation we asked for), restoring would rotate back and recreate
             // it again, forever.
             if (activity?.isChangingConfigurations == true) return@onDispose
             activity?.requestedOrientation = originalOrientation
-            window?.let {
-                controller?.show(WindowInsetsCompat.Type.systemBars())
-                WindowCompat.setDecorFitsSystemWindows(it, true)
-            }
+            controller?.show(WindowInsetsCompat.Type.systemBars())
         }
     }
 }
