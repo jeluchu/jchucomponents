@@ -10,6 +10,7 @@ import android.os.Build
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -41,10 +42,12 @@ actual fun rememberJchuPictureInPicture(): JchuPictureInPicture {
 @Composable
 actual fun JchuLandscapeImmersiveEffect() {
     val activity = LocalContext.current.findActivity()
+    // Saved across the activity recreation that rotating causes, so the orientation from before this effect is not lost.
+    val originalOrientation =
+        rememberSaveable { activity?.requestedOrientation ?: ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED }
     DisposableEffect(activity) {
         val window = activity?.window
         val controller = window?.let { WindowInsetsControllerCompat(it, it.decorView) }
-        val originalOrientation = activity?.requestedOrientation
 
         activity?.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
         window?.let {
@@ -53,7 +56,10 @@ actual fun JchuLandscapeImmersiveEffect() {
         }
 
         onDispose {
-            activity?.requestedOrientation = originalOrientation ?: ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+            // When the activity is only being recreated (the rotation we asked for), restoring would rotate back and recreate
+            // it again, forever.
+            if (activity?.isChangingConfigurations == true) return@onDispose
+            activity?.requestedOrientation = originalOrientation
             window?.let {
                 controller?.show(WindowInsetsCompat.Type.systemBars())
                 WindowCompat.setDecorFitsSystemWindows(it, true)
