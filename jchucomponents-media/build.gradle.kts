@@ -26,6 +26,8 @@ kotlin {
         minSdk = libs.versions.android.min.sdk.get().toInt()
         withSourcesJar(publish = true)
         withHostTest {}
+        // Without it the Compose resources (the player icons) are left out of the AAR and the player crashes.
+        androidResources.enable = true
     }
 
     iosArm64()
