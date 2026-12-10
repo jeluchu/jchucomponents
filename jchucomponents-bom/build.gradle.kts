@@ -22,6 +22,7 @@ dependencies {
         api("io.github.jeluchu:jchucomponents-ui:$jchuComponentsVersion")
         api("io.github.jeluchu:jchucomponents-pdf:$jchuComponentsVersion")
         api("io.github.jeluchu:jchucomponents-media:$jchuComponentsVersion")
+        api("io.github.jeluchu:jchucomponents-gallery:$jchuComponentsVersion")
         api("io.github.jeluchu:jchucomponents-pay:$jchuComponentsVersion")
         api("io.github.jeluchu:jchucomponents-prefs:$jchuComponentsVersion")
         api("io.github.jeluchu:jchucomponents-room:$jchuComponentsVersion")

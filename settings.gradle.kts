@@ -54,6 +54,7 @@ include(
         ":jchucomponents-ui",
         ":jchucomponents-pdf",
         ":jchucomponents-media",
+        ":jchucomponents-gallery",
         ":jchucomponents-navigation3",
         ":jchucomponents-android",
         ":jchucomponents-qr",

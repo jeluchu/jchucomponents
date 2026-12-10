@@ -1,0 +1,11 @@
+<resources>
+    <string name="jchu_gallery_title">Galería</string>
+    <string name="jchu_gallery_back">Atrás</string>
+    <string name="jchu_gallery_share">Compartir</string>
+    <string name="jchu_gallery_save">Guardar</string>
+    <string name="jchu_gallery_saved">Guardado en tu galería</string>
+    <string name="jchu_gallery_save_error">No se pudo guardar el archivo</string>
+    <string name="jchu_gallery_share_error">No se pudo compartir el archivo</string>
+    <string name="jchu_gallery_load_error">No se pudo cargar la imagen</string>
+    <string name="jchu_gallery_empty">Todavía no hay nada que ver</string>
+</resources>

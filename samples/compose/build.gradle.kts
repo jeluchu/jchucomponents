@@ -29,6 +29,7 @@ kotlin {
             implementation(project(":jchucomponents-ui"))
             implementation(project(":jchucomponents-foundation"))
             implementation(project(":jchucomponents-media"))
+            implementation(project(":jchucomponents-gallery"))
             implementation(compose.runtime)
             implementation(compose.foundation)
             implementation(compose.material3)
