@@ -1,5 +1,7 @@
 package com.jeluchu.jchucomponents.media
 
+import com.jeluchu.jchucomponents.ui.composables.systembars.JchuSystemBarsStyle
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -101,6 +103,8 @@ fun JchuVideoScreen(
     val back = { if (isLandscape) isLandscape = false else onBack() }
     VideoBackHandler(onBack = back)
     if (isLandscape) JchuLandscapeImmersiveEffect()
+
+    JchuSystemBarsStyle(darkBackground = colors.background.takeOrElse { Color.Black }.luminance() < 0.5f)
 
     Box(modifier = modifier.fillMaxSize().background(colors.background.takeOrElse { Color.Black })) {
         JchuVideoPlayer(

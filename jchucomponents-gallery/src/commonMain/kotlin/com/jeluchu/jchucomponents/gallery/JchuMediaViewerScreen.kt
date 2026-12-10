@@ -2,6 +2,8 @@
 
 package com.jeluchu.jchucomponents.gallery
 
+import com.jeluchu.jchucomponents.ui.composables.systembars.JchuSystemBarsStyle
+import androidx.compose.ui.graphics.luminance
 import com.jeluchu.jchucomponents.ui.composables.features.JchuFeature
 import com.jeluchu.jchucomponents.ui.composables.features.JchuFeatureState
 import androidx.compose.animation.AnimatedVisibility
@@ -139,6 +141,8 @@ fun JchuMediaViewerScreen(
             }
         }
     }
+
+    JchuSystemBarsStyle(darkBackground = colors.background.luminance() < 0.5f)
 
     Box(modifier = modifier.fillMaxSize().background(colors.background)) {
         HorizontalPager(state = pagerState, modifier = Modifier.fillMaxSize()) { page ->

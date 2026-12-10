@@ -1,5 +1,7 @@
 package com.jeluchu.jchucomponents.pdf
 
+import com.jeluchu.jchucomponents.ui.composables.systembars.JchuSystemBarsStyle
+import androidx.compose.ui.graphics.luminance
 import com.jeluchu.jchucomponents.ui.composables.features.JchuFeature
 import com.jeluchu.jchucomponents.ui.composables.features.JchuFeatureState
 import androidx.compose.foundation.background
@@ -170,6 +172,8 @@ private fun JchuPdfDocumentContent(
                 content = button,
             )
         }
+
+    JchuSystemBarsStyle(darkBackground = colors.background.luminance() < 0.5f)
 
     Box(
         modifier = Modifier

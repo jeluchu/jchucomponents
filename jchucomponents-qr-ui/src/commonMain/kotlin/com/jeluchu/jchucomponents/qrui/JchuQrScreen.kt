@@ -2,6 +2,8 @@
 
 package com.jeluchu.jchucomponents.qrui
 
+import com.jeluchu.jchucomponents.ui.composables.systembars.JchuSystemBarsStyle
+import androidx.compose.ui.graphics.luminance
 import com.jeluchu.jchucomponents.ui.composables.features.JchuFeature
 import com.jeluchu.jchucomponents.ui.composables.features.JchuFeatureState
 import androidx.compose.ui.graphics.takeOrElse
@@ -194,6 +196,8 @@ fun JchuQrScreen(
         }
         footer()
     }
+
+    JchuSystemBarsStyle(darkBackground = colors.topBarContainer.takeOrElse { colors.container }.takeOrElse { MaterialTheme.colorScheme.background }.luminance() < 0.5f)
 
     Scaffold(
         modifier = modifier,
