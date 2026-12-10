@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -36,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.jeluchu.jchucomponents.ui.resources.Res
 import com.jeluchu.jchucomponents.ui.resources.about_mascot_jeluchu
+import com.jeluchu.jchucomponents.ui.resources.ic_deco_filled_arrow_right
 import org.jetbrains.compose.resources.painterResource
 
 /** A social network of [JchuAboutSocialRow]. [name] is what screen readers say. */
@@ -48,7 +48,10 @@ data class JchuAboutSocial(
 
 private val CardShape = RoundedCornerShape(24.dp)
 private val LogoShape = RoundedCornerShape(17.dp)
-private val RowShape = RoundedCornerShape(16.dp)
+private val RowShape = RoundedCornerShape(12.dp)
+private val SocialShape = RoundedCornerShape(18.dp)
+private val SocialSpacing = 10.dp
+private const val SOCIALS_PER_LINE = 5
 
 /**
  * Header of the apps: logo, version, author and build, a description and the mascot over the bottom end corner.
@@ -194,14 +197,19 @@ fun JchuAboutSection(
     }
 }
 
-/** A pressable row: email, website, privacy policy, FAQ… */
+/**
+ * A pressable row: email, website, privacy policy, FAQ…
+ *
+ * @param trailingIcon Arrow at the end; `null` leaves the row without it.
+ */
 @Composable
 fun JchuAboutLinkRow(
     title: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     detail: String? = null,
-    icon: Painter? = null
+    icon: Painter? = null,
+    trailingIcon: Painter? = painterResource(Res.drawable.ic_deco_filled_arrow_right),
 ) {
     val colors = LocalAboutColors.current
     Row(
@@ -212,43 +220,53 @@ fun JchuAboutLinkRow(
                 .background(colors.accent.copy(alpha = 0.1f))
                 .clickable(role = Role.Button, onClick = onClick)
                 .heightIn(min = 52.dp)
-                .padding(horizontal = 14.dp, vertical = 10.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalAlignment = Alignment.CenterVertically
+                .padding(horizontal = 15.dp, vertical = 10.dp),
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        icon?.let { Icon(it, contentDescription = null, tint = colors.accent, modifier = Modifier.size(22.dp)) }
-        Column {
+        icon?.let { Icon(it, contentDescription = null, tint = colors.accent, modifier = Modifier.size(24.dp)) }
+        Column(Modifier.weight(1f)) {
             Text(title, color = colors.accent, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
             detail?.let {
                 Text(it, color = colors.content.copy(alpha = 0.72f), style = MaterialTheme.typography.bodySmall)
             }
         }
+        trailingIcon?.let { Icon(it, contentDescription = null, tint = colors.accent, modifier = Modifier.size(24.dp)) }
     }
 }
 
-/** Square buttons with the icons of the social networks. */
+/** Square buttons with the icons of the social networks, up to five per line sharing its width. */
 @Composable
 fun JchuAboutSocialRow(
     networks: List<JchuAboutSocial>,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
+    if (networks.isEmpty()) return
     val colors = LocalAboutColors.current
-    FlowRow(
-        modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
-    ) {
-        networks.forEach { network ->
-            Box(
-                modifier =
-                    Modifier
-                        .size(64.dp)
-                        .clip(RoundedCornerShape(20.dp))
-                        .background(colors.accent.copy(alpha = 0.12f))
-                        .clickable(role = Role.Button, onClick = network.onClick),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(network.icon, network.name, tint = colors.accent, modifier = Modifier.size(30.dp))
+    BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
+        val perLine = networks.size.coerceAtMost(SOCIALS_PER_LINE)
+        val side = ((maxWidth - SocialSpacing * (perLine - 1)) / perLine).coerceAtMost(76.dp)
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(SocialSpacing),
+        ) {
+            networks.chunked(SOCIALS_PER_LINE).forEach { line ->
+                Row(horizontalArrangement = Arrangement.spacedBy(SocialSpacing)) {
+                    line.forEach { network ->
+                        Box(
+                            modifier =
+                                Modifier
+                                    .size(side)
+                                    .clip(SocialShape)
+                                    .background(colors.accent.copy(alpha = 0.1f))
+                                    .clickable(role = Role.Button, onClick = network.onClick),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(network.icon, network.name, tint = colors.accent, modifier = Modifier.size(side * 0.55f))
+                        }
+                    }
+                }
             }
         }
     }

@@ -1,4 +1,13 @@
 <resources>
     <string name="jchu_about_title">About the app</string>
     <string name="jchu_about_back">Back</string>
+    <string name="jchu_about_contact">Contact</string>
+    <string name="jchu_about_send_email">Send an email</string>
+    <string name="jchu_about_sponsors">Sponsors</string>
+    <string name="jchu_about_translators">Translations</string>
+    <string name="jchu_about_sources">Sources</string>
+    <string name="jchu_about_legal">Legal</string>
+    <string name="jchu_about_privacy">Privacy policy</string>
+    <string name="jchu_about_terms">Terms of use</string>
+    <string name="jchu_about_licenses">Open source licenses</string>
 </resources>
