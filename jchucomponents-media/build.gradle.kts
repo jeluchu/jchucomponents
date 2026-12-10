@@ -39,6 +39,7 @@ kotlin {
             implementation(compose.animation)
             implementation(libs.compose.material3.expressive)
             implementation(compose.materialIconsExtended)
+            implementation(compose.components.resources)
             implementation(libs.org.jetbrains.kotlinx.kotlinx.coroutines.core)
         }
 
@@ -62,6 +63,10 @@ kotlin {
             }
         }
     }
+}
+
+compose.resources {
+    packageOfResClass = "com.jeluchu.jchucomponents.media.resources"
 }
 
 mavenPublishing {

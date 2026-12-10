@@ -21,7 +21,13 @@ import androidx.compose.ui.unit.dp
 fun CatalogApp() {
     var showGallery by rememberSaveable { mutableStateOf(false) }
 
+    var showPdf by rememberSaveable { mutableStateOf(false) }
+
     MaterialTheme {
+        if (showPdf) {
+            PdfDemoScreen(onBack = { showPdf = false })
+            return@MaterialTheme
+        }
         if (showGallery) {
             GalleryDemoScreen(onBack = { showGallery = false })
             return@MaterialTheme
@@ -34,6 +40,7 @@ fun CatalogApp() {
             CaptureDemo()
             MediaDemo()
             GalleryDemo(onOpen = { showGallery = true })
+            PdfDemo(onOpen = { showPdf = true })
         }
     }
 }

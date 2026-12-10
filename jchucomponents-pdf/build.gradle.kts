@@ -48,7 +48,6 @@ kotlin {
             implementation(project(":jchucomponents-network"))
             implementation(project(":jchucomponents-ui"))
             implementation(compose.foundation)
-            implementation(compose.materialIconsExtended)
             implementation(compose.components.resources)
             implementation(libs.org.jetbrains.kotlinx.kotlinx.coroutines.core)
         }

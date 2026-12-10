@@ -11,31 +11,13 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Forward10
-import androidx.compose.material.icons.rounded.Forward30
-import androidx.compose.material.icons.rounded.Forward5
-import androidx.compose.material.icons.rounded.Fullscreen
-import androidx.compose.material.icons.rounded.FullscreenExit
-import androidx.compose.material.icons.rounded.PictureInPictureAlt
-import androidx.compose.material.icons.rounded.Replay30
-import androidx.compose.material.icons.rounded.Replay5
-import androidx.compose.material.icons.rounded.VolumeOff
-import androidx.compose.material.icons.rounded.VolumeUp
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.Pause
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.Repeat
-import androidx.compose.material.icons.rounded.RepeatOne
-import androidx.compose.material.icons.rounded.Replay10
-import androidx.compose.material.icons.rounded.SkipNext
-import androidx.compose.material.icons.rounded.SkipPrevious
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledIconToggleButton
 import androidx.compose.material3.FilledTonalButton
@@ -102,6 +84,7 @@ data class JchuPlayerLabels(
  *
  * @param showError show the playback error over the video; turn it off to draw your own (read [JchuMediaPlayer.error]).
  * @param skipMillis how far the skip buttons move; 5, 10 and 30 seconds have a matching icon (others show the 10 s one).
+ * @param icons icons of the buttons.
  */
 @Composable
 fun BoxScope.JchuPlayerControls(
@@ -115,7 +98,8 @@ fun BoxScope.JchuPlayerControls(
     skipMillis: Long = 10_000L,
     autoHideMillis: Long = 4_000L,
     showError: Boolean = true,
-    labels: JchuPlayerLabels = JchuPlayerLabels()
+    labels: JchuPlayerLabels = JchuPlayerLabels(),
+    icons: JchuPlayerIcons = JchuPlayerDefaults.icons(skipMillis)
 ) {
     var visible by remember { mutableStateOf(true) }
     var interactions by remember { mutableStateOf(0) }
@@ -127,7 +111,7 @@ fun BoxScope.JchuPlayerControls(
         }
     }
 
-    Box(
+    BoxWithConstraints(
         modifier =
             modifier
                 .matchParentSize()
@@ -135,6 +119,8 @@ fun BoxScope.JchuPlayerControls(
                     visible = !visible
                 }
     ) {
+        val compact = maxHeight < COMPACT_HEIGHT
+
         AnimatedVisibility(visible = visible, enter = fadeIn(), exit = fadeOut(), modifier = Modifier.fillMaxSize()) {
             Box(modifier = Modifier.fillMaxSize()) {
                 // Top bar: back, title and window actions over a gradient that fades into the video.
@@ -144,12 +130,12 @@ fun BoxScope.JchuPlayerControls(
                             .align(Alignment.TopCenter)
                             .fillMaxWidth()
                             .background(Brush.verticalGradient(listOf(Color.Black.copy(alpha = 0.7f), Color.Transparent)))
-                            .padding(start = 8.dp, end = 8.dp, top = 8.dp, bottom = 32.dp),
+                            .padding(start = 8.dp, end = 8.dp, top = if (compact) 4.dp else 8.dp, bottom = if (compact) 4.dp else 32.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     if (onBack != null) {
                         IconButton(onClick = onBack) {
-                            Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = labels.back, tint = Color.White)
+                            Icon(icons.back, contentDescription = labels.back, tint = Color.White)
                         }
                     }
                     Text(
@@ -164,7 +150,7 @@ fun BoxScope.JchuPlayerControls(
                         IconButton(onClick = {
                             interactions++
                             pictureInPicture.enter()
-                        }) { Icon(Icons.Rounded.PictureInPictureAlt, contentDescription = labels.pictureInPicture, tint = Color.White) }
+                        }) { Icon(icons.pictureInPicture, contentDescription = labels.pictureInPicture, tint = Color.White) }
                     }
                     if (onToggleFullScreen != null) {
                         IconButton(onClick = {
@@ -172,7 +158,7 @@ fun BoxScope.JchuPlayerControls(
                             onToggleFullScreen()
                         }) {
                             Icon(
-                                imageVector = if (isFullScreen) Icons.Rounded.FullscreenExit else Icons.Rounded.Fullscreen,
+                                imageVector = if (isFullScreen) icons.exitFullScreen else icons.fullScreen,
                                 contentDescription = if (isFullScreen) labels.exitFullScreen else labels.fullScreen,
                                 tint = Color.White
                             )
@@ -191,49 +177,64 @@ fun BoxScope.JchuPlayerControls(
                             interactions++
                             player.previous()
                         }, enabled = player.hasPrevious || player.positionMs > 0L) {
-                            Icon(Icons.Rounded.SkipPrevious, contentDescription = labels.previous, tint = Color.White, modifier = Modifier.size(32.dp))
+                            Icon(icons.previous, contentDescription = labels.previous, tint = Color.White, modifier = Modifier.size(32.dp))
                         }
                     }
                     IconButton(colors = overlayIconButtonColors(), onClick = {
                         interactions++
                         player.seekTo(player.positionMs - skipMillis)
-                    }) { Icon(skipBackIcon(skipMillis), contentDescription = labels.skipBack, tint = Color.White, modifier = Modifier.size(36.dp)) }
-                    JchuPlayPauseButton(player, labels = labels, onClick = { interactions++ })
+                    }) { Icon(icons.skipBack, contentDescription = labels.skipBack, tint = Color.White, modifier = Modifier.size(36.dp)) }
+                    JchuPlayPauseButton(player, labels = labels, icons = icons, onClick = { interactions++ })
                     IconButton(colors = overlayIconButtonColors(), onClick = {
                         interactions++
                         player.seekTo((player.positionMs + skipMillis).coerceAtMost(player.durationMs.takeIf { it > 0 } ?: Long.MAX_VALUE))
-                    }) { Icon(skipForwardIcon(skipMillis), contentDescription = labels.skipForward, tint = Color.White, modifier = Modifier.size(36.dp)) }
+                    }) { Icon(icons.skipForward, contentDescription = labels.skipForward, tint = Color.White, modifier = Modifier.size(36.dp)) }
                     if (player.itemCount > 1) {
                         IconButton(colors = overlayIconButtonColors(), onClick = {
                             interactions++
                             player.next()
                         }, enabled = player.hasNext) {
-                            Icon(Icons.Rounded.SkipNext, contentDescription = labels.next, tint = Color.White, modifier = Modifier.size(32.dp))
+                            Icon(icons.next, contentDescription = labels.next, tint = Color.White, modifier = Modifier.size(32.dp))
                         }
                     }
                 }
 
-                // Bottom: seek bar with times, then speed and mute, over a gradient.
+                // Bottom: seek bar with times, speed and mute, over a gradient.
+                val speedButton: @Composable () -> Unit = { JchuSpeedButton(player, onClick = { interactions++ }) }
+                val muteButton: @Composable () -> Unit = {
+                    JchuMuteButton(player, labels = labels, tint = Color.White, icons = icons, onClick = { interactions++ })
+                }
                 Column(
                     modifier =
                         Modifier
                             .align(Alignment.BottomCenter)
                             .fillMaxWidth()
                             .background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.75f))))
-                            .padding(start = 16.dp, end = 16.dp, top = 40.dp, bottom = 8.dp)
+                            .padding(
+                                start = 16.dp,
+                                end = if (compact) 4.dp else 16.dp,
+                                top = if (compact) 4.dp else 40.dp,
+                                bottom = if (compact) 4.dp else 8.dp
+                            )
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(formatMillis(player.positionMs), style = MaterialTheme.typography.labelLarge, color = Color.White)
                         JchuSeekBar(player, modifier = Modifier.weight(1f), onInteraction = { interactions++ }, contentColor = Color.White)
                         Text(formatMillis(player.durationMs), style = MaterialTheme.typography.labelLarge, color = Color.White)
+                        if (compact) {
+                            speedButton()
+                            muteButton()
+                        }
                     }
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        JchuSpeedButton(player, onClick = { interactions++ })
-                        JchuMuteButton(player, labels = labels, tint = Color.White, onClick = { interactions++ })
+                    if (!compact) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            speedButton()
+                            muteButton()
+                        }
                     }
                 }
             }
@@ -263,20 +264,6 @@ private fun overlayIconButtonColors() =
         disabledContentColor = Color.White.copy(alpha = 0.4f)
     )
 
-private fun skipBackIcon(skipMillis: Long) =
-    when (skipMillis) {
-        5_000L -> Icons.Rounded.Replay5
-        30_000L -> Icons.Rounded.Replay30
-        else -> Icons.Rounded.Replay10
-    }
-
-private fun skipForwardIcon(skipMillis: Long) =
-    when (skipMillis) {
-        5_000L -> Icons.Rounded.Forward5
-        30_000L -> Icons.Rounded.Forward30
-        else -> Icons.Rounded.Forward10
-    }
-
 /**
  * Material 3 Expressive bar for audio (or any player without a surface): play/pause, seek bar, times and speed.
  * Put it in a card, a bottom bar or wherever fits.
@@ -286,7 +273,8 @@ fun JchuAudioPlayerBar(
     player: JchuMediaPlayer,
     modifier: Modifier = Modifier,
     title: String? = null,
-    labels: JchuPlayerLabels = JchuPlayerLabels()
+    labels: JchuPlayerLabels = JchuPlayerLabels(),
+    icons: JchuPlayerIcons = JchuPlayerDefaults.icons()
 ) {
     Surface(modifier = modifier, shape = MaterialTheme.shapes.extraLarge, color = MaterialTheme.colorScheme.surfaceContainerHigh) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -302,7 +290,7 @@ fun JchuAudioPlayerBar(
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
-                JchuRepeatButton(player)
+                JchuRepeatButton(player, icons = icons)
                 JchuSpeedButton(player, tonal = true)
             }
             JchuSeekBar(player)
@@ -313,13 +301,13 @@ fun JchuAudioPlayerBar(
             ) {
                 if (player.itemCount > 1) {
                     IconButton(onClick = { player.previous() }, enabled = player.hasPrevious || player.positionMs > 0L) {
-                        Icon(Icons.Rounded.SkipPrevious, contentDescription = labels.previous, modifier = Modifier.size(32.dp))
+                        Icon(icons.previous, contentDescription = labels.previous, modifier = Modifier.size(32.dp))
                     }
                 }
-                JchuPlayPauseButton(player, labels = labels, containerColor = MaterialTheme.colorScheme.primary, contentColor = MaterialTheme.colorScheme.onPrimary)
+                JchuPlayPauseButton(player, labels = labels, icons = icons, containerColor = MaterialTheme.colorScheme.primary, contentColor = MaterialTheme.colorScheme.onPrimary)
                 if (player.itemCount > 1) {
                     IconButton(onClick = { player.next() }, enabled = player.hasNext) {
-                        Icon(Icons.Rounded.SkipNext, contentDescription = labels.next, modifier = Modifier.size(32.dp))
+                        Icon(icons.next, contentDescription = labels.next, modifier = Modifier.size(32.dp))
                     }
                 }
             }
@@ -335,6 +323,7 @@ fun JchuPlayPauseButton(
     containerColor: Color = MaterialTheme.colorScheme.primaryContainer,
     contentColor: Color = MaterialTheme.colorScheme.onPrimaryContainer,
     labels: JchuPlayerLabels = JchuPlayerLabels(),
+    icons: JchuPlayerIcons = JchuPlayerDefaults.icons(),
     onClick: () -> Unit = {}
 ) {
     FilledIconToggleButton(
@@ -357,7 +346,7 @@ fun JchuPlayPauseButton(
             LoadingIndicator(modifier = Modifier.size(28.dp), color = contentColor)
         } else {
             Icon(
-                imageVector = if (player.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                imageVector = if (player.isPlaying) icons.pause else icons.play,
                 contentDescription = if (player.isPlaying) labels.pause else labels.play,
                 modifier = Modifier.size(32.dp)
             )
@@ -401,7 +390,8 @@ fun JchuSeekBar(
 @Composable
 fun JchuRepeatButton(
     player: JchuMediaPlayer,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    icons: JchuPlayerIcons = JchuPlayerDefaults.icons()
 ) {
     val active = player.repeatMode != JchuRepeatMode.Off
     IconButton(
@@ -416,7 +406,7 @@ fun JchuRepeatButton(
         modifier = modifier
     ) {
         Icon(
-            imageVector = if (player.repeatMode == JchuRepeatMode.One) Icons.Rounded.RepeatOne else Icons.Rounded.Repeat,
+            imageVector = if (player.repeatMode == JchuRepeatMode.One) icons.repeatOne else icons.repeat,
             contentDescription = "Repeat ${player.repeatMode.name}",
             tint = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -430,6 +420,7 @@ fun JchuMuteButton(
     modifier: Modifier = Modifier,
     labels: JchuPlayerLabels = JchuPlayerLabels(),
     tint: Color = MaterialTheme.colorScheme.onSurfaceVariant,
+    icons: JchuPlayerIcons = JchuPlayerDefaults.icons(),
     onClick: () -> Unit = {}
 ) {
     val muted = player.volume == 0f
@@ -441,7 +432,7 @@ fun JchuMuteButton(
         modifier = modifier
     ) {
         Icon(
-            imageVector = if (muted) Icons.Rounded.VolumeOff else Icons.Rounded.VolumeUp,
+            imageVector = if (muted) icons.unmute else icons.mute,
             contentDescription = if (muted) labels.unmute else labels.mute,
             tint = tint
         )
@@ -475,6 +466,8 @@ fun JchuSpeedButton(
         ) { Text("${player.speed}x") }
     }
 }
+
+private val COMPACT_HEIGHT = 280.dp
 
 internal fun formatMillis(millis: Long): String {
     val totalSeconds = (millis / 1000).coerceAtLeast(0)

@@ -18,13 +18,6 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
-import androidx.compose.material.icons.automirrored.filled.RotateLeft
-import androidx.compose.material.icons.automirrored.filled.RotateRight
-import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -159,6 +152,7 @@ private fun JchuPdfDocumentContent(
     val pagerState = rememberPagerState(pageCount = { document.pageCount })
     val rotations = remember(document) { mutableStateMapOf<Int, Int>() }
     val currentPage = pagerState.currentPage
+    val icons = LocalJchuPdfReaderIcons.current ?: JchuPdfReaderDefaults.icons()
 
     Box(
         modifier = Modifier
@@ -191,7 +185,7 @@ private fun JchuPdfDocumentContent(
         ) {
             PdfControlButton(
                 modifier = Modifier.align(Alignment.CenterStart),
-                icon = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
+                icon = icons.back,
                 contentDescription = stringResource(Res.string.jchu_pdf_back),
                 onClick = onBack,
             )
@@ -215,7 +209,7 @@ private fun JchuPdfDocumentContent(
             }
             PdfControlButton(
                 modifier = Modifier.align(Alignment.CenterEnd),
-                icon = Icons.Default.Share,
+                icon = icons.share,
                 contentDescription = stringResource(Res.string.jchu_pdf_share),
                 onClick = onShare,
             )
@@ -231,7 +225,7 @@ private fun JchuPdfDocumentContent(
             if (currentPage > 0) {
                 PdfControlButton(
                     modifier = Modifier.align(Alignment.CenterStart),
-                    icon = Icons.AutoMirrored.Filled.ArrowBack,
+                    icon = icons.previousPage,
                     contentDescription = stringResource(Res.string.jchu_pdf_previous_page),
                     onClick = { scope.launch { pagerState.animateScrollToPage(currentPage - 1) } },
                 )
@@ -242,12 +236,12 @@ private fun JchuPdfDocumentContent(
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     PdfControlButton(
-                        icon = Icons.AutoMirrored.Filled.RotateLeft,
+                        icon = icons.rotateLeft,
                         contentDescription = stringResource(Res.string.jchu_pdf_rotate_left),
                         onClick = { rotations[currentPage] = (rotations[currentPage] ?: 0) - 90 },
                     )
                     PdfControlButton(
-                        icon = Icons.AutoMirrored.Filled.RotateRight,
+                        icon = icons.rotateRight,
                         contentDescription = stringResource(Res.string.jchu_pdf_rotate_right),
                         onClick = { rotations[currentPage] = (rotations[currentPage] ?: 0) + 90 },
                     )
@@ -256,7 +250,7 @@ private fun JchuPdfDocumentContent(
             if (currentPage < document.pageCount - 1) {
                 PdfControlButton(
                     modifier = Modifier.align(Alignment.CenterEnd),
-                    icon = Icons.AutoMirrored.Filled.ArrowForward,
+                    icon = icons.nextPage,
                     contentDescription = stringResource(Res.string.jchu_pdf_next_page),
                     onClick = { scope.launch { pagerState.animateScrollToPage(currentPage + 1) } },
                 )
