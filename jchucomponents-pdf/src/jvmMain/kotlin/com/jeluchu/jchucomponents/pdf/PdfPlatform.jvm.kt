@@ -76,6 +76,7 @@ internal actual fun PdfPageContent(
     rotationDegrees: Int,
     contentDescription: String,
     modifier: Modifier,
+    background: Color,
 ) {
     val file = (document as JvmPdfDocument).file
     Column(

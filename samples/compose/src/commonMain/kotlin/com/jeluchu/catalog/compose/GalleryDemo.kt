@@ -12,6 +12,8 @@ import com.jeluchu.jchucomponents.gallery.JchuViewerOptions
 
 private const val CLIP = "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
 
+private const val FREE_ITEMS = 6
+
 private val demoItems: List<JchuGalleryItem> =
     listOf(
         JchuGalleryItem(url = CLIP, thumbnailUrl = "https://picsum.photos/id/360/400", title = "Flower"),
@@ -31,8 +33,17 @@ fun GalleryDemo(onOpen: () -> Unit, onOpenImage: () -> Unit) {
     Button(onClick = onOpenImage) { Text("Open one premium image") }
 }
 
+/** The last photos are premium: they stay in the grid with a padlock. */
 @Composable
-fun GalleryDemoScreen(onBack: () -> Unit) = JchuGalleryScreen(items = demoItems, onBack = onBack)
+fun GalleryDemoScreen(subscribed: Boolean, onPaywall: (Any) -> Unit, onBack: () -> Unit) =
+    JchuGalleryScreen(
+        items = demoItems,
+        onBack = onBack,
+        itemState = { item ->
+            JchuFeatureState.premium(subscribed || demoItems.indexOf(item) < FREE_ITEMS)
+        },
+        onLockedItemClick = { onPaywall(it.title.orEmpty()) },
+    )
 
 /** A single image where saving is premium and sharing is free. */
 @Composable

@@ -61,7 +61,7 @@ fun CatalogApp() {
             return@MaterialTheme
         }
         if (showGallery) {
-            GalleryDemoScreen(onBack = { showGallery = false })
+            GalleryDemoScreen(subscribed, openPaywall, onBack = { showGallery = false })
             return@MaterialTheme
         }
         Column(

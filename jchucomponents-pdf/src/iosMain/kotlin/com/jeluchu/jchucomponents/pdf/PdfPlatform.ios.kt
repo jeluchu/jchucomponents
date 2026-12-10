@@ -1,5 +1,6 @@
 package com.jeluchu.jchucomponents.pdf
 
+import androidx.compose.ui.graphics.Color
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -75,6 +76,7 @@ internal actual fun PdfPageContent(
     rotationDegrees: Int,
     contentDescription: String,
     modifier: Modifier,
+    background: Color,
 ) {
     val iosDocument = document as IosPdfDocument
     val page = iosDocument.document.pageAtIndex(pageIndex.toULong()) ?: return
@@ -90,7 +92,7 @@ internal actual fun PdfPageContent(
     UIKitView(
         factory = {
             PDFView().apply {
-                backgroundColor = UIColor.blackColor
+                backgroundColor = background.toUIColor()
                 this.document = iosDocument.document
                 autoScales = true
                 displayMode = kPDFDisplaySinglePage
@@ -103,6 +105,7 @@ internal actual fun PdfPageContent(
             if (pdfView.document !== iosDocument.document) {
                 pdfView.document = iosDocument.document
             }
+            pdfView.backgroundColor = background.toUIColor()
             pdfView.goToPage(page)
         },
     )
@@ -180,3 +183,6 @@ private fun cleanupStalePdfFiles(cacheDirectory: String) {
         }
     }
 }
+
+private fun Color.toUIColor() =
+    UIColor(red = red.toDouble(), green = green.toDouble(), blue = blue.toDouble(), alpha = alpha.toDouble())

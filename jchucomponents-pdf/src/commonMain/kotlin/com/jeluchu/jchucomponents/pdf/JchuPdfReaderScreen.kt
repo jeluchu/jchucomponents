@@ -190,6 +190,7 @@ private fun JchuPdfDocumentContent(
                     pageIndex + 1,
                 ),
                 modifier = Modifier.fillMaxSize(),
+                background = colors.background,
             )
         }
 

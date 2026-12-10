@@ -1,5 +1,6 @@
 package com.jeluchu.jchucomponents.pdf
 
+import androidx.compose.ui.graphics.Color
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Matrix
@@ -89,6 +90,7 @@ internal actual fun PdfPageContent(
     rotationDegrees: Int,
     contentDescription: String,
     modifier: Modifier,
+    background: Color,
 ) {
     val androidDocument = document as AndroidPdfDocument
     val zoomState = rememberJchuZoomState()

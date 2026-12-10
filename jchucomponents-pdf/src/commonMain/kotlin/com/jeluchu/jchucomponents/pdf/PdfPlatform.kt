@@ -1,5 +1,6 @@
 package com.jeluchu.jchucomponents.pdf
 
+import androidx.compose.ui.graphics.Color
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import io.ktor.client.HttpClient
@@ -29,6 +30,7 @@ internal expect fun PdfPageContent(
     rotationDegrees: Int,
     contentDescription: String,
     modifier: Modifier,
+    background: Color,
 )
 
 @Composable
