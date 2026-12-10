@@ -14,9 +14,6 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.PlayCircle
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -33,6 +30,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -52,7 +50,8 @@ import org.jetbrains.compose.resources.stringResource
  * @param onBack Called from the grid's back button.
  * @param title Top bar title, "Gallery" by default.
  * @param minCellSize The grid fits as many square cells of at least this size as it can.
- * @param viewerActions Extra buttons of the viewer for the item on screen, such as a favorite.
+ * @param icons Icons of the grid and the viewer.
+ * @param viewerActions Extra buttons of the viewer for the item on screen, built with [JchuViewerActionButton].
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -62,6 +61,7 @@ fun JchuGalleryScreen(
     modifier: Modifier = Modifier,
     title: String? = null,
     minCellSize: Dp = 110.dp,
+    icons: JchuGalleryIcons = JchuGalleryDefaults.icons(),
     viewerActions: @Composable (JchuGalleryItem) -> Unit = {},
 ) {
     var selected by rememberSaveable { mutableIntStateOf(NO_SELECTION) }
@@ -75,6 +75,7 @@ fun JchuGalleryScreen(
             initialIndex = selected,
             onBack = { selected = NO_SELECTION },
             modifier = modifier,
+            icons = icons,
             actions = viewerActions,
         )
         return
@@ -88,7 +89,7 @@ fun JchuGalleryScreen(
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
-                            Icons.AutoMirrored.Rounded.ArrowBack,
+                            imageVector = icons.back,
                             contentDescription = stringResource(Res.string.jchu_gallery_back),
                         )
                     }
@@ -115,7 +116,7 @@ fun JchuGalleryScreen(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 itemsIndexed(items) { index, item ->
-                    GalleryCell(item = item, onClick = { selected = index })
+                    GalleryCell(item = item, playIcon = icons.play, onClick = { selected = index })
                 }
             }
         }
@@ -123,7 +124,7 @@ fun JchuGalleryScreen(
 }
 
 @Composable
-private fun GalleryCell(item: JchuGalleryItem, onClick: () -> Unit) {
+private fun GalleryCell(item: JchuGalleryItem, playIcon: ImageVector, onClick: () -> Unit) {
     Box(
         modifier = Modifier
             .aspectRatio(1f)
@@ -142,12 +143,12 @@ private fun GalleryCell(item: JchuGalleryItem, onClick: () -> Unit) {
             )
         }
         if (item.type == JchuGalleryItemType.Video) {
-            Icon(
-                Icons.Rounded.PlayCircle,
-                contentDescription = item.title,
-                tint = Color.White,
-                modifier = Modifier.size(40.dp).background(Color.Black.copy(alpha = 0.35f), RoundedCornerShape(50)),
-            )
+            Box(
+                modifier = Modifier.size(44.dp).background(Color.Black.copy(alpha = 0.45f), RoundedCornerShape(16.dp)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(imageVector = playIcon, contentDescription = item.title, tint = Color.White)
+            }
         }
     }
 }

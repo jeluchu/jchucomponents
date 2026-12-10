@@ -8,4 +8,5 @@
     <string name="jchu_gallery_share_error">No se pudo compartir el archivo</string>
     <string name="jchu_gallery_load_error">No se pudo cargar la imagen</string>
     <string name="jchu_gallery_empty">Todavía no hay nada que ver</string>
+    <string name="jchu_gallery_downloading">Descargando…</string>
 </resources>
