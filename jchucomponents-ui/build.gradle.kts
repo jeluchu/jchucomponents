@@ -98,6 +98,10 @@ kotlin {
     }
 }
 
+compose.resources {
+    packageOfResClass = "com.jeluchu.jchucomponents.ui.resources"
+}
+
 mavenPublishing {
     pom {
         name.set("JchuComponents UI Multiplatform")

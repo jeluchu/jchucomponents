@@ -30,7 +30,7 @@ internal fun QrDemoScreen(subscribed: Boolean, onPaywall: (Any) -> Unit, onBack:
     )
 
 /** Stands for the logo of an app. */
-private val DemoLogo =
+internal val DemoLogo =
     object : Painter() {
         override val intrinsicSize = Size.Unspecified
 
