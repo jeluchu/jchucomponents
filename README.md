@@ -1,6 +1,7 @@
 ![JchuComponents cover](https://raw.githubusercontent.com/Jeluchu/jchucomponents-compose/develop/images/cover.png)
 
 | `jchucomponents-web` | ✅ | ✅ | — | — | Web view and web screen with progress, history, reload, share and open in browser 
+| `jchucomponents-qr-ui` | ✅ | ✅ | — | — | QR code composable and a screen that shows, shares and copies it |
 # JchuComponents
 
 | `jchucomponents-web` | ✅ | ✅ | — | — | Web view and web screen with progress, history, reload, share and open in browser 

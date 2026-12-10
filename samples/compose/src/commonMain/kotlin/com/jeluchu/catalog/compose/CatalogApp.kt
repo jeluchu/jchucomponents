@@ -27,7 +27,13 @@ fun CatalogApp() {
 
     var showVideo by rememberSaveable { mutableStateOf(false) }
 
+    var showQr by rememberSaveable { mutableStateOf(false) }
+
     MaterialTheme {
+        if (showQr) {
+            QrDemoScreen(onBack = { showQr = false })
+            return@MaterialTheme
+        }
         if (showVideo) {
             VideoDemoScreen(onBack = { showVideo = false })
             return@MaterialTheme
@@ -55,6 +61,7 @@ fun CatalogApp() {
             PdfDemo(onOpen = { showPdf = true })
             WebDemo(onOpen = { showWeb = true })
             VideoDemo(onOpen = { showVideo = true })
+            QrDemo(onOpen = { showQr = true })
         }
     }
 }

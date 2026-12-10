@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="jchu_qr_title">QR code</string>
+    <string name="jchu_qr_back">Back</string>
+    <string name="jchu_qr_share">Share</string>
+    <string name="jchu_qr_copy">Copy</string>
+    <string name="jchu_qr_copied">Copied</string>
+    <string name="jchu_qr_error">This content cannot be turned into a QR code</string>
+    <string name="jchu_qr_description">QR code</string>
+</resources>
