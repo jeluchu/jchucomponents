@@ -1,5 +1,7 @@
 package com.jeluchu.jchucomponents.pdf
 
+import com.jeluchu.jchucomponents.ui.composables.features.JchuFeature
+import com.jeluchu.jchucomponents.ui.composables.features.JchuFeatureState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -153,11 +155,26 @@ private fun JchuPdfDocumentContent(
     val rotations = remember(document) { mutableStateMapOf<Int, Int>() }
     val currentPage = pagerState.currentPage
     val icons = LocalJchuPdfReaderIcons.current ?: JchuPdfReaderDefaults.icons()
+    val options = LocalJchuPdfReaderOptions.current
+    val colors = options.colors
+    val locked: @Composable (JchuFeatureState, JchuPdfFeature, String, Modifier, @Composable () -> Unit) -> Unit =
+        { state, feature, label, modifier, button ->
+            JchuFeature(
+                state = state,
+                lockIcon = icons.lock,
+                label = label,
+                onLockedClick = { options.onLockedClick(feature) },
+                modifier = modifier,
+                lockContainerColor = colors.lockContainer,
+                lockContentColor = colors.lockContent,
+                content = button,
+            )
+        }
 
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(PdfViewerBackground),
+            .background(LocalJchuPdfReaderOptions.current.colors.background),
     ) {
         HorizontalPager(
             state = pagerState,
@@ -189,7 +206,7 @@ private fun JchuPdfDocumentContent(
                 contentDescription = stringResource(Res.string.jchu_pdf_back),
                 onClick = onBack,
             )
-            if (document.supportsInlineReading) {
+            if (document.supportsInlineReading && options.showPageIndicator) {
                 Text(
                     text = stringResource(
                         Res.string.jchu_pdf_page_indicator,
@@ -199,20 +216,18 @@ private fun JchuPdfDocumentContent(
                     modifier = Modifier
                         .align(Alignment.Center)
                         .clip(PdfControlShape)
-                        .background(PdfControlBackground)
+                        .background(colors.controlContainer)
                         .padding(horizontal = 24.dp, vertical = 14.dp),
-                    color = PdfControlContent,
+                    color = colors.content,
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center,
                 )
             }
-            PdfControlButton(
-                modifier = Modifier.align(Alignment.CenterEnd),
-                icon = icons.share,
-                contentDescription = stringResource(Res.string.jchu_pdf_share),
-                onClick = onShare,
-            )
+            val shareLabel = stringResource(Res.string.jchu_pdf_share)
+            locked(options.share, JchuPdfFeature.Share, shareLabel, Modifier.align(Alignment.CenterEnd)) {
+                PdfControlButton(icon = icons.share, contentDescription = shareLabel, onClick = onShare)
+            }
         }
 
         Box(
@@ -223,37 +238,47 @@ private fun JchuPdfDocumentContent(
                 .padding(horizontal = 16.dp, vertical = 16.dp),
         ) {
             if (currentPage > 0) {
-                PdfControlButton(
-                    modifier = Modifier.align(Alignment.CenterStart),
-                    icon = icons.previousPage,
-                    contentDescription = stringResource(Res.string.jchu_pdf_previous_page),
-                    onClick = { scope.launch { pagerState.animateScrollToPage(currentPage - 1) } },
-                )
+                val label = stringResource(Res.string.jchu_pdf_previous_page)
+                locked(options.pageButtons, JchuPdfFeature.PageButtons, label, Modifier.align(Alignment.CenterStart)) {
+                    PdfControlButton(
+                        icon = icons.previousPage,
+                        contentDescription = label,
+                        onClick = { scope.launch { pagerState.animateScrollToPage(currentPage - 1) } },
+                    )
+                }
             }
             if (document.supportsInlineReading) {
                 Row(
                     modifier = Modifier.align(Alignment.Center),
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    PdfControlButton(
-                        icon = icons.rotateLeft,
-                        contentDescription = stringResource(Res.string.jchu_pdf_rotate_left),
-                        onClick = { rotations[currentPage] = (rotations[currentPage] ?: 0) - 90 },
-                    )
-                    PdfControlButton(
-                        icon = icons.rotateRight,
-                        contentDescription = stringResource(Res.string.jchu_pdf_rotate_right),
-                        onClick = { rotations[currentPage] = (rotations[currentPage] ?: 0) + 90 },
-                    )
+                    val rotateLeftLabel = stringResource(Res.string.jchu_pdf_rotate_left)
+                    locked(options.rotate, JchuPdfFeature.Rotate, rotateLeftLabel, Modifier) {
+                        PdfControlButton(
+                            icon = icons.rotateLeft,
+                            contentDescription = rotateLeftLabel,
+                            onClick = { rotations[currentPage] = (rotations[currentPage] ?: 0) - 90 },
+                        )
+                    }
+                    val rotateRightLabel = stringResource(Res.string.jchu_pdf_rotate_right)
+                    locked(options.rotate, JchuPdfFeature.Rotate, rotateRightLabel, Modifier) {
+                        PdfControlButton(
+                            icon = icons.rotateRight,
+                            contentDescription = rotateRightLabel,
+                            onClick = { rotations[currentPage] = (rotations[currentPage] ?: 0) + 90 },
+                        )
+                    }
                 }
             }
             if (currentPage < document.pageCount - 1) {
-                PdfControlButton(
-                    modifier = Modifier.align(Alignment.CenterEnd),
-                    icon = icons.nextPage,
-                    contentDescription = stringResource(Res.string.jchu_pdf_next_page),
-                    onClick = { scope.launch { pagerState.animateScrollToPage(currentPage + 1) } },
-                )
+                val label = stringResource(Res.string.jchu_pdf_next_page)
+                locked(options.pageButtons, JchuPdfFeature.PageButtons, label, Modifier.align(Alignment.CenterEnd)) {
+                    PdfControlButton(
+                        icon = icons.nextPage,
+                        contentDescription = label,
+                        onClick = { scope.launch { pagerState.animateScrollToPage(currentPage + 1) } },
+                    )
+                }
             }
         }
     }
@@ -263,12 +288,9 @@ private fun JchuPdfDocumentContent(
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun JchuPdfLoadingIndicator(modifier: Modifier = Modifier) {
-    LoadingIndicator(modifier = modifier, color = PdfControlContent)
+    LoadingIndicator(modifier = modifier, color = LocalJchuPdfReaderOptions.current.colors.content)
 }
 
-private val PdfViewerBackground = Color(0xFF3F3F3F)
-private val PdfControlBackground = Color.Black.copy(alpha = 0.4f)
-private val PdfControlContent = Color.White
 private val PdfControlShape = RoundedCornerShape(18.dp)
 
 @Composable
@@ -282,14 +304,14 @@ private fun PdfControlButton(
         modifier = modifier
             .size(52.dp)
             .clip(PdfControlShape)
-            .background(PdfControlBackground)
+            .background(LocalJchuPdfReaderOptions.current.colors.controlContainer)
             .clickable(role = Role.Button, onClickLabel = contentDescription, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         Icon(
             imageVector = icon,
             contentDescription = contentDescription,
-            tint = PdfControlContent,
+            tint = LocalJchuPdfReaderOptions.current.colors.content,
         )
     }
 }
@@ -299,7 +321,7 @@ private fun JchuPdfLoadingContent() {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(PdfViewerBackground),
+            .background(LocalJchuPdfReaderOptions.current.colors.background),
         contentAlignment = Alignment.Center,
     ) {
         JchuPdfLoadingIndicator()

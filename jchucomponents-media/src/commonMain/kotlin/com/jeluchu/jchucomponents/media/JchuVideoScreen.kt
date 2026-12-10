@@ -1,5 +1,6 @@
 package com.jeluchu.jchucomponents.media
 
+import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -25,6 +26,9 @@ import androidx.compose.ui.graphics.Color
  *
  * @param url An http(s) URL or a local file path.
  * @param skipMillis How far the skip buttons move; match it in [icons] with `JchuPlayerDefaults.icons(skipMillis)`.
+ * @param features Which functions show, and which are premium.
+ * @param colors Colors of the screen and its controls.
+ * @param onLockedClick A premium function was pressed; navigate to the app's subscription screen from here.
  * @param topBarActions Extra buttons in the top bar.
  * @param overlay Drawn over the video and its controls, such as a premium banner.
  */
@@ -38,8 +42,10 @@ fun JchuVideoScreen(
     config: JchuMediaPlayerConfig = JchuMediaPlayerConfig(),
     labels: JchuPlayerLabels = JchuPlayerLabels(),
     icons: JchuPlayerIcons = JchuPlayerDefaults.icons(),
-    showPictureInPicture: Boolean = true,
-    showFullScreen: Boolean = true,
+    features: JchuPlayerFeatures = JchuPlayerFeatures(),
+    colors: JchuPlayerColors = JchuPlayerColors(),
+    onLockedClick: (JchuPlayerFeature) -> Unit = {},
+    autoHideMillis: Long = 4_000L,
     skipMillis: Long = 10_000L,
     topBarActions: @Composable RowScope.() -> Unit = {},
     overlay: @Composable BoxScope.() -> Unit = {}
@@ -53,8 +59,10 @@ fun JchuVideoScreen(
         config = config,
         labels = labels,
         icons = icons,
-        showPictureInPicture = showPictureInPicture,
-        showFullScreen = showFullScreen,
+        features = features,
+        colors = colors,
+        onLockedClick = onLockedClick,
+        autoHideMillis = autoHideMillis,
         skipMillis = skipMillis,
         topBarActions = topBarActions,
         overlay = overlay
@@ -76,8 +84,10 @@ fun JchuVideoScreen(
     config: JchuMediaPlayerConfig = JchuMediaPlayerConfig(),
     labels: JchuPlayerLabels = JchuPlayerLabels(),
     icons: JchuPlayerIcons = JchuPlayerDefaults.icons(),
-    showPictureInPicture: Boolean = true,
-    showFullScreen: Boolean = true,
+    features: JchuPlayerFeatures = JchuPlayerFeatures(),
+    colors: JchuPlayerColors = JchuPlayerColors(),
+    onLockedClick: (JchuPlayerFeature) -> Unit = {},
+    autoHideMillis: Long = 4_000L,
     skipMillis: Long = 10_000L,
     topBarActions: @Composable RowScope.() -> Unit = {},
     overlay: @Composable BoxScope.() -> Unit = {}
@@ -92,7 +102,7 @@ fun JchuVideoScreen(
     VideoBackHandler(onBack = back)
     if (isLandscape) JchuLandscapeImmersiveEffect()
 
-    Box(modifier = modifier.fillMaxSize().background(Color.Black)) {
+    Box(modifier = modifier.fillMaxSize().background(colors.background.takeOrElse { Color.Black })) {
         JchuVideoPlayer(
             player = player,
             modifier = Modifier.fillMaxSize(),
@@ -105,9 +115,13 @@ fun JchuVideoScreen(
                         skipMillis = skipMillis,
                         topActions = topBarActions,
                         onBack = back,
-                        onToggleFullScreen = if (canToggleLandscape && showFullScreen) ({ isLandscape = !isLandscape }) else null,
+                        onToggleFullScreen = if (canToggleLandscape) ({ isLandscape = !isLandscape }) else null,
                         isFullScreen = isLandscape,
-                        pictureInPicture = pictureInPicture.takeIf { showPictureInPicture },
+                        pictureInPicture = pictureInPicture,
+                        features = features,
+                        colors = colors,
+                        onLockedClick = onLockedClick,
+                        autoHideMillis = autoHideMillis,
                         labels = labels,
                         icons = icons
                     )

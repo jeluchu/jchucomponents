@@ -30,25 +30,34 @@ fun CatalogApp() {
 
     var showQr by rememberSaveable { mutableStateOf(false) }
 
+    var subscribed by rememberSaveable { mutableStateOf(false) }
+    var paywall by rememberSaveable { mutableStateOf<String?>(null) }
+
     MaterialTheme {
+        // Over whichever screen asked for it, so Back returns there.
+        paywall?.let {
+            PaywallDemoScreen(function = it, onBack = { paywall = null })
+            return@MaterialTheme
+        }
+        val openPaywall: (Any) -> Unit = { paywall = it.toString() }
         if (showQr) {
-            QrDemoScreen(onBack = { showQr = false })
+            QrDemoScreen(subscribed, openPaywall, onBack = { showQr = false })
             return@MaterialTheme
         }
         if (showVideo) {
-            VideoDemoScreen(onBack = { showVideo = false })
+            VideoDemoScreen(subscribed, openPaywall, onBack = { showVideo = false })
             return@MaterialTheme
         }
         if (showWeb) {
-            WebDemoScreen(onBack = { showWeb = false })
+            WebDemoScreen(subscribed, openPaywall, onBack = { showWeb = false })
             return@MaterialTheme
         }
         if (showPdf) {
-            PdfDemoScreen(onBack = { showPdf = false })
+            PdfDemoScreen(subscribed, openPaywall, onBack = { showPdf = false })
             return@MaterialTheme
         }
         if (showImage) {
-            ImageDemoScreen(onBack = { showImage = false })
+            ImageDemoScreen(subscribed, openPaywall, onBack = { showImage = false })
             return@MaterialTheme
         }
         if (showGallery) {
@@ -60,6 +69,7 @@ fun CatalogApp() {
             verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(16.dp)
         ) {
             Text("JchuComponents", style = MaterialTheme.typography.headlineMedium)
+            PremiumDemo(subscribed, onChange = { subscribed = it })
             CaptureDemo()
             MediaDemo()
             GalleryDemo(onOpen = { showGallery = true }, onOpenImage = { showImage = true })

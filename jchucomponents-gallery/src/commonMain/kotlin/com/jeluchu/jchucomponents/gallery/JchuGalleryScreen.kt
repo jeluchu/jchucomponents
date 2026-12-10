@@ -1,5 +1,9 @@
 package com.jeluchu.jchucomponents.gallery
 
+import com.jeluchu.jchucomponents.ui.composables.features.JchuFeature
+import com.jeluchu.jchucomponents.ui.composables.features.JchuFeatureState
+import androidx.compose.ui.graphics.takeOrElse
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.foundation.background
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.graphics.Shape
@@ -21,7 +25,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.itemsIndexed
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -66,7 +70,10 @@ import org.jetbrains.compose.resources.stringResource
  * @param cellShape Shape of the cells.
  * @param cellSpacing Space between and around the cells.
  * @param emptyContent Shown when there are no items.
- * @param cellOverlay Drawn over each cell, such as a premium or "new" badge.
+ * @param cellOverlay Drawn over each cell, such as a "new" badge.
+ * @param itemState Premium items are [JchuFeatureState.Locked]: the cell carries a padlock, pressing it calls
+ * [onLockedItemClick] and the viewer skips it. Hidden items are not listed.
+ * @param colors Colors of the grid; the viewer takes its own from [viewerOptions].
  * @param viewerActions Extra buttons of the viewer for the item on screen, built with [JchuViewerActionButton].
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -84,6 +91,9 @@ fun JchuGalleryScreen(
     cellSpacing: Dp = 8.dp,
     emptyContent: @Composable () -> Unit = { Text(stringResource(Res.string.jchu_gallery_empty)) },
     cellOverlay: @Composable BoxScope.(JchuGalleryItem) -> Unit = {},
+    itemState: (JchuGalleryItem) -> JchuFeatureState = { JchuFeatureState.Enabled },
+    onLockedItemClick: (JchuGalleryItem) -> Unit = {},
+    colors: JchuGalleryColors = JchuGalleryColors(),
     viewerActions: @Composable (JchuGalleryItem) -> Unit = {},
 ) {
     val direction = LocalLayoutDirection.current
@@ -91,10 +101,14 @@ fun JchuGalleryScreen(
     // Outside the branch below so the grid keeps its scroll after closing the viewer.
     val gridState = rememberLazyGridState()
 
-    if (selected in items.indices) {
+    val listed = items.filter { itemState(it) != JchuFeatureState.Hidden }
+    // The viewer only pages through what can be opened.
+    val openable = listed.filter { itemState(it) == JchuFeatureState.Enabled }
+
+    if (selected in openable.indices) {
         GalleryBackHandler { selected = NO_SELECTION }
         JchuMediaViewerScreen(
-            items = items,
+            items = openable,
             initialIndex = selected,
             onBack = { selected = NO_SELECTION },
             modifier = modifier,
@@ -108,10 +122,18 @@ fun JchuGalleryScreen(
     Scaffold(
         modifier = modifier,
         contentWindowInsets = WindowInsets.safeDrawing,
+        containerColor = colors.container.takeOrElse { MaterialTheme.colorScheme.background },
+        contentColor = colors.content.takeOrElse { MaterialTheme.colorScheme.onBackground },
         topBar = {
             TopAppBar(
                 windowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),
                 actions = topBarActions,
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = colors.topBarContainer.takeOrElse { colors.container },
+                    navigationIconContentColor = colors.content,
+                    titleContentColor = colors.content,
+                    actionIconContentColor = colors.content,
+                ),
                 title = { Text(title ?: stringResource(Res.string.jchu_gallery_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
@@ -124,7 +146,7 @@ fun JchuGalleryScreen(
             )
         },
     ) { padding ->
-        if (items.isEmpty()) {
+        if (listed.isEmpty()) {
             Box(modifier = Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
                 emptyContent()
             }
@@ -142,9 +164,24 @@ fun JchuGalleryScreen(
                 horizontalArrangement = Arrangement.spacedBy(cellSpacing),
                 verticalArrangement = Arrangement.spacedBy(cellSpacing),
             ) {
-                itemsIndexed(items) { index, item ->
-                    GalleryCell(item = item, playIcon = icons.play, shape = cellShape, onClick = { selected = index }) {
-                        cellOverlay(item)
+                items(listed) { item ->
+                    JchuFeature(
+                        state = itemState(item),
+                        lockIcon = icons.lock,
+                        label = item.title.orEmpty(),
+                        onLockedClick = { onLockedItemClick(item) },
+                        lockContainerColor = colors.lockContainer,
+                        lockContentColor = colors.lockContent,
+                    ) {
+                        GalleryCell(
+                            item = item,
+                            playIcon = icons.play,
+                            shape = cellShape,
+                            colors = colors,
+                            onClick = { selected = openable.indexOf(item) },
+                        ) {
+                            cellOverlay(item)
+                        }
                     }
                 }
             }
@@ -157,6 +194,7 @@ private fun GalleryCell(
     item: JchuGalleryItem,
     playIcon: ImageVector,
     shape: Shape,
+    colors: JchuGalleryColors,
     onClick: () -> Unit,
     overlay: @Composable BoxScope.() -> Unit,
 ) {
@@ -164,7 +202,7 @@ private fun GalleryCell(
         modifier = Modifier
             .aspectRatio(1f)
             .clip(shape)
-            .background(MaterialTheme.colorScheme.surfaceVariant)
+            .background(colors.cellContainer.takeOrElse { MaterialTheme.colorScheme.surfaceVariant })
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
@@ -179,10 +217,13 @@ private fun GalleryCell(
         }
         if (item.type == JchuGalleryItemType.Video) {
             Box(
-                modifier = Modifier.size(44.dp).background(Color.Black.copy(alpha = 0.45f), RoundedCornerShape(16.dp)),
+                modifier = Modifier.size(44.dp).background(
+                    colors.playContainer.takeOrElse { Color.Black.copy(alpha = 0.45f) },
+                    RoundedCornerShape(16.dp),
+                ),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(imageVector = playIcon, contentDescription = item.title, tint = Color.White)
+                Icon(imageVector = playIcon, contentDescription = item.title, tint = colors.playContent.takeOrElse { Color.White })
             }
         }
         overlay()

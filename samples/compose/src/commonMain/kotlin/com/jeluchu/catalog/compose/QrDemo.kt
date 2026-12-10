@@ -1,5 +1,7 @@
 package com.jeluchu.catalog.compose
 
+import com.jeluchu.jchucomponents.qrui.JchuQrFeatures
+import com.jeluchu.jchucomponents.ui.composables.features.JchuFeatureState
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -17,11 +19,13 @@ internal fun QrDemo(onOpen: () -> Unit) {
 }
 
 @Composable
-internal fun QrDemoScreen(onBack: () -> Unit) =
+internal fun QrDemoScreen(subscribed: Boolean, onPaywall: (Any) -> Unit, onBack: () -> Unit) =
     JchuQrScreen(
         content = "https://github.com/Jeluchu/jchucomponents",
         message = "Scan to open the repository",
         logo = DemoLogo,
+        features = JchuQrFeatures(share = JchuFeatureState.premium(subscribed)),
+        onLockedClick = onPaywall,
         onBack = onBack,
     )
 

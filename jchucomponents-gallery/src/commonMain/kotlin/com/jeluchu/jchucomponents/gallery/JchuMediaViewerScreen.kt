@@ -2,6 +2,8 @@
 
 package com.jeluchu.jchucomponents.gallery
 
+import com.jeluchu.jchucomponents.ui.composables.features.JchuFeature
+import com.jeluchu.jchucomponents.ui.composables.features.JchuFeatureState
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -11,7 +13,6 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.only
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.RowScope
@@ -221,30 +222,30 @@ fun JchuMediaViewerScreen(
                         .padding(20.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
                 ) {
-                    if (options.showSave && exporter.canSave) {
-                        ViewerButton(
-                            icon = icons.save,
-                            label = stringResource(Res.string.jchu_gallery_save),
-                            enabled = !isBusy,
-                            options = options,
-                            lockIcon = icons.lock,
-                            onLocked = { options.onLockedClick(current) },
-                            onClick = {
-                                export(
-                                    failure = Res.string.jchu_gallery_save_error,
-                                    success = Res.string.jchu_gallery_saved,
-                                ) { exporter.save(current) }
-                            },
-                        )
-                    }
-                    if (options.showShare) {
-                        ViewerButton(
+                    CompositionLocalProvider(LocalViewerColors provides colors) {
+                        if (exporter.canSave) {
+                            JchuViewerActionButton(
+                                icon = icons.save,
+                                label = stringResource(Res.string.jchu_gallery_save),
+                                enabled = !isBusy,
+                                state = options.save,
+                                lockIcon = icons.lock,
+                                onLockedClick = { options.onLockedClick(JchuViewerFeature.Save, current) },
+                                onClick = {
+                                    export(
+                                        failure = Res.string.jchu_gallery_save_error,
+                                        success = Res.string.jchu_gallery_saved,
+                                    ) { exporter.save(current) }
+                                },
+                            )
+                        }
+                        JchuViewerActionButton(
                             icon = icons.share,
                             label = stringResource(Res.string.jchu_gallery_share),
                             enabled = !isBusy,
-                            options = options,
+                            state = options.share,
                             lockIcon = icons.lock,
-                            onLocked = { options.onLockedClick(current) },
+                            onLockedClick = { options.onLockedClick(JchuViewerFeature.Share, current) },
                             onClick = {
                                 export(Res.string.jchu_gallery_share_error) {
                                     exporter.share(current, options.shareText(current))
@@ -275,50 +276,13 @@ fun JchuViewerLoading(color: Color = Color.White, modifier: Modifier = Modifier)
     LoadingIndicator(modifier = modifier.size(64.dp), color = color)
 }
 
-/** A built in button, with a padlock while the function is locked. */
-@Composable
-private fun ViewerButton(
-    icon: ImageVector,
-    label: String,
-    enabled: Boolean,
-    options: JchuViewerOptions,
-    lockIcon: ImageVector,
-    onLocked: () -> Unit,
-    onClick: () -> Unit,
-) {
-    val colors = options.colors
-    CompositionLocalProvider(LocalViewerColors provides colors) {
-        Box {
-            JchuViewerActionButton(
-                icon = icon,
-                label = label,
-                enabled = enabled,
-                onClick = if (options.locked) onLocked else onClick,
-            )
-            if (options.locked) {
-                Box(
-                    modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .offset(x = 4.dp, y = (-4).dp)
-                        .size(20.dp)
-                        .background(colors.lockContainer.takeOrElse { MaterialTheme.colorScheme.primaryContainer }, CircleShape),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(
-                        imageVector = lockIcon,
-                        contentDescription = null,
-                        tint = colors.lockContent.takeOrElse { MaterialTheme.colorScheme.onPrimaryContainer },
-                        modifier = Modifier.size(12.dp),
-                    )
-                }
-            }
-        }
-    }
-}
-
 private val LocalViewerColors = staticCompositionLocalOf { JchuViewerColors() }
 
-/** Square translucent button of the bar at the bottom of [JchuMediaViewerScreen]. */
+/**
+ * Square translucent button of the bar at the bottom of [JchuMediaViewerScreen].
+ *
+ * @param state Premium functions of the app use [JchuFeatureState.Locked] with [lockIcon] and [onLockedClick].
+ */
 @Composable
 fun JchuViewerActionButton(
     icon: ImageVector,
@@ -326,17 +290,30 @@ fun JchuViewerActionButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    state: JchuFeatureState = JchuFeatureState.Enabled,
+    lockIcon: ImageVector = JchuGalleryDefaults.icons().lock,
+    onLockedClick: () -> Unit = {},
 ) {
     val colors = LocalViewerColors.current
-    Box(
-        modifier = modifier
-            .size(52.dp)
-            .clip(RoundedCornerShape(18.dp))
-            .background(colors.actionContainer)
-            .clickable(enabled = enabled, role = Role.Button, onClickLabel = label, onClick = onClick),
-        contentAlignment = Alignment.Center,
+    JchuFeature(
+        state = state,
+        lockIcon = lockIcon,
+        label = label,
+        onLockedClick = onLockedClick,
+        modifier = modifier,
+        lockContainerColor = colors.lockContainer,
+        lockContentColor = colors.lockContent,
     ) {
-        Icon(imageVector = icon, contentDescription = label, tint = colors.content.copy(alpha = if (enabled) 1f else 0.4f))
+        Box(
+            modifier = Modifier
+                .size(52.dp)
+                .clip(RoundedCornerShape(18.dp))
+                .background(colors.actionContainer)
+                .clickable(enabled = enabled, role = Role.Button, onClickLabel = label, onClick = onClick),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(imageVector = icon, contentDescription = label, tint = colors.content.copy(alpha = if (enabled) 1f else 0.4f))
+        }
     }
 }
 

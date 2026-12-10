@@ -1,13 +1,10 @@
 package com.jeluchu.catalog.compose
 
+import com.jeluchu.jchucomponents.ui.composables.features.JchuFeatureState
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import com.jeluchu.jchucomponents.gallery.JchuGalleryItem
 import com.jeluchu.jchucomponents.gallery.JchuGalleryScreen
 import com.jeluchu.jchucomponents.gallery.JchuImageViewerScreen
@@ -37,14 +34,15 @@ fun GalleryDemo(onOpen: () -> Unit, onOpenImage: () -> Unit) {
 @Composable
 fun GalleryDemoScreen(onBack: () -> Unit) = JchuGalleryScreen(items = demoItems, onBack = onBack)
 
-/** A single image whose save and share are locked, as in an app with a subscription. */
+/** A single image where saving is premium and sharing is free. */
 @Composable
-fun ImageDemoScreen(onBack: () -> Unit) {
-    var tries by remember { mutableIntStateOf(0) }
+fun ImageDemoScreen(subscribed: Boolean, onPaywall: (Any) -> Unit, onBack: () -> Unit) =
     JchuImageViewerScreen(
         url = "https://picsum.photos/id/29/1600/1100",
-        title = if (tries == 0) "Premium photo" else "Locked, tapped $tries",
-        options = JchuViewerOptions(locked = true, onLockedClick = { tries++ }),
+        title = "Save is premium",
+        options = JchuViewerOptions(
+            save = JchuFeatureState.premium(subscribed),
+            onLockedClick = { feature, _ -> onPaywall(feature) },
+        ),
         onBack = onBack,
     )
-}

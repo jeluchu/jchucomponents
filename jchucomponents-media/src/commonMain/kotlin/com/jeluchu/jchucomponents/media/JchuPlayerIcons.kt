@@ -1,5 +1,6 @@
 package com.jeluchu.jchucomponents.media
 
+import com.jeluchu.jchucomponents.media.resources.ic_deco_lock_solid
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Forward30
 import androidx.compose.material.icons.rounded.Forward5
@@ -46,7 +47,8 @@ data class JchuPlayerIcons(
     val exitFullScreen: ImageVector,
     val pictureInPicture: ImageVector,
     val repeat: ImageVector,
-    val repeatOne: ImageVector
+    val repeatOne: ImageVector,
+    val lock: ImageVector
 )
 
 /** Default values of the player controls. */
@@ -83,6 +85,7 @@ object JchuPlayerDefaults {
             exitFullScreen = vectorResource(Res.drawable.ic_deco_full_screen_minimize),
             pictureInPicture = vectorResource(Res.drawable.ic_deco_picture_in_picture),
             repeat = vectorResource(Res.drawable.ic_deco_repeat),
-            repeatOne = vectorResource(Res.drawable.ic_deco_repeat_one)
+            repeatOne = vectorResource(Res.drawable.ic_deco_repeat_one),
+            lock = vectorResource(Res.drawable.ic_deco_lock_solid)
         )
 }

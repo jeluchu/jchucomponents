@@ -1,5 +1,9 @@
 package com.jeluchu.catalog.compose
 
+import androidx.compose.runtime.CompositionLocalProvider
+import com.jeluchu.jchucomponents.pdf.JchuPdfReaderOptions
+import com.jeluchu.jchucomponents.pdf.LocalJchuPdfReaderOptions
+import com.jeluchu.jchucomponents.ui.composables.features.JchuFeatureState
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -15,4 +19,10 @@ internal fun PdfDemo(onOpen: () -> Unit) {
 }
 
 @Composable
-internal fun PdfDemoScreen(onBack: () -> Unit) = JchuPdfReaderScreen(url = SAMPLE_PDF, onBack = onBack)
+internal fun PdfDemoScreen(subscribed: Boolean, onPaywall: (Any) -> Unit, onBack: () -> Unit) =
+    CompositionLocalProvider(
+        LocalJchuPdfReaderOptions provides
+            JchuPdfReaderOptions(share = JchuFeatureState.premium(subscribed), onLockedClick = onPaywall),
+    ) {
+        JchuPdfReaderScreen(url = SAMPLE_PDF, onBack = onBack)
+    }

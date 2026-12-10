@@ -2,6 +2,9 @@
 
 package com.jeluchu.jchucomponents.web
 
+import com.jeluchu.jchucomponents.ui.composables.features.JchuFeature
+import androidx.compose.ui.graphics.takeOrElse
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.foundation.background
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.foundation.layout.safeDrawing
@@ -49,6 +52,9 @@ import org.jetbrains.compose.resources.stringResource
  * progress bar while loading. Back goes through the history of the page before calling [onBack].
  *
  * @param title Fixed title; the title of the page when `null`.
+ * @param features Which buttons show, and which are premium.
+ * @param onLockedClick A premium function was pressed; navigate to the app's subscription screen from here.
+ * @param colors Colors of the screen and its top bar.
  * @param actions Extra buttons at the end of the top bar.
  * @param showTopBar Turn it off to draw only the page, with your own navigation.
  * @param showHost Shows the host under the title.
@@ -61,9 +67,9 @@ fun JchuWebScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
     title: String? = null,
-    showReload: Boolean = true,
-    showShare: Boolean = true,
-    showOpenInBrowser: Boolean = true,
+    features: JchuWebFeatures = JchuWebFeatures(),
+    onLockedClick: (JchuWebFeature) -> Unit = {},
+    colors: JchuWebColors = JchuWebColors(),
     state: JchuWebViewState = rememberJchuWebViewState(),
     icons: JchuWebIcons = JchuWebDefaults.icons(),
     showTopBar: Boolean = true,
@@ -80,9 +86,17 @@ fun JchuWebScreen(
     Scaffold(
         modifier = modifier,
         contentWindowInsets = WindowInsets.safeDrawing,
+        containerColor = colors.container.takeOrElse { MaterialTheme.colorScheme.background },
+        contentColor = colors.content.takeOrElse { MaterialTheme.colorScheme.onBackground },
         topBar = {
             if (showTopBar) TopAppBar(
                 windowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = colors.topBarContainer.takeOrElse { colors.container },
+                    navigationIconContentColor = colors.content,
+                    titleContentColor = colors.content,
+                    actionIconContentColor = colors.content,
+                ),
                 navigationIcon = {
                     IconButton(onClick = back) {
                         Icon(icons.back, contentDescription = stringResource(Res.string.jchu_web_back))
@@ -99,38 +113,50 @@ fun JchuWebScreen(
                         if (showHost) Text(
                             text = hostOf(current),
                             style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            color = colors.secondaryContent.takeOrElse { MaterialTheme.colorScheme.onSurfaceVariant },
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
                     }
                 },
                 actions = {
-                    if (showReload) {
+                    val reloadLabel = stringResource(Res.string.jchu_web_reload)
+                    JchuFeature(
+                        state = features.reload,
+                        lockIcon = icons.lock,
+                        label = reloadLabel,
+                        onLockedClick = { onLockedClick(JchuWebFeature.Reload) },
+                        lockContainerColor = colors.lockContainer,
+                        lockContentColor = colors.lockContent,
+                    ) {
                         IconButton(onClick = state::reload) {
-                            Icon(
-                                icons.reload,
-                                contentDescription = stringResource(Res.string.jchu_web_reload),
-                                modifier = Modifier.size(22.dp),
-                            )
+                            Icon(icons.reload, contentDescription = reloadLabel, modifier = Modifier.size(22.dp))
                         }
                     }
-                    if (showShare) {
+                    val shareLabel = stringResource(Res.string.jchu_web_share)
+                    JchuFeature(
+                        state = features.share,
+                        lockIcon = icons.lock,
+                        label = shareLabel,
+                        onLockedClick = { onLockedClick(JchuWebFeature.Share) },
+                        lockContainerColor = colors.lockContainer,
+                        lockContentColor = colors.lockContent,
+                    ) {
                         IconButton(onClick = { links.share(current) }) {
-                            Icon(
-                                icons.share,
-                                contentDescription = stringResource(Res.string.jchu_web_share),
-                                modifier = Modifier.size(22.dp),
-                            )
+                            Icon(icons.share, contentDescription = shareLabel, modifier = Modifier.size(22.dp))
                         }
                     }
-                    if (showOpenInBrowser) {
+                    val openInBrowserLabel = stringResource(Res.string.jchu_web_open_browser)
+                    JchuFeature(
+                        state = features.openInBrowser,
+                        lockIcon = icons.lock,
+                        label = openInBrowserLabel,
+                        onLockedClick = { onLockedClick(JchuWebFeature.OpenInBrowser) },
+                        lockContainerColor = colors.lockContainer,
+                        lockContentColor = colors.lockContent,
+                    ) {
                         IconButton(onClick = { links.openInBrowser(current) }) {
-                            Icon(
-                                icons.openInBrowser,
-                                contentDescription = stringResource(Res.string.jchu_web_open_browser),
-                                modifier = Modifier.size(22.dp),
-                            )
+                            Icon(icons.openInBrowser, contentDescription = openInBrowserLabel, modifier = Modifier.size(22.dp))
                         }
                     }
                     actions()
@@ -151,6 +177,7 @@ fun JchuWebScreen(
             if (state.isLoading) {
                 LinearWavyProgressIndicator(
                     progress = { state.progress },
+                    color = colors.progress.takeOrElse { MaterialTheme.colorScheme.primary },
                     modifier = Modifier.align(Alignment.TopCenter).fillMaxWidth(),
                 )
             }
@@ -159,7 +186,7 @@ fun JchuWebScreen(
                 errorContent(state::reload)
             } else if (state.hasError) {
                 Column(
-                    modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).padding(24.dp),
+                    modifier = Modifier.fillMaxSize().background(colors.container.takeOrElse { MaterialTheme.colorScheme.background }).padding(24.dp),
                     verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {

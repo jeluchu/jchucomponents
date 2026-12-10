@@ -1,5 +1,6 @@
 package com.jeluchu.jchucomponents.pdf
 
+import com.jeluchu.jchucomponents.pdf.resources.ic_deco_lock_solid
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -21,6 +22,7 @@ data class JchuPdfReaderIcons(
     val nextPage: ImageVector,
     val rotateLeft: ImageVector,
     val rotateRight: ImageVector,
+    val lock: ImageVector,
 )
 
 /**
@@ -42,5 +44,6 @@ object JchuPdfReaderDefaults {
             nextPage = vectorResource(Res.drawable.ic_deco_arrow_right),
             rotateLeft = vectorResource(Res.drawable.ic_deco_arrow_rotate_left),
             rotateRight = vectorResource(Res.drawable.ic_deco_arrow_rotate_right),
+            lock = vectorResource(Res.drawable.ic_deco_lock_solid),
         )
 }

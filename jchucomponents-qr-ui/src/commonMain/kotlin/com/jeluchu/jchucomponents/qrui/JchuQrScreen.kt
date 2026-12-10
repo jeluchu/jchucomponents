@@ -2,6 +2,11 @@
 
 package com.jeluchu.jchucomponents.qrui
 
+import com.jeluchu.jchucomponents.ui.composables.features.JchuFeature
+import com.jeluchu.jchucomponents.ui.composables.features.JchuFeatureState
+import androidx.compose.ui.graphics.takeOrElse
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.aspectRatio
@@ -65,14 +70,15 @@ import org.jetbrains.compose.resources.stringResource
 
 /**
  * Full screen with the QR code of [content] and buttons to share it as an image and to copy the content.
- * The code is always black on white so it can be read with dark themes too.
  *
  * @param message Text under the code, such as what happens when it is scanned.
  * @param showContent Shows [content] under the code; turn it off for tokens the user should not read.
- * Copy is hidden too then, unless [showCopy] says otherwise.
+ * Copy is hidden too then, unless [features] says otherwise.
+ * @param features Which buttons show, and which are premium.
+ * @param onLockedClick A premium function was pressed; navigate to the app's subscription screen from here.
  * @param style Shape of the modules.
  * @param logo Drawn in the middle of the code.
- * @param color Color of the code, much darker than white.
+ * @param colors Colors of the screen, the code and the buttons.
  * @param topBarActions Extra buttons at the end of the top bar.
  * @param actions Extra buttons next to share and copy.
  * @param footer Extra content below the buttons.
@@ -85,11 +91,12 @@ fun JchuQrScreen(
     title: String? = null,
     message: String? = null,
     showContent: Boolean = true,
-    showShare: Boolean = true,
-    showCopy: Boolean = showContent,
+    features: JchuQrFeatures =
+        JchuQrFeatures(copy = if (showContent) JchuFeatureState.Enabled else JchuFeatureState.Hidden),
+    onLockedClick: (JchuQrFeature) -> Unit = {},
     style: JchuQrStyle = JchuQrStyle.Rounded,
     logo: Painter? = null,
-    color: Color = Color.Black,
+    colors: JchuQrColors = JchuQrColors(),
     icons: JchuQrIcons = JchuQrDefaults.icons(),
     topBarActions: @Composable RowScope.() -> Unit = {},
     actions: @Composable () -> Unit = {},
@@ -111,14 +118,15 @@ fun JchuQrScreen(
     val code: @Composable (Modifier) -> Unit = { codeModifier ->
         JchuQrCode(
             content = content,
-            color = color,
+            color = colors.code,
+            background = colors.codeBackground,
             style = style,
             logo = logo,
             modifier = codeModifier
                 .clip(RoundedCornerShape(28.dp))
                 // The capture goes inside the rounded clip so the shared image stays square.
                 .captureable(capture)
-                .background(Color.White)
+                .background(colors.codeBackground)
                 .padding(12.dp),
         )
     }
@@ -130,30 +138,56 @@ fun JchuQrScreen(
             Text(
                 text = content,
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = colors.secondaryContent.takeOrElse { MaterialTheme.colorScheme.onSurfaceVariant },
                 textAlign = TextAlign.Center,
                 maxLines = 3,
                 overflow = TextOverflow.Ellipsis,
             )
         }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally)) {
-            if (showShare) {
-                Button(onClick = {
-                    scope.launch { capture.captureToPngBytes()?.let { platform.share(it, content) } }
-                }) {
+            val shareLabel = stringResource(Res.string.jchu_qr_share)
+            JchuFeature(
+                state = features.share,
+                lockIcon = icons.lock,
+                label = shareLabel,
+                onLockedClick = { onLockedClick(JchuQrFeature.Share) },
+                lockContainerColor = colors.lockContainer,
+                lockContentColor = colors.lockContent,
+            ) {
+                Button(
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = colors.shareContainer,
+                        contentColor = colors.shareContent,
+                    ),
+                    onClick = { scope.launch { capture.captureToPngBytes()?.let { platform.share(it, content) } } },
+                ) {
                     Icon(icons.share, contentDescription = null, modifier = Modifier.padding(end = 8.dp).size(18.dp))
-                    Text(stringResource(Res.string.jchu_qr_share))
+                    Text(shareLabel)
                 }
             }
-            if (showCopy) {
-                FilledTonalButton(onClick = {
-                    scope.launch {
-                        platform.copy(content)
-                        copied = true
-                    }
-                }) {
+            val copyLabel = stringResource(if (copied) Res.string.jchu_qr_copied else Res.string.jchu_qr_copy)
+            JchuFeature(
+                state = features.copy,
+                lockIcon = icons.lock,
+                label = copyLabel,
+                onLockedClick = { onLockedClick(JchuQrFeature.Copy) },
+                lockContainerColor = colors.lockContainer,
+                lockContentColor = colors.lockContent,
+            ) {
+                FilledTonalButton(
+                    colors = ButtonDefaults.filledTonalButtonColors(
+                        containerColor = colors.copyContainer,
+                        contentColor = colors.copyContent,
+                    ),
+                    onClick = {
+                        scope.launch {
+                            platform.copy(content)
+                            copied = true
+                        }
+                    },
+                ) {
                     Icon(icons.copy, contentDescription = null, modifier = Modifier.padding(end = 8.dp).size(18.dp))
-                    Text(stringResource(if (copied) Res.string.jchu_qr_copied else Res.string.jchu_qr_copy))
+                    Text(copyLabel)
                 }
             }
             actions()
@@ -164,6 +198,8 @@ fun JchuQrScreen(
     Scaffold(
         modifier = modifier,
         contentWindowInsets = WindowInsets.safeDrawing,
+        containerColor = colors.container.takeOrElse { MaterialTheme.colorScheme.background },
+        contentColor = colors.content.takeOrElse { MaterialTheme.colorScheme.onBackground },
         topBar = {
             TopAppBar(
                 windowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),
@@ -180,6 +216,12 @@ fun JchuQrScreen(
                     )
                 },
                 actions = topBarActions,
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = colors.topBarContainer.takeOrElse { colors.container },
+                    navigationIconContentColor = colors.content,
+                    titleContentColor = colors.content,
+                    actionIconContentColor = colors.content,
+                ),
             )
         },
     ) { padding ->

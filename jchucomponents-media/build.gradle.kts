@@ -34,6 +34,8 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             api(compose.runtime)
+            // JchuFeatureState is part of the public API.
+            api(project(":jchucomponents-ui"))
             implementation(compose.ui)
             implementation(compose.foundation)
             implementation(compose.animation)

@@ -1,5 +1,6 @@
 package com.jeluchu.jchucomponents.web
 
+import com.jeluchu.jchucomponents.web.resources.ic_deco_lock_solid
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -19,6 +20,7 @@ data class JchuWebIcons(
     val share: ImageVector,
     val openInBrowser: ImageVector,
     val error: ImageVector,
+    val lock: ImageVector,
 )
 
 /** Default values of the web screen. */
@@ -32,5 +34,6 @@ object JchuWebDefaults {
             share = vectorResource(Res.drawable.ic_deco_share_android_solid),
             openInBrowser = vectorResource(Res.drawable.ic_deco_open_solid),
             error = vectorResource(Res.drawable.ic_deco_link_off_solid),
+            lock = vectorResource(Res.drawable.ic_deco_lock_solid),
         )
 }
