@@ -111,6 +111,11 @@ fun BoxScope.JchuPlayerControls(
         }
     }
 
+    // The end of the video brings the controls back, so there is a way to replay or leave.
+    LaunchedEffect(player.state) {
+        if (player.state == JchuPlaybackState.Ended) visible = true
+    }
+
     BoxWithConstraints(
         modifier =
             modifier

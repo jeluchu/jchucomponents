@@ -35,7 +35,7 @@ Apple targets are ARM64 only: `iosArm64`, `iosSimulatorArm64` and
 | `jchucomponents-android` | ✅ | — | — | — | Android-only utilities: Context and lifecycle extensions, ViewModel base, media player and Google Play in-app updates |
 | `jchucomponents-ui` | ✅ | ✅ | — | ✅ | Compose Multiplatform components for Android, iOS ARM and JVM desktop, plus Android-specific extras (resources, Coil, scaffolds) in `androidMain` |
 | `jchucomponents-pdf` | ✅ | ✅ | — | — | Compose Multiplatform PDF reader with Android PdfRenderer and iOS PDFKit (iOS ARM targets) |
-| `jchucomponents-media` | ✅ | ✅ | — | — | Compose Multiplatform video and audio player (Media3 and AVPlayer) |
+| `jchucomponents-media` | ✅ | ✅ | — | — | Compose Multiplatform video and audio player (Media3 and AVPlayer), with a ready full screen video screen |
 | `jchucomponents-gallery` | ✅ | ✅ | — | — | Gallery grid and full screen viewer with zoom, video, share and save. Saving on iOS needs `NSPhotoLibraryAddUsageDescription` |
 | `jchucomponents-navigation3` | ✅ | ✅ | — | ✅ | Compose Multiplatform Navigation 3 annotations, helpers and KSP processor (iOS ARM targets) |
 | `jchucomponents-bom` | ✅ | ✅ | ✅ | ✅ | Aligned versions for every module |

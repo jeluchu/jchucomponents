@@ -25,7 +25,13 @@ fun CatalogApp() {
 
     var showWeb by rememberSaveable { mutableStateOf(false) }
 
+    var showVideo by rememberSaveable { mutableStateOf(false) }
+
     MaterialTheme {
+        if (showVideo) {
+            VideoDemoScreen(onBack = { showVideo = false })
+            return@MaterialTheme
+        }
         if (showWeb) {
             WebDemoScreen(onBack = { showWeb = false })
             return@MaterialTheme
@@ -48,6 +54,7 @@ fun CatalogApp() {
             GalleryDemo(onOpen = { showGallery = true })
             PdfDemo(onOpen = { showPdf = true })
             WebDemo(onOpen = { showWeb = true })
+            VideoDemo(onOpen = { showVideo = true })
         }
     }
 }

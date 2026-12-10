@@ -1,0 +1,95 @@
+package com.jeluchu.jchucomponents.media
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+
+/**
+ * Full screen player for one video: black background and the library controls, with back, title,
+ * picture-in-picture and, on Android, a button that switches to landscape.
+ *
+ * The video pauses when the app goes to the background and the screen stays on while it plays. On Android,
+ * see [JchuLandscapeImmersiveEffect] and [rememberJchuPictureInPicture] for what the activity has to declare.
+ *
+ * @param url An http(s) URL or a local file path.
+ */
+@Composable
+fun JchuVideoScreen(
+    url: String,
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier,
+    title: String? = null,
+    autoPlay: Boolean = true,
+    config: JchuMediaPlayerConfig = JchuMediaPlayerConfig(),
+    labels: JchuPlayerLabels = JchuPlayerLabels(),
+    icons: JchuPlayerIcons = JchuPlayerDefaults.icons()
+) {
+    val items = remember(url, title) { listOf(JchuMediaItem(url = url, title = title)) }
+    JchuVideoScreen(
+        items = items,
+        onBack = onBack,
+        modifier = modifier,
+        autoPlay = autoPlay,
+        config = config,
+        labels = labels,
+        icons = icons
+    )
+}
+
+/**
+ * Full screen player for a playlist; the controls add previous and next, and the title follows the item playing.
+ *
+ * @param startIndex Item to start from.
+ */
+@Composable
+fun JchuVideoScreen(
+    items: List<JchuMediaItem>,
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier,
+    startIndex: Int = 0,
+    autoPlay: Boolean = true,
+    config: JchuMediaPlayerConfig = JchuMediaPlayerConfig(),
+    labels: JchuPlayerLabels = JchuPlayerLabels(),
+    icons: JchuPlayerIcons = JchuPlayerDefaults.icons()
+) {
+    val player = rememberJchuMediaPlayer(items = items, startIndex = startIndex, autoPlay = autoPlay, config = config)
+    val pictureInPicture = rememberJchuPictureInPicture()
+    val isInPictureInPicture = videoScreenLifecycle(player)
+    var isLandscape by rememberSaveable { mutableStateOf(false) }
+
+    // Back leaves landscape first.
+    val back = { if (isLandscape) isLandscape = false else onBack() }
+    VideoBackHandler(onBack = back)
+    if (isLandscape) JchuLandscapeImmersiveEffect()
+
+    Box(modifier = modifier.fillMaxSize().background(Color.Black)) {
+        JchuVideoPlayer(
+            player = player,
+            modifier = Modifier.fillMaxSize(),
+            controls = {
+                // The small picture-in-picture window only shows the video.
+                if (!isInPictureInPicture) {
+                    JchuPlayerControls(
+                        player = player,
+                        modifier = Modifier.safeDrawingPadding(),
+                        onBack = back,
+                        onToggleFullScreen = if (canToggleLandscape) ({ isLandscape = !isLandscape }) else null,
+                        isFullScreen = isLandscape,
+                        pictureInPicture = pictureInPicture,
+                        labels = labels,
+                        icons = icons
+                    )
+                }
+            }
+        )
+    }
+}
