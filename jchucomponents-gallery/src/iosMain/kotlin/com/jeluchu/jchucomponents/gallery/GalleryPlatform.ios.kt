@@ -41,10 +41,10 @@ private class IosGalleryExporter : GalleryExporter {
     override val canSave: Boolean =
         NSBundle.mainBundle.objectForInfoDictionaryKey("NSPhotoLibraryAddUsageDescription") != null
 
-    override suspend fun share(item: JchuGalleryItem) {
+    override suspend fun share(item: JchuGalleryItem, text: String?) {
         val url = download(item)
         val presenter = checkNotNull(topViewController()) { "There is no screen to share from." }
-        val controller = UIActivityViewController(activityItems = listOf(url), applicationActivities = null)
+        val controller = UIActivityViewController(activityItems = listOfNotNull(url, text), applicationActivities = null)
         if (!canSave) controller.excludedActivityTypes = listOf(UIActivityTypeSaveToCameraRoll)
         val popover = (controller as UIViewController).popoverPresentationController
         popover?.sourceView = presenter.view

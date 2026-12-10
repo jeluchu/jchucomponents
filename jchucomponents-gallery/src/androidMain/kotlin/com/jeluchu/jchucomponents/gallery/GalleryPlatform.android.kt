@@ -33,12 +33,13 @@ private class AndroidGalleryExporter(private val context: Context) : GalleryExpo
     // Before Android 10 saving needs a storage permission that the app would have to request.
     override val canSave: Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
 
-    override suspend fun share(item: JchuGalleryItem) {
+    override suspend fun share(item: JchuGalleryItem, text: String?) {
         val file = download(item)
         val uri = FileProvider.getUriForFile(context, "${context.packageName}.jchucomponents.gallery.files", file)
         val send = Intent(Intent.ACTION_SEND).apply {
             type = mimeTypeOf(file, item)
             putExtra(Intent.EXTRA_STREAM, uri)
+            text?.let { putExtra(Intent.EXTRA_TEXT, it) }
             clipData = ClipData.newRawUri(item.title, uri)
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }

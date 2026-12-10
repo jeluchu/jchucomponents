@@ -3,6 +3,14 @@
 package com.jeluchu.jchucomponents.web
 
 import androidx.compose.foundation.background
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.calculateStartPadding
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -42,6 +50,10 @@ import org.jetbrains.compose.resources.stringResource
  *
  * @param title Fixed title; the title of the page when `null`.
  * @param actions Extra buttons at the end of the top bar.
+ * @param showTopBar Turn it off to draw only the page, with your own navigation.
+ * @param showHost Shows the host under the title.
+ * @param errorContent Replaces the error screen; call its argument to retry.
+ * @param overlay Drawn over the page, such as a floating button or a banner.
  */
 @Composable
 fun JchuWebScreen(
@@ -54,6 +66,10 @@ fun JchuWebScreen(
     showOpenInBrowser: Boolean = true,
     state: JchuWebViewState = rememberJchuWebViewState(),
     icons: JchuWebIcons = JchuWebDefaults.icons(),
+    showTopBar: Boolean = true,
+    showHost: Boolean = true,
+    errorContent: (@Composable (retry: () -> Unit) -> Unit)? = null,
+    overlay: @Composable BoxScope.() -> Unit = {},
     actions: @Composable RowScope.() -> Unit = {},
 ) {
     val links = rememberWebLinks()
@@ -63,8 +79,10 @@ fun JchuWebScreen(
 
     Scaffold(
         modifier = modifier,
+        contentWindowInsets = WindowInsets.safeDrawing,
         topBar = {
-            TopAppBar(
+            if (showTopBar) TopAppBar(
+                windowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),
                 navigationIcon = {
                     IconButton(onClick = back) {
                         Icon(icons.back, contentDescription = stringResource(Res.string.jchu_web_back))
@@ -78,7 +96,7 @@ fun JchuWebScreen(
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
-                        Text(
+                        if (showHost) Text(
                             text = hostOf(current),
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -120,7 +138,15 @@ fun JchuWebScreen(
             )
         },
     ) { padding ->
-        Box(modifier = Modifier.fillMaxSize().padding(padding)) {
+        // No bottom padding: the page runs under the navigation bar or home indicator, with nothing painted there.
+        val direction = LocalLayoutDirection.current
+        Box(
+            modifier = Modifier.fillMaxSize().padding(
+                start = padding.calculateStartPadding(direction),
+                top = padding.calculateTopPadding(),
+                end = padding.calculateEndPadding(direction),
+            ),
+        ) {
             JchuWebView(url = url, state = state, modifier = Modifier.fillMaxSize())
             if (state.isLoading) {
                 LinearWavyProgressIndicator(
@@ -128,7 +154,10 @@ fun JchuWebScreen(
                     modifier = Modifier.align(Alignment.TopCenter).fillMaxWidth(),
                 )
             }
-            if (state.hasError) {
+            overlay()
+            if (state.hasError && errorContent != null) {
+                errorContent(state::reload)
+            } else if (state.hasError) {
                 Column(
                     modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).padding(24.dp),
                     verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),

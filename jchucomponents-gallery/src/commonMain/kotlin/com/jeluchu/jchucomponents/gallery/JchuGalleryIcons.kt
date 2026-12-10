@@ -7,6 +7,7 @@ import com.jeluchu.jchucomponents.gallery.resources.Res
 import com.jeluchu.jchucomponents.gallery.resources.ic_deco_arrow_left
 import com.jeluchu.jchucomponents.gallery.resources.ic_deco_download_solid
 import com.jeluchu.jchucomponents.gallery.resources.ic_deco_image_error_solid
+import com.jeluchu.jchucomponents.gallery.resources.ic_deco_lock_solid
 import com.jeluchu.jchucomponents.gallery.resources.ic_deco_play_solid
 import com.jeluchu.jchucomponents.gallery.resources.ic_deco_share_android_solid
 import org.jetbrains.compose.resources.vectorResource
@@ -24,6 +25,7 @@ data class JchuGalleryIcons(
     val save: ImageVector,
     val play: ImageVector,
     val error: ImageVector,
+    val lock: ImageVector,
 )
 
 /** Default values of the gallery screens. */
@@ -37,5 +39,6 @@ object JchuGalleryDefaults {
             save = vectorResource(Res.drawable.ic_deco_download_solid),
             play = vectorResource(Res.drawable.ic_deco_play_solid),
             error = vectorResource(Res.drawable.ic_deco_image_error_solid),
+            lock = vectorResource(Res.drawable.ic_deco_lock_solid),
         )
 }

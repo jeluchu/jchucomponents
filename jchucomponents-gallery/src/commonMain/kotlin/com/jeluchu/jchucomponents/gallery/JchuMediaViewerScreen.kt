@@ -1,6 +1,20 @@
+@file:OptIn(ExperimentalMaterial3ExpressiveApi::class)
+
 package com.jeluchu.jchucomponents.gallery
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.ui.graphics.takeOrElse
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.material3.LoadingIndicator
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
@@ -13,15 +27,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -75,11 +86,12 @@ import org.jetbrains.compose.resources.stringResource
  * later; the button is hidden otherwise.
  *
  * @param initialIndex Item shown first.
- * @param showShare Shows the share button, which sends the file itself.
- * @param showSave Shows the button that saves the file to the device's photo library.
+ * @param options Which buttons show, premium lock, share text, zoom and colors.
  * @param icons Icons of the viewer.
+ * @param topBarActions Extra buttons at the end of the top bar.
+ * @param loading Shown while an image loads.
  * @param actions Extra buttons for the item on screen, built with [JchuViewerActionButton] and placed
- * after save and share. An app that gates saving or sharing can hide the default buttons and add its own.
+ * after save and share.
  */
 @Composable
 fun JchuMediaViewerScreen(
@@ -87,9 +99,10 @@ fun JchuMediaViewerScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
     initialIndex: Int = 0,
-    showShare: Boolean = true,
-    showSave: Boolean = true,
+    options: JchuViewerOptions = JchuViewerOptions(),
     icons: JchuGalleryIcons = JchuGalleryDefaults.icons(),
+    topBarActions: @Composable RowScope.(JchuGalleryItem) -> Unit = {},
+    loading: @Composable () -> Unit = { JchuViewerLoading(options.colors.content) },
     actions: @Composable (JchuGalleryItem) -> Unit = {},
 ) {
     val pagerState = rememberPagerState(initialPage = initialIndex.coerceIn(0, maxOf(items.lastIndex, 0))) { items.size }
@@ -98,6 +111,7 @@ fun JchuMediaViewerScreen(
     var notice by remember { mutableStateOf<StringResource?>(null) }
     val exporter = rememberGalleryExporter()
     val scope = rememberCoroutineScope()
+    val colors = options.colors
     val current = items.getOrNull(pagerState.currentPage)
 
     LaunchedEffect(notice) {
@@ -125,7 +139,7 @@ fun JchuMediaViewerScreen(
         }
     }
 
-    Box(modifier = modifier.fillMaxSize().background(Color.Black)) {
+    Box(modifier = modifier.fillMaxSize().background(colors.background)) {
         HorizontalPager(state = pagerState, modifier = Modifier.fillMaxSize()) { page ->
             val item = items[page]
             if (item.type == JchuGalleryItemType.Video) {
@@ -134,6 +148,9 @@ fun JchuMediaViewerScreen(
                 ImagePage(
                     item = item,
                     errorIcon = icons.error,
+                    maxScale = options.maxScale,
+                    contentColor = colors.content,
+                    loading = loading,
                     isActive = page == pagerState.settledPage,
                     onTap = { showBars = !showBars },
                 )
@@ -153,7 +170,7 @@ fun JchuMediaViewerScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(Brush.verticalGradient(listOf(Color.Black.copy(alpha = 0.6f), Color.Transparent)))
-                    .statusBarsPadding()
+                    .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))
                     .padding(horizontal = 8.dp, vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -162,28 +179,29 @@ fun JchuMediaViewerScreen(
                     Icon(
                         imageVector = icons.back,
                         contentDescription = stringResource(Res.string.jchu_gallery_back),
-                        tint = Color.White,
+                        tint = colors.content,
                     )
                 }
-                Column {
-                    current?.title?.let {
+                Column(modifier = Modifier.weight(1f)) {
+                    current?.title?.takeIf { options.showTitle }?.let {
                         Text(
                             text = it,
-                            color = Color.White,
+                            color = colors.content,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                         )
                     }
-                    if (items.size > 1) {
+                    if (items.size > 1 && options.showCounter) {
                         Text(
                             text = "${pagerState.currentPage + 1} / ${items.size}",
-                            color = Color.White.copy(alpha = 0.8f),
+                            color = colors.content.copy(alpha = 0.8f),
                             style = MaterialTheme.typography.labelMedium,
                         )
                     }
                 }
+                current?.let { topBarActions(it) }
             }
         }
 
@@ -195,14 +213,22 @@ fun JchuMediaViewerScreen(
                 exit = fadeOut(),
             ) {
                 Row(
-                    modifier = Modifier.navigationBarsPadding().padding(20.dp),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        // Keeps the buttons readable over a bright image.
+                        .background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.6f))))
+                        .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal))
+                        .padding(20.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
                 ) {
-                    if (showSave && exporter.canSave) {
-                        JchuViewerActionButton(
+                    if (options.showSave && exporter.canSave) {
+                        ViewerButton(
                             icon = icons.save,
                             label = stringResource(Res.string.jchu_gallery_save),
                             enabled = !isBusy,
+                            options = options,
+                            lockIcon = icons.lock,
+                            onLocked = { options.onLockedClick(current) },
                             onClick = {
                                 export(
                                     failure = Res.string.jchu_gallery_save_error,
@@ -211,15 +237,22 @@ fun JchuMediaViewerScreen(
                             },
                         )
                     }
-                    if (showShare) {
-                        JchuViewerActionButton(
+                    if (options.showShare) {
+                        ViewerButton(
                             icon = icons.share,
                             label = stringResource(Res.string.jchu_gallery_share),
                             enabled = !isBusy,
-                            onClick = { export(Res.string.jchu_gallery_share_error) { exporter.share(current) } },
+                            options = options,
+                            lockIcon = icons.lock,
+                            onLocked = { options.onLockedClick(current) },
+                            onClick = {
+                                export(Res.string.jchu_gallery_share_error) {
+                                    exporter.share(current, options.shareText(current))
+                                }
+                            },
                         )
                     }
-                    actions(current)
+                    CompositionLocalProvider(LocalViewerColors provides colors) { actions(current) }
                 }
             }
         }
@@ -227,10 +260,63 @@ fun JchuMediaViewerScreen(
         NoticePill(
             isBusy = isBusy,
             notice = if (isBusy) Res.string.jchu_gallery_downloading else notice,
-            modifier = Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 64.dp),
+            colors = colors,
+            modifier = Modifier
+                .align(Alignment.TopCenter)
+                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top))
+                .padding(top = 64.dp),
         )
     }
 }
+
+/** Loader of the viewer: the Material 3 Expressive morphing shapes. */
+@Composable
+fun JchuViewerLoading(color: Color = Color.White, modifier: Modifier = Modifier) {
+    LoadingIndicator(modifier = modifier.size(64.dp), color = color)
+}
+
+/** A built in button, with a padlock while the function is locked. */
+@Composable
+private fun ViewerButton(
+    icon: ImageVector,
+    label: String,
+    enabled: Boolean,
+    options: JchuViewerOptions,
+    lockIcon: ImageVector,
+    onLocked: () -> Unit,
+    onClick: () -> Unit,
+) {
+    val colors = options.colors
+    CompositionLocalProvider(LocalViewerColors provides colors) {
+        Box {
+            JchuViewerActionButton(
+                icon = icon,
+                label = label,
+                enabled = enabled,
+                onClick = if (options.locked) onLocked else onClick,
+            )
+            if (options.locked) {
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .offset(x = 4.dp, y = (-4).dp)
+                        .size(20.dp)
+                        .background(colors.lockContainer.takeOrElse { MaterialTheme.colorScheme.primaryContainer }, CircleShape),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        imageVector = lockIcon,
+                        contentDescription = null,
+                        tint = colors.lockContent.takeOrElse { MaterialTheme.colorScheme.onPrimaryContainer },
+                        modifier = Modifier.size(12.dp),
+                    )
+                }
+            }
+        }
+    }
+}
+
+private val LocalViewerColors = staticCompositionLocalOf { JchuViewerColors() }
 
 /** Square translucent button of the bar at the bottom of [JchuMediaViewerScreen]. */
 @Composable
@@ -241,20 +327,21 @@ fun JchuViewerActionButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
 ) {
+    val colors = LocalViewerColors.current
     Box(
         modifier = modifier
             .size(52.dp)
             .clip(RoundedCornerShape(18.dp))
-            .background(Color.White.copy(alpha = 0.18f))
+            .background(colors.actionContainer)
             .clickable(enabled = enabled, role = Role.Button, onClickLabel = label, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(imageVector = icon, contentDescription = label, tint = Color.White.copy(alpha = if (enabled) 1f else 0.4f))
+        Icon(imageVector = icon, contentDescription = label, tint = colors.content.copy(alpha = if (enabled) 1f else 0.4f))
     }
 }
 
 @Composable
-private fun NoticePill(isBusy: Boolean, notice: StringResource?, modifier: Modifier) {
+private fun NoticePill(isBusy: Boolean, notice: StringResource?, colors: JchuViewerColors, modifier: Modifier) {
     // Keeps the last message while the pill animates out.
     var last by remember { mutableStateOf<StringResource?>(null) }
     if (notice != null) last = notice
@@ -265,13 +352,15 @@ private fun NoticePill(isBusy: Boolean, notice: StringResource?, modifier: Modif
         enter = fadeIn() + slideInVertically { -it / 2 },
         exit = fadeOut() + slideOutVertically { -it / 2 },
     ) {
-        Surface(shape = CircleShape, color = MaterialTheme.colorScheme.primaryContainer, shadowElevation = 4.dp) {
+        val container = colors.noticeContainer.takeOrElse { MaterialTheme.colorScheme.primaryContainer }
+        val content = colors.noticeContent.takeOrElse { MaterialTheme.colorScheme.onPrimaryContainer }
+        Surface(shape = CircleShape, color = container, contentColor = content, shadowElevation = 4.dp) {
             Row(
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                if (isBusy) CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
+                if (isBusy) LoadingIndicator(modifier = Modifier.size(20.dp), color = content)
                 last?.let {
                     Text(
                         text = stringResource(it),
@@ -285,8 +374,16 @@ private fun NoticePill(isBusy: Boolean, notice: StringResource?, modifier: Modif
 }
 
 @Composable
-private fun ImagePage(item: JchuGalleryItem, errorIcon: ImageVector, isActive: Boolean, onTap: () -> Unit) {
-    val zoomState = rememberJchuZoomState(maxScale = 3f)
+private fun ImagePage(
+    item: JchuGalleryItem,
+    errorIcon: ImageVector,
+    maxScale: Float,
+    contentColor: Color,
+    loading: @Composable () -> Unit,
+    isActive: Boolean,
+    onTap: () -> Unit,
+) {
+    val zoomState = rememberJchuZoomState(maxScale = maxScale)
     var isLoading by remember(item.url) { mutableStateOf(true) }
     var failed by remember(item.url) { mutableStateOf(false) }
 
@@ -308,12 +405,12 @@ private fun ImagePage(item: JchuGalleryItem, errorIcon: ImageVector, isActive: B
             },
             modifier = Modifier.fillMaxSize().jchuZoomable(zoomState, enableOneFingerZoom = false, onTap = { onTap() }),
         )
-        if (isLoading) CircularProgressIndicator(color = Color.White)
+        if (isLoading) loading()
         if (failed) {
             Icon(
                 imageVector = errorIcon,
                 contentDescription = stringResource(Res.string.jchu_gallery_load_error),
-                tint = Color.White.copy(alpha = 0.78f),
+                tint = contentColor.copy(alpha = 0.78f),
                 modifier = Modifier.size(56.dp),
             )
         }
@@ -329,7 +426,7 @@ private fun VideoPage(item: JchuGalleryItem, isActive: Boolean) {
             // Leaves the action bar below the native controls.
             JchuVideoPlayer(
                 player = player,
-                modifier = Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().padding(bottom = 92.dp),
+                modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).padding(bottom = 92.dp),
             )
         } else {
             item.thumbnailUrl?.let {

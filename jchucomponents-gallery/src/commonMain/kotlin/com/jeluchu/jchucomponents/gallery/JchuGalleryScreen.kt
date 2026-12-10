@@ -1,6 +1,16 @@
 package com.jeluchu.jchucomponents.gallery
 
 import androidx.compose.foundation.background
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.calculateStartPadding
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -51,6 +61,12 @@ import org.jetbrains.compose.resources.stringResource
  * @param title Top bar title, "Gallery" by default.
  * @param minCellSize The grid fits as many square cells of at least this size as it can.
  * @param icons Icons of the grid and the viewer.
+ * @param viewerOptions Buttons, premium lock, share text and colors of the viewer.
+ * @param topBarActions Extra buttons at the end of the grid's top bar.
+ * @param cellShape Shape of the cells.
+ * @param cellSpacing Space between and around the cells.
+ * @param emptyContent Shown when there are no items.
+ * @param cellOverlay Drawn over each cell, such as a premium or "new" badge.
  * @param viewerActions Extra buttons of the viewer for the item on screen, built with [JchuViewerActionButton].
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -62,8 +78,15 @@ fun JchuGalleryScreen(
     title: String? = null,
     minCellSize: Dp = 110.dp,
     icons: JchuGalleryIcons = JchuGalleryDefaults.icons(),
+    viewerOptions: JchuViewerOptions = JchuViewerOptions(),
+    topBarActions: @Composable RowScope.() -> Unit = {},
+    cellShape: Shape = RoundedCornerShape(16.dp),
+    cellSpacing: Dp = 8.dp,
+    emptyContent: @Composable () -> Unit = { Text(stringResource(Res.string.jchu_gallery_empty)) },
+    cellOverlay: @Composable BoxScope.(JchuGalleryItem) -> Unit = {},
     viewerActions: @Composable (JchuGalleryItem) -> Unit = {},
 ) {
+    val direction = LocalLayoutDirection.current
     var selected by rememberSaveable { mutableIntStateOf(NO_SELECTION) }
     // Outside the branch below so the grid keeps its scroll after closing the viewer.
     val gridState = rememberLazyGridState()
@@ -76,6 +99,7 @@ fun JchuGalleryScreen(
             onBack = { selected = NO_SELECTION },
             modifier = modifier,
             icons = icons,
+            options = viewerOptions,
             actions = viewerActions,
         )
         return
@@ -83,8 +107,11 @@ fun JchuGalleryScreen(
 
     Scaffold(
         modifier = modifier,
+        contentWindowInsets = WindowInsets.safeDrawing,
         topBar = {
             TopAppBar(
+                windowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),
+                actions = topBarActions,
                 title = { Text(title ?: stringResource(Res.string.jchu_gallery_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
@@ -99,7 +126,7 @@ fun JchuGalleryScreen(
     ) { padding ->
         if (items.isEmpty()) {
             Box(modifier = Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
-                Text(stringResource(Res.string.jchu_gallery_empty))
+                emptyContent()
             }
         } else {
             LazyVerticalGrid(
@@ -107,16 +134,18 @@ fun JchuGalleryScreen(
                 state = gridState,
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(
-                    start = 8.dp,
-                    end = 8.dp,
-                    top = padding.calculateTopPadding() + 8.dp,
-                    bottom = padding.calculateBottomPadding() + 8.dp,
+                    start = padding.calculateStartPadding(direction) + cellSpacing,
+                    end = padding.calculateEndPadding(direction) + cellSpacing,
+                    top = padding.calculateTopPadding() + cellSpacing,
+                    bottom = padding.calculateBottomPadding() + cellSpacing,
                 ),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(cellSpacing),
+                verticalArrangement = Arrangement.spacedBy(cellSpacing),
             ) {
                 itemsIndexed(items) { index, item ->
-                    GalleryCell(item = item, playIcon = icons.play, onClick = { selected = index })
+                    GalleryCell(item = item, playIcon = icons.play, shape = cellShape, onClick = { selected = index }) {
+                        cellOverlay(item)
+                    }
                 }
             }
         }
@@ -124,11 +153,17 @@ fun JchuGalleryScreen(
 }
 
 @Composable
-private fun GalleryCell(item: JchuGalleryItem, playIcon: ImageVector, onClick: () -> Unit) {
+private fun GalleryCell(
+    item: JchuGalleryItem,
+    playIcon: ImageVector,
+    shape: Shape,
+    onClick: () -> Unit,
+    overlay: @Composable BoxScope.() -> Unit,
+) {
     Box(
         modifier = Modifier
             .aspectRatio(1f)
-            .clip(RoundedCornerShape(16.dp))
+            .clip(shape)
             .background(MaterialTheme.colorScheme.surfaceVariant)
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
@@ -150,6 +185,7 @@ private fun GalleryCell(item: JchuGalleryItem, playIcon: ImageVector, onClick: (
                 Icon(imageVector = playIcon, contentDescription = item.title, tint = Color.White)
             }
         }
+        overlay()
     }
 }
 

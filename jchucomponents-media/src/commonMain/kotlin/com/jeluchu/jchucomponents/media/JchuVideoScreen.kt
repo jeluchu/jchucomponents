@@ -3,7 +3,10 @@ package com.jeluchu.jchucomponents.media
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -21,6 +24,9 @@ import androidx.compose.ui.graphics.Color
  * see [JchuLandscapeImmersiveEffect] and [rememberJchuPictureInPicture] for what the activity has to declare.
  *
  * @param url An http(s) URL or a local file path.
+ * @param skipMillis How far the skip buttons move; match it in [icons] with `JchuPlayerDefaults.icons(skipMillis)`.
+ * @param topBarActions Extra buttons in the top bar.
+ * @param overlay Drawn over the video and its controls, such as a premium banner.
  */
 @Composable
 fun JchuVideoScreen(
@@ -31,7 +37,12 @@ fun JchuVideoScreen(
     autoPlay: Boolean = true,
     config: JchuMediaPlayerConfig = JchuMediaPlayerConfig(),
     labels: JchuPlayerLabels = JchuPlayerLabels(),
-    icons: JchuPlayerIcons = JchuPlayerDefaults.icons()
+    icons: JchuPlayerIcons = JchuPlayerDefaults.icons(),
+    showPictureInPicture: Boolean = true,
+    showFullScreen: Boolean = true,
+    skipMillis: Long = 10_000L,
+    topBarActions: @Composable RowScope.() -> Unit = {},
+    overlay: @Composable BoxScope.() -> Unit = {}
 ) {
     val items = remember(url, title) { listOf(JchuMediaItem(url = url, title = title)) }
     JchuVideoScreen(
@@ -41,7 +52,12 @@ fun JchuVideoScreen(
         autoPlay = autoPlay,
         config = config,
         labels = labels,
-        icons = icons
+        icons = icons,
+        showPictureInPicture = showPictureInPicture,
+        showFullScreen = showFullScreen,
+        skipMillis = skipMillis,
+        topBarActions = topBarActions,
+        overlay = overlay
     )
 }
 
@@ -59,7 +75,12 @@ fun JchuVideoScreen(
     autoPlay: Boolean = true,
     config: JchuMediaPlayerConfig = JchuMediaPlayerConfig(),
     labels: JchuPlayerLabels = JchuPlayerLabels(),
-    icons: JchuPlayerIcons = JchuPlayerDefaults.icons()
+    icons: JchuPlayerIcons = JchuPlayerDefaults.icons(),
+    showPictureInPicture: Boolean = true,
+    showFullScreen: Boolean = true,
+    skipMillis: Long = 10_000L,
+    topBarActions: @Composable RowScope.() -> Unit = {},
+    overlay: @Composable BoxScope.() -> Unit = {}
 ) {
     val player = rememberJchuMediaPlayer(items = items, startIndex = startIndex, autoPlay = autoPlay, config = config)
     val pictureInPicture = rememberJchuPictureInPicture()
@@ -80,16 +101,19 @@ fun JchuVideoScreen(
                 if (!isInPictureInPicture) {
                     JchuPlayerControls(
                         player = player,
-                        modifier = Modifier.safeDrawingPadding(),
+                        windowInsets = WindowInsets.safeDrawing,
+                        skipMillis = skipMillis,
+                        topActions = topBarActions,
                         onBack = back,
-                        onToggleFullScreen = if (canToggleLandscape) ({ isLandscape = !isLandscape }) else null,
+                        onToggleFullScreen = if (canToggleLandscape && showFullScreen) ({ isLandscape = !isLandscape }) else null,
                         isFullScreen = isLandscape,
-                        pictureInPicture = pictureInPicture,
+                        pictureInPicture = pictureInPicture.takeIf { showPictureInPicture },
                         labels = labels,
                         icons = icons
                     )
                 }
             }
         )
+        if (!isInPictureInPicture) overlay()
     }
 }

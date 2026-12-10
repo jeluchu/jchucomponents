@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun CatalogApp() {
     var showGallery by rememberSaveable { mutableStateOf(false) }
+    var showImage by rememberSaveable { mutableStateOf(false) }
 
     var showPdf by rememberSaveable { mutableStateOf(false) }
 
@@ -46,6 +47,10 @@ fun CatalogApp() {
             PdfDemoScreen(onBack = { showPdf = false })
             return@MaterialTheme
         }
+        if (showImage) {
+            ImageDemoScreen(onBack = { showImage = false })
+            return@MaterialTheme
+        }
         if (showGallery) {
             GalleryDemoScreen(onBack = { showGallery = false })
             return@MaterialTheme
@@ -57,7 +62,7 @@ fun CatalogApp() {
             Text("JchuComponents", style = MaterialTheme.typography.headlineMedium)
             CaptureDemo()
             MediaDemo()
-            GalleryDemo(onOpen = { showGallery = true })
+            GalleryDemo(onOpen = { showGallery = true }, onOpenImage = { showImage = true })
             PdfDemo(onOpen = { showPdf = true })
             WebDemo(onOpen = { showWeb = true })
             VideoDemo(onOpen = { showVideo = true })

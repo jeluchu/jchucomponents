@@ -14,6 +14,11 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -85,6 +90,9 @@ data class JchuPlayerLabels(
  * @param showError show the playback error over the video; turn it off to draw your own (read [JchuMediaPlayer.error]).
  * @param skipMillis how far the skip buttons move; 5, 10 and 30 seconds have a matching icon (others show the 10 s one).
  * @param icons icons of the buttons.
+ * @param windowInsets space the buttons keep away from, such as `WindowInsets.safeDrawing` on a full screen video;
+ *   the gradients still reach the edges.
+ * @param topActions extra buttons in the top bar.
  */
 @Composable
 fun BoxScope.JchuPlayerControls(
@@ -99,7 +107,9 @@ fun BoxScope.JchuPlayerControls(
     autoHideMillis: Long = 4_000L,
     showError: Boolean = true,
     labels: JchuPlayerLabels = JchuPlayerLabels(),
-    icons: JchuPlayerIcons = JchuPlayerDefaults.icons(skipMillis)
+    icons: JchuPlayerIcons = JchuPlayerDefaults.icons(skipMillis),
+    windowInsets: WindowInsets = WindowInsets(0),
+    topActions: @Composable RowScope.() -> Unit = {}
 ) {
     var visible by remember { mutableStateOf(true) }
     var interactions by remember { mutableStateOf(0) }
@@ -135,6 +145,7 @@ fun BoxScope.JchuPlayerControls(
                             .align(Alignment.TopCenter)
                             .fillMaxWidth()
                             .background(Brush.verticalGradient(listOf(Color.Black.copy(alpha = 0.7f), Color.Transparent)))
+                            .windowInsetsPadding(windowInsets.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))
                             .padding(start = 8.dp, end = 8.dp, top = if (compact) 4.dp else 8.dp, bottom = if (compact) 4.dp else 32.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -151,6 +162,7 @@ fun BoxScope.JchuPlayerControls(
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
+                    topActions()
                     if (pictureInPicture?.isSupported == true) {
                         IconButton(onClick = {
                             interactions++
@@ -215,6 +227,7 @@ fun BoxScope.JchuPlayerControls(
                             .align(Alignment.BottomCenter)
                             .fillMaxWidth()
                             .background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.75f))))
+                            .windowInsetsPadding(windowInsets.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal))
                             .padding(
                                 start = 16.dp,
                                 end = if (compact) 4.dp else 16.dp,

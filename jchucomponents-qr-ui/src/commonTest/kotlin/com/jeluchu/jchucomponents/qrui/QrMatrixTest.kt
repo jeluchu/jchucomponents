@@ -14,6 +14,13 @@ class QrMatrixTest {
     }
 
     @Test
+    fun logoGapIsCentred() {
+        listOf(21, 25, 29, 33, 57).forEach { width ->
+            assertEquals(0, (width - logoModulesFor(width)) % 2)
+        }
+    }
+
+    @Test
     fun textBeyondAsciiIsEncoded() {
         assertNotNull(qrMatrixOf("Peñón ✓"))
     }

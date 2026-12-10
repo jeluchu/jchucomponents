@@ -1,14 +1,25 @@
-@file:OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
+@file:OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class, ExperimentalLayoutApi::class)
 
 package com.jeluchu.jchucomponents.qrui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
@@ -35,6 +46,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -58,6 +70,12 @@ import org.jetbrains.compose.resources.stringResource
  * @param message Text under the code, such as what happens when it is scanned.
  * @param showContent Shows [content] under the code; turn it off for tokens the user should not read.
  * Copy is hidden too then, unless [showCopy] says otherwise.
+ * @param style Shape of the modules.
+ * @param logo Drawn in the middle of the code.
+ * @param color Color of the code, much darker than white.
+ * @param topBarActions Extra buttons at the end of the top bar.
+ * @param actions Extra buttons next to share and copy.
+ * @param footer Extra content below the buttons.
  */
 @Composable
 fun JchuQrScreen(
@@ -69,9 +87,15 @@ fun JchuQrScreen(
     showContent: Boolean = true,
     showShare: Boolean = true,
     showCopy: Boolean = showContent,
+    style: JchuQrStyle = JchuQrStyle.Rounded,
+    logo: Painter? = null,
+    color: Color = Color.Black,
     icons: JchuQrIcons = JchuQrDefaults.icons(),
+    topBarActions: @Composable RowScope.() -> Unit = {},
+    actions: @Composable () -> Unit = {},
+    footer: @Composable ColumnScope.() -> Unit = {},
 ) {
-    val actions = rememberQrActions()
+    val platform = rememberQrActions()
     val capture = rememberJchuCaptureState()
     val scope = rememberCoroutineScope()
     val isValid = remember(content) { qrMatrixOf(content) != null }
@@ -84,10 +108,65 @@ fun JchuQrScreen(
         }
     }
 
+    val code: @Composable (Modifier) -> Unit = { codeModifier ->
+        JchuQrCode(
+            content = content,
+            color = color,
+            style = style,
+            logo = logo,
+            modifier = codeModifier
+                .clip(RoundedCornerShape(28.dp))
+                // The capture goes inside the rounded clip so the shared image stays square.
+                .captureable(capture)
+                .background(Color.White)
+                .padding(12.dp),
+        )
+    }
+    val details: @Composable ColumnScope.() -> Unit = {
+        message?.let {
+            Text(text = it, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+        }
+        if (showContent) {
+            Text(
+                text = content,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally)) {
+            if (showShare) {
+                Button(onClick = {
+                    scope.launch { capture.captureToPngBytes()?.let { platform.share(it, content) } }
+                }) {
+                    Icon(icons.share, contentDescription = null, modifier = Modifier.padding(end = 8.dp).size(18.dp))
+                    Text(stringResource(Res.string.jchu_qr_share))
+                }
+            }
+            if (showCopy) {
+                FilledTonalButton(onClick = {
+                    scope.launch {
+                        platform.copy(content)
+                        copied = true
+                    }
+                }) {
+                    Icon(icons.copy, contentDescription = null, modifier = Modifier.padding(end = 8.dp).size(18.dp))
+                    Text(stringResource(if (copied) Res.string.jchu_qr_copied else Res.string.jchu_qr_copy))
+                }
+            }
+            actions()
+        }
+        footer()
+    }
+
     Scaffold(
         modifier = modifier,
+        contentWindowInsets = WindowInsets.safeDrawing,
         topBar = {
             TopAppBar(
+                windowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(icons.back, contentDescription = stringResource(Res.string.jchu_qr_back))
@@ -100,61 +179,39 @@ fun JchuQrScreen(
                         overflow = TextOverflow.Ellipsis,
                     )
                 },
+                actions = topBarActions,
             )
         },
     ) { padding ->
-        Column(
-            modifier = Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(24.dp),
-            verticalArrangement = Arrangement.spacedBy(20.dp, Alignment.CenterVertically),
-            horizontalAlignment = Alignment.CenterHorizontally,
+        BoxWithConstraints(
+            modifier = Modifier.fillMaxSize().padding(padding),
+            contentAlignment = Alignment.Center,
         ) {
             if (!isValid) {
                 Text(text = stringResource(Res.string.jchu_qr_error), textAlign = TextAlign.Center)
-                return@Column
-            }
-            JchuQrCode(
-                content = content,
-                modifier = Modifier
-                    .widthIn(max = 360.dp)
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(28.dp))
-                    // The capture goes inside the rounded clip so the shared image stays square.
-                    .captureable(capture)
-                    .background(Color.White)
-                    .padding(8.dp),
-            )
-            message?.let {
-                Text(text = it, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
-            }
-            if (showContent) {
-                Text(
-                    text = content,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center,
-                    maxLines = 3,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                if (showShare) {
-                    Button(onClick = {
-                        scope.launch { capture.captureToPngBytes()?.let { actions.share(it, content) } }
-                    }) {
-                        Icon(icons.share, contentDescription = null, modifier = Modifier.padding(end = 8.dp).size(18.dp))
-                        Text(stringResource(Res.string.jchu_qr_share))
-                    }
+            } else if (maxWidth > maxHeight) {
+                // Landscape: the code takes the height and everything else sits beside it.
+                Row(
+                    modifier = Modifier.fillMaxSize().padding(horizontal = 24.dp, vertical = 12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(32.dp, Alignment.CenterHorizontally),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    code(Modifier.fillMaxHeight().aspectRatio(1f))
+                    Column(
+                        modifier = Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()),
+                        verticalArrangement = Arrangement.spacedBy(16.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        content = details,
+                    )
                 }
-                if (showCopy) {
-                    FilledTonalButton(onClick = {
-                        scope.launch {
-                            actions.copy(content)
-                            copied = true
-                        }
-                    }) {
-                        Icon(icons.copy, contentDescription = null, modifier = Modifier.padding(end = 8.dp).size(18.dp))
-                        Text(stringResource(if (copied) Res.string.jchu_qr_copied else Res.string.jchu_qr_copy))
-                    }
+            } else {
+                Column(
+                    modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
+                    verticalArrangement = Arrangement.spacedBy(20.dp, Alignment.CenterVertically),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    code(Modifier.widthIn(max = 360.dp).fillMaxWidth())
+                    details()
                 }
             }
         }

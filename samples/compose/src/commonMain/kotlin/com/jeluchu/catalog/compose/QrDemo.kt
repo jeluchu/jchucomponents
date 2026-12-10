@@ -4,6 +4,10 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.painter.Painter
 import com.jeluchu.jchucomponents.qrui.JchuQrScreen
 
 @Composable
@@ -14,4 +18,20 @@ internal fun QrDemo(onOpen: () -> Unit) {
 
 @Composable
 internal fun QrDemoScreen(onBack: () -> Unit) =
-    JchuQrScreen(content = "https://github.com/Jeluchu/jchucomponents", message = "Scan to open the repository", onBack = onBack)
+    JchuQrScreen(
+        content = "https://github.com/Jeluchu/jchucomponents",
+        message = "Scan to open the repository",
+        logo = DemoLogo,
+        onBack = onBack,
+    )
+
+/** Stands for the logo of an app. */
+private val DemoLogo =
+    object : Painter() {
+        override val intrinsicSize = Size.Unspecified
+
+        override fun DrawScope.onDraw() {
+            drawCircle(Color(0xFF2E5D43))
+            drawCircle(Color.White, radius = size.minDimension * 0.18f)
+        }
+    }
