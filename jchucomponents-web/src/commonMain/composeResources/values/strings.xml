@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="jchu_web_back">Back</string>
+    <string name="jchu_web_reload">Reload</string>
+    <string name="jchu_web_share">Share</string>
+    <string name="jchu_web_open_browser">Open in browser</string>
+    <string name="jchu_web_error">The page could not be loaded</string>
+    <string name="jchu_web_retry">Retry</string>
+</resources>

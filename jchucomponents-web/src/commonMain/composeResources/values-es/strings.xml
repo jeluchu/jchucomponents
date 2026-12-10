@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="jchu_web_back">Atrás</string>
+    <string name="jchu_web_reload">Recargar</string>
+    <string name="jchu_web_share">Compartir</string>
+    <string name="jchu_web_open_browser">Abrir en el navegador</string>
+    <string name="jchu_web_error">No se pudo cargar la página</string>
+    <string name="jchu_web_retry">Reintentar</string>
+</resources>
