@@ -163,12 +163,17 @@ fun JchuAboutHeader(
     }
 }
 
-/** Outlined card with a centered [title], an optional [description] and the rows of the section. */
+/**
+ * Outlined card with a centered [title], an optional [description] and the rows of the section.
+ *
+ * @param boxed Groups the rows inside a tinted block; without it each row is a block of its own in the card.
+ */
 @Composable
 fun JchuAboutSection(
     title: String,
     modifier: Modifier = Modifier,
     description: String? = null,
+    boxed: Boolean = true,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val colors = LocalAboutColors.current
@@ -187,9 +192,13 @@ fun JchuAboutSection(
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .clip(CardShape)
-                    .background(colors.accent.copy(alpha = 0.08f))
-                    .padding(8.dp),
+                    .then(
+                        if (boxed) {
+                            Modifier.clip(CardShape).background(colors.accent.copy(alpha = 0.08f)).padding(8.dp)
+                        } else {
+                            Modifier
+                        },
+                    ),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(8.dp),
             content = content
@@ -284,8 +293,9 @@ fun JchuAboutFact(
             modifier
                 .fillMaxWidth()
                 .clip(RowShape)
+                .background(colors.accent.copy(alpha = 0.1f))
                 .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
-                .padding(horizontal = 8.dp, vertical = 4.dp)
+                .padding(horizontal = 15.dp, vertical = 10.dp),
     ) {
         Text(label, color = colors.accent, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold)
         Text(value, color = colors.content.copy(alpha = 0.84f), style = MaterialTheme.typography.bodyMedium)
@@ -321,7 +331,7 @@ fun JchuAboutText(
     Text(
         text = text,
         color = LocalAboutColors.current.content.copy(alpha = 0.72f),
-        style = MaterialTheme.typography.bodySmall,
+        style = MaterialTheme.typography.bodyMedium,
         textAlign = TextAlign.Center,
         modifier = modifier.fillMaxWidth()
     )
