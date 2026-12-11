@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 3.0.0-beta06 - 2026-12-11
 
 Ready-made screens for what the apps have in common: media, gallery, web, QR and about. Every screen takes the colors,
 fonts and icons of the app, and its functions can be enabled, locked for premium users or hidden.

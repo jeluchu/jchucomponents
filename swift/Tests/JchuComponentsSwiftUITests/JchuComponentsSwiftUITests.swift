@@ -7,8 +7,8 @@ import XCTest
 
 final class JchuComponentsSwiftUITests: XCTestCase {
     func testPackageExposesKotlinCoreVersion() {
-        XCTAssertEqual(JchuComponentsInfo.version, "3.0.0-beta05")
-        XCTAssertEqual(JchuComponents.shared.VERSION, "3.0.0-beta05")
+        XCTAssertEqual(JchuComponentsInfo.version, "3.0.0-beta06")
+        XCTAssertEqual(JchuComponents.shared.VERSION, "3.0.0-beta06")
     }
 
     func testSharedProgressButtonStateUsesExpectedDefaults() {
