@@ -31,6 +31,11 @@ fonts and icons of the app, and its functions can be enabled, locked for premium
 - `JchuPreferenceItem` accepts a `shape` (`RectangleShape` by default). The click handling now lives inside the surface,
   so the ripple is clipped to that shape.
 
+### Fixes
+
+- `jchucomponents-prefs`: values removed with `remove` or `clearAll` can no longer be read again while earlier writes are
+  still being persisted.
+
 ### Removed
 
 Deprecated APIs with no remaining users have been deleted:

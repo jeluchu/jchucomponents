@@ -493,7 +493,7 @@ JchuAnimatedBottomSheet(
     )
 }
 
-val demos: List<Demo> by lazy { baseDemos + moreDemos + closeDemos + gapDemos }
+val demos: List<Demo> by lazy { baseDemos + moreDemos + closeDemos + gapDemos + aboutDemos }
 
 private const val UiPath = "jchucomponents-ui/src/commonMain/kotlin/com/jeluchu/jchucomponents/ui/composables/"
 
