@@ -7,6 +7,7 @@ internal enum class ParameterKind {
     ARGUMENT,
     BACK,
     NAVIGATE,
+    NAVIGATE_WEB,
     CUSTOM_ACTION,
     KOIN_VIEW_MODEL
 }
@@ -17,6 +18,7 @@ internal data class ParameterModel(
     val kind: ParameterKind,
     val targetRoute: String? = null,
     val targetGraph: String? = null,
+    val callbackArguments: Int = 0,
     val sourceNode: KSNode? = null
 )
 

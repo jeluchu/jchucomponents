@@ -38,6 +38,8 @@ kotlin {
             api(compose.runtime)
             // JchuFeatureState is part of the public API.
             api(project(":jchucomponents-ui"))
+            // The destination of JchuWebRoute.
+            api(project(":jchucomponents-navigation3"))
             api(compose.ui)
             implementation(compose.foundation)
             implementation(compose.components.resources)

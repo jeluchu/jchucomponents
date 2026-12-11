@@ -50,6 +50,17 @@ annotation class NavigateTo(
 @Retention(AnnotationRetention.SOURCE)
 annotation class CustomAction
 
+/**
+ * Supplies a generated destination with a callback that pushes [JchuWebRoute], the web screen of the app. The
+ * callback is `(url: String) -> Unit` or `(url: String, title: String) -> Unit`.
+ *
+ * The application declares the destination once, with `jchuWebEntry` of `jchucomponents-web`, and registers
+ * [JchuWebRoute] in the serializers of its back stack.
+ */
+@Target(AnnotationTarget.VALUE_PARAMETER)
+@Retention(AnnotationRetention.SOURCE)
+annotation class NavigateToWeb
+
 /** Marks a ViewModel parameter to be resolved by Koin in the generated Navigation 3 entry. */
 @Target(AnnotationTarget.VALUE_PARAMETER)
 @Retention(AnnotationRetention.SOURCE)

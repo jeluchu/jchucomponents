@@ -171,10 +171,9 @@ fun JchuAboutHeader(
 }
 
 /**
- * Section with a centered [title], an optional [description] and its rows, each one a block of its own.
+ * Outlined card with a centered [title], an optional [description] and its rows, each one a block of its own.
  *
  * @param boxed Groups the rows inside a tinted block.
- * @param outlined Draws the card around the section; turn it off for long lists, so their blocks stand alone.
  */
 @Composable
 fun JchuAboutSection(
@@ -182,7 +181,6 @@ fun JchuAboutSection(
     modifier: Modifier = Modifier,
     description: String? = null,
     boxed: Boolean = false,
-    outlined: Boolean = true,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val colors = LocalAboutColors.current
@@ -191,9 +189,7 @@ fun JchuAboutSection(
         modifier =
             modifier
                 .fillMaxWidth()
-                .then(
-                    if (outlined) Modifier.border(1.dp, colors.accent.copy(alpha = 0.4f), CardShape) else Modifier,
-                )
+                .border(1.dp, colors.accent.copy(alpha = 0.4f), CardShape)
                 .padding(12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(10.dp)
@@ -280,7 +276,7 @@ fun JchuAboutSocialRow(
     val colors = LocalAboutColors.current
     val shown = networks.take(MAX_SOCIALS)
     BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
-        val side = ((maxWidth - SocialSpacing * (shown.size - 1)) / shown.size).coerceAtMost(76.dp)
+        val side = ((maxWidth - SocialSpacing * (shown.size - 1)) / shown.size).coerceAtMost(60.dp)
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(SocialSpacing, Alignment.CenterHorizontally),
@@ -295,7 +291,7 @@ fun JchuAboutSocialRow(
                             .clickable(role = Role.Button, onClick = network.onClick),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(network.icon, network.name, tint = colors.accent, modifier = Modifier.size(side * 0.55f))
+                    Icon(network.icon, network.name, tint = colors.accent, modifier = Modifier.size(side * 0.5f))
                 }
             }
         }

@@ -156,7 +156,9 @@ internal class NavigationProcessor(
         val navigateAnnotation = parameter.annotations.firstOrNull { it.qualifiedName() == NavigationConstants.NAVIGATE_ANNOTATION }
         val customActionAnnotation = parameter.annotations.firstOrNull { it.qualifiedName() == NavigationConstants.CUSTOM_ACTION_ANNOTATION }
         val koinViewModelAnnotation = parameter.annotations.firstOrNull { it.qualifiedName() == NavigationConstants.SCREEN_KOIN_VIEW_MODEL_ANNOTATION }
+        val webAnnotation = parameter.annotations.firstOrNull { it.qualifiedName() == NavigationConstants.NAVIGATE_WEB_ANNOTATION }
         val navigationAnnotations = listOfNotNull(
+            webAnnotation,
             backAnnotation,
             navigateAnnotation,
             customActionAnnotation,
@@ -192,6 +194,15 @@ internal class NavigationProcessor(
                     targetGraph = targetGraphName,
                     sourceNode = parameter
                 )
+            }
+            webAnnotation != null -> {
+                // A function type has its parameters and then the return type as arguments.
+                val arguments = parameter.type.resolve().arguments.size - 1
+                if (arguments !in 1..2) {
+                    logger.error("@NavigateToWeb needs a (url) -> Unit or (url, title) -> Unit callback.", parameter)
+                    return null
+                }
+                ParameterModel(name, type, ParameterKind.NAVIGATE_WEB, callbackArguments = arguments, sourceNode = parameter)
             }
             customActionAnnotation != null ->
                 ParameterModel(name, type, ParameterKind.CUSTOM_ACTION, sourceNode = parameter)

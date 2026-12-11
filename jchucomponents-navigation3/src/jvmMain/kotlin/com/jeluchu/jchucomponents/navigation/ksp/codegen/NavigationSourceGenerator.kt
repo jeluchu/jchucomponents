@@ -109,7 +109,9 @@ internal object NavigationSourceGenerator {
         "back",
         "inject",
         "injectByParams",
-        "navigateTo"
+        "navigateTo",
+        "navigateSingleTop",
+        "JchuWebRoute"
     )
 
     private fun createTypeReferences(
@@ -188,6 +190,10 @@ internal object NavigationSourceGenerator {
             if (screens.any { screen -> screen.parameters.any { it.kind == ParameterKind.NAVIGATE } }) {
                 add(NavigationConstants.NAVIGATE_EXTENSION)
             }
+            if (screens.any { screen -> screen.parameters.any { it.kind == ParameterKind.NAVIGATE_WEB } }) {
+                add(NavigationConstants.NAVIGATE_SINGLE_TOP_EXTENSION)
+                add(NavigationConstants.WEB_ROUTE)
+            }
             if (screens.any { screen -> screen.parameters.any { it.kind == ParameterKind.KOIN_VIEW_MODEL } }) {
                 add(NavigationConstants.KOIN_INJECT_EXTENSION)
             }
@@ -232,6 +238,12 @@ internal object NavigationSourceGenerator {
                             appendLine("            $parameterName = key.$parameterName,")
                         ParameterKind.BACK ->
                             appendLine("            $parameterName = { backStack.back() },")
+                        ParameterKind.NAVIGATE_WEB -> {
+                            val title = parameter.callbackArguments == 2
+                            appendLine("            $parameterName = { ${if (title) "url, title" else "url"} ->")
+                            appendLine("                backStack.navigateSingleTop(JchuWebRoute(url = url${if (title) ", title = title" else ""}))")
+                            appendLine("            },")
+                        }
                         ParameterKind.CUSTOM_ACTION ->
                             appendLine("            $parameterName = $parameterName,")
                         ParameterKind.KOIN_VIEW_MODEL -> {
