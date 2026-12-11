@@ -33,6 +33,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.jeluchu.jchucomponents.ui.composables.divider.JchuTextDivider
 import com.jeluchu.jchucomponents.ui.resources.Res
 import com.jeluchu.jchucomponents.ui.resources.about_mascot_jeluchu
 import com.jeluchu.jchucomponents.ui.resources.ic_deco_filled_arrow_right
@@ -216,6 +217,30 @@ fun JchuAboutSection(
             content = content
         )
     }
+}
+
+/**
+ * Closes the screen with a short text between two lines, such as the copyright.
+ *
+ * ```
+ * JchuAboutFooter("© 2027 Jéluchu")
+ * ```
+ */
+@Composable
+fun JchuAboutFooter(
+    text: String,
+    modifier: Modifier = Modifier,
+) {
+    val colors = LocalAboutColors.current
+    val fonts = LocalAboutTypography.current
+    JchuTextDivider(
+        text = text,
+        modifier = modifier.fillMaxWidth().padding(vertical = 8.dp),
+        tint = colors.accent.copy(alpha = 0.6f),
+        textStyle = MaterialTheme.typography.labelLarge.merge(fonts.footer),
+        lineThickness = 1.dp,
+        spacing = 12.dp,
+    )
 }
 
 /**

@@ -21,6 +21,7 @@ import androidx.compose.ui.text.TextStyle
  * @param factLabel Label of a source.
  * @param factValue Value of a source.
  * @param name Names of sponsors and translators.
+ * @param footer Text that closes the screen.
  */
 @Immutable
 data class JchuAboutTypography(
@@ -38,4 +39,5 @@ data class JchuAboutTypography(
     val factLabel: TextStyle = TextStyle.Default,
     val factValue: TextStyle = TextStyle.Default,
     val name: TextStyle = TextStyle.Default,
+    val footer: TextStyle = TextStyle.Default,
 )
