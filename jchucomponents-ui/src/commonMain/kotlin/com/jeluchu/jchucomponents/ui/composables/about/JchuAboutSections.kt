@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.painter.Painter
 import com.jeluchu.jchucomponents.ui.resources.Res
 import com.jeluchu.jchucomponents.ui.resources.ic_deco_mailspecial
 import com.jeluchu.jchucomponents.ui.resources.ic_deco_social_bluesky
@@ -35,40 +36,57 @@ data class JchuAboutSource(
 )
 
 /**
- * Social networks with their icons included, for [JchuAboutContact]. Any other network is a [JchuAboutSocial]
- * with the icon of the app.
+ * Social networks with a default icon, for [JchuAboutContact]; each app can pass its own `icon`. Any other
+ * network is a [JchuAboutSocial].
  */
 object JchuAboutSocials {
     @Composable
-    fun facebook(onClick: () -> Unit) =
-        JchuAboutSocial("Facebook", painterResource(Res.drawable.ic_deco_social_facebook), onClick)
+    fun facebook(
+        icon: Painter = painterResource(Res.drawable.ic_deco_social_facebook),
+        onClick: () -> Unit,
+    ) = JchuAboutSocial("Facebook", icon, onClick)
 
     @Composable
-    fun instagram(onClick: () -> Unit) =
-        JchuAboutSocial("Instagram", painterResource(Res.drawable.ic_deco_social_instagram), onClick)
+    fun instagram(
+        icon: Painter = painterResource(Res.drawable.ic_deco_social_instagram),
+        onClick: () -> Unit,
+    ) = JchuAboutSocial("Instagram", icon, onClick)
 
     @Composable
-    fun x(onClick: () -> Unit) = JchuAboutSocial("X", painterResource(Res.drawable.ic_deco_social_x), onClick)
+    fun x(
+        icon: Painter = painterResource(Res.drawable.ic_deco_social_x),
+        onClick: () -> Unit,
+    ) = JchuAboutSocial("X", icon, onClick)
 
     @Composable
-    fun discord(onClick: () -> Unit) =
-        JchuAboutSocial("Discord", painterResource(Res.drawable.ic_deco_social_discord), onClick)
+    fun discord(
+        icon: Painter = painterResource(Res.drawable.ic_deco_social_discord),
+        onClick: () -> Unit,
+    ) = JchuAboutSocial("Discord", icon, onClick)
 
     @Composable
-    fun bluesky(onClick: () -> Unit) =
-        JchuAboutSocial("Bluesky", painterResource(Res.drawable.ic_deco_social_bluesky), onClick)
+    fun bluesky(
+        icon: Painter = painterResource(Res.drawable.ic_deco_social_bluesky),
+        onClick: () -> Unit,
+    ) = JchuAboutSocial("Bluesky", icon, onClick)
 
     @Composable
-    fun telegram(onClick: () -> Unit) =
-        JchuAboutSocial("Telegram", painterResource(Res.drawable.ic_deco_social_telegram), onClick)
+    fun telegram(
+        icon: Painter = painterResource(Res.drawable.ic_deco_social_telegram),
+        onClick: () -> Unit,
+    ) = JchuAboutSocial("Telegram", icon, onClick)
 
     @Composable
-    fun whatsapp(onClick: () -> Unit) =
-        JchuAboutSocial("WhatsApp", painterResource(Res.drawable.ic_deco_social_whatsapp), onClick)
+    fun whatsapp(
+        icon: Painter = painterResource(Res.drawable.ic_deco_social_whatsapp),
+        onClick: () -> Unit,
+    ) = JchuAboutSocial("WhatsApp", icon, onClick)
 
     @Composable
-    fun github(onClick: () -> Unit) =
-        JchuAboutSocial("GitHub", painterResource(Res.drawable.ic_deco_social_github), onClick)
+    fun github(
+        icon: Painter = painterResource(Res.drawable.ic_deco_social_github),
+        onClick: () -> Unit,
+    ) = JchuAboutSocial("GitHub", icon, onClick)
 }
 
 /**
@@ -84,13 +102,14 @@ fun JchuAboutContact(
     title: String = stringResource(Res.string.jchu_about_contact),
     description: String? = null,
     emailTitle: String = stringResource(Res.string.jchu_about_send_email),
+    emailIcon: Painter = painterResource(Res.drawable.ic_deco_mailspecial),
 ) {
     JchuAboutSection(title = title, modifier = modifier, description = description) {
         onEmail?.let {
             JchuAboutLinkRow(
                 title = emailTitle,
                 onClick = it,
-                icon = painterResource(Res.drawable.ic_deco_mailspecial),
+                icon = emailIcon,
             )
         }
         JchuAboutSocialRow(socials)

@@ -50,10 +50,10 @@ private fun AboutDemoContent(onBack: () -> Unit) {
             onEmail = { uri.openUri("mailto:hello@example.com") },
             socials =
                 listOf(
-                    JchuAboutSocials.x(open),
-                    JchuAboutSocials.discord(open),
-                    JchuAboutSocials.bluesky(open),
-                    JchuAboutSocials.telegram(open),
+                    JchuAboutSocials.x(onClick = open),
+                    JchuAboutSocials.discord(onClick = open),
+                    JchuAboutSocials.bluesky(onClick = open),
+                    JchuAboutSocials.telegram(onClick = open),
                     JchuAboutSocials.whatsapp { uri.openUri("https://wa.me/") },
                 ),
         )

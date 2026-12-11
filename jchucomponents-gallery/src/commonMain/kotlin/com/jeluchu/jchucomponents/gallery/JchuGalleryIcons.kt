@@ -30,7 +30,7 @@ data class JchuGalleryIcons(
 
 /** Default values of the gallery screens. */
 object JchuGalleryDefaults {
-    /** The Jiggicons set. */
+    /** The icons of the library; replace any of them with the app's own with `copy`. */
     @Composable
     fun icons(): JchuGalleryIcons =
         JchuGalleryIcons(

@@ -34,7 +34,7 @@ val LocalJchuPdfReaderIcons = staticCompositionLocalOf<JchuPdfReaderIcons?> { nu
 
 /** Default values of the PDF reader. */
 object JchuPdfReaderDefaults {
-    /** The Jiggicons set. */
+    /** The icons of the library; replace any of them with the app's own with `copy`. */
     @Composable
     fun icons(): JchuPdfReaderIcons =
         JchuPdfReaderIcons(

@@ -25,7 +25,7 @@ data class JchuWebIcons(
 
 /** Default values of the web screen. */
 object JchuWebDefaults {
-    /** The Jiggicons set. */
+    /** The icons of the library; replace any of them with the app's own with `copy`. */
     @Composable
     fun icons(): JchuWebIcons =
         JchuWebIcons(

@@ -54,7 +54,7 @@ data class JchuPlayerIcons(
 /** Default values of the player controls. */
 object JchuPlayerDefaults {
     /**
-     * The Jiggicons set. Previous and next use the Material icons, as Jiggicons has no skip track icon.
+     * The icons of the library; replace any of them with the app's own with `copy`.
      *
      * @param skipMillis picks the skip icons; 5 and 30 seconds use the Material ones, which show the number.
      */
