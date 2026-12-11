@@ -32,7 +32,7 @@ Apple targets are ARM64 only: `iosArm64`, `iosSimulatorArm64` and
 | `jchucomponents-pdf` | ✅ | ✅ | — | — | Compose Multiplatform PDF reader with Android PdfRenderer and iOS PDFKit (iOS ARM targets) |
 | `jchucomponents-media` | ✅ | ✅ | — | — | Compose Multiplatform video and audio player (Media3 and AVPlayer), with a ready full screen video screen |
 | `jchucomponents-gallery` | ✅ | ✅ | — | — | Gallery grid and full screen viewer with zoom, video, share and save. Saving on iOS needs `NSPhotoLibraryAddUsageDescription` |
-| `jchucomponents-web` | ✅ | ✅ | — | — | Web view and web screen with progress, history, reload, share and open in browser, plus an in-app browser for the links of the app 
+| `jchucomponents-web` | ✅ | ✅ | — | — | Web view and web screen with progress, history, reload, share and open in browser, plus an in-app browser for the links of the app; with Navigation 3, `@NavigateToWeb` and `jchuWebEntry` open pages as a screen 
 | `jchucomponents-navigation3` | ✅ | ✅ | — | ✅ | Compose Multiplatform Navigation 3 annotations, helpers and KSP processor (iOS ARM targets) |
 | `jchucomponents-bom` | ✅ | ✅ | ✅ | ✅ | Aligned versions for every module |
 
