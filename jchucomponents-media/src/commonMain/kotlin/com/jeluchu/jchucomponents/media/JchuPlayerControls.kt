@@ -2,6 +2,8 @@
 
 package com.jeluchu.jchucomponents.media
 
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.material3.LocalTextStyle
 import com.jeluchu.jchucomponents.ui.composables.features.JchuFeature
 import com.jeluchu.jchucomponents.ui.composables.features.JchuFeatureState
 import androidx.compose.ui.graphics.takeOrElse
@@ -120,6 +122,7 @@ fun BoxScope.JchuPlayerControls(
     topActions: @Composable RowScope.() -> Unit = {},
     features: JchuPlayerFeatures = JchuPlayerFeatures(),
     colors: JchuPlayerColors = JchuPlayerColors(),
+    typography: JchuPlayerTypography = JchuPlayerTypography(),
     onLockedClick: (JchuPlayerFeature) -> Unit = {}
 ) {
     var visible by remember { mutableStateOf(true) }
@@ -185,7 +188,7 @@ fun BoxScope.JchuPlayerControls(
                     Text(
                         text = if (features.showTitle) title ?: player.currentItem?.title.orEmpty() else "",
                         modifier = Modifier.weight(1f).padding(horizontal = 8.dp),
-                        style = MaterialTheme.typography.titleMedium,
+                        style = MaterialTheme.typography.titleMedium.merge(typography.title),
                         color = content,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
@@ -270,7 +273,7 @@ fun BoxScope.JchuPlayerControls(
                 // Bottom: seek bar with times, speed and mute, over a gradient.
                 val speedButton: @Composable () -> Unit = {
                     locked(features.speed, JchuPlayerFeature.Speed, "${player.speed}x") {
-                        JchuSpeedButton(player, speeds = features.speeds, contentColor = content, onClick = { interactions++ })
+                        JchuSpeedButton(player, speeds = features.speeds, contentColor = content, onClick = { interactions++ }, textStyle = typography.speed)
                     }
                 }
                 val muteButton: @Composable () -> Unit = {
@@ -294,7 +297,7 @@ fun BoxScope.JchuPlayerControls(
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         if (features.showTime) {
-                            Text(formatMillis(player.positionMs), style = MaterialTheme.typography.labelLarge, color = content)
+                            Text(formatMillis(player.positionMs), style = MaterialTheme.typography.labelLarge.merge(typography.time), color = content)
                         }
                         Box(modifier = Modifier.weight(1f)) {
                             locked(features.seekBar, JchuPlayerFeature.SeekBar, labels.seekBar) {
@@ -302,7 +305,7 @@ fun BoxScope.JchuPlayerControls(
                             }
                         }
                         if (features.showTime) {
-                            Text(formatMillis(player.durationMs), style = MaterialTheme.typography.labelLarge, color = content)
+                            Text(formatMillis(player.durationMs), style = MaterialTheme.typography.labelLarge.merge(typography.time), color = content)
                         }
                         if (compact) {
                             speedButton()
@@ -329,7 +332,12 @@ fun BoxScope.JchuPlayerControls(
                 shape = MaterialTheme.shapes.large,
                 color = MaterialTheme.colorScheme.errorContainer
             ) {
-                Text(it, modifier = Modifier.padding(12.dp), color = MaterialTheme.colorScheme.onErrorContainer)
+                Text(
+                    text = it,
+                    modifier = Modifier.padding(12.dp),
+                    style = LocalTextStyle.current.merge(typography.error),
+                    color = MaterialTheme.colorScheme.onErrorContainer
+                )
             }
         }
     }
@@ -363,6 +371,7 @@ fun JchuAudioPlayerBar(
     icons: JchuPlayerIcons = JchuPlayerDefaults.icons(),
     features: JchuPlayerFeatures = JchuPlayerFeatures(),
     colors: JchuPlayerColors = JchuPlayerColors(),
+    typography: JchuPlayerTypography = JchuPlayerTypography(),
     onLockedClick: (JchuPlayerFeature) -> Unit = {}
 ) {
     val content = colors.content.takeOrElse { MaterialTheme.colorScheme.onSurface }
@@ -389,22 +398,22 @@ fun JchuAudioPlayerBar(
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Column(modifier = Modifier.weight(1f)) {
                     if (features.showTitle) {
-                        (player.currentItem?.title ?: title)?.let { Text(it, style = MaterialTheme.typography.titleMedium, maxLines = 1) }
+                        (player.currentItem?.title ?: title)?.let { Text(it, style = MaterialTheme.typography.titleMedium.merge(typography.title), maxLines = 1) }
                         player.currentItem?.artist?.let {
-                            Text(it, style = MaterialTheme.typography.bodySmall, maxLines = 1, color = secondary)
+                            Text(it, style = MaterialTheme.typography.bodySmall.merge(typography.subtitle), maxLines = 1, color = secondary)
                         }
                     }
                     if (features.showTime) {
                         Text(
                             "${formatMillis(player.positionMs)} / ${formatMillis(player.durationMs)}",
-                            style = MaterialTheme.typography.labelLarge,
+                            style = MaterialTheme.typography.labelLarge.merge(typography.time),
                             color = secondary
                         )
                     }
                 }
                 locked(features.repeat, JchuPlayerFeature.Repeat, labels.repeat) { JchuRepeatButton(player, icons = icons) }
                 locked(features.speed, JchuPlayerFeature.Speed, "${player.speed}x") {
-                    JchuSpeedButton(player, tonal = true, speeds = features.speeds)
+                    JchuSpeedButton(player, tonal = true, speeds = features.speeds, textStyle = typography.speed)
                 }
             }
             locked(features.seekBar, JchuPlayerFeature.SeekBar, labels.seekBar) {
@@ -575,14 +584,15 @@ fun JchuSpeedButton(
     tonal: Boolean = false,
     speeds: List<Float> = listOf(1f, 1.5f, 2f, 0.5f),
     contentColor: Color = Color.White,
-    onClick: () -> Unit = {}
+    onClick: () -> Unit = {},
+    textStyle: TextStyle = TextStyle.Default
 ) {
     val next = {
         onClick()
         if (speeds.isNotEmpty()) player.speed = speeds[(speeds.indexOfFirst { it == player.speed } + 1).mod(speeds.size)]
     }
     if (tonal) {
-        FilledTonalButton(onClick = next, modifier = modifier) { Text("${player.speed}x") }
+        FilledTonalButton(onClick = next, modifier = modifier) { Text("${player.speed}x", style = LocalTextStyle.current.merge(textStyle)) }
     } else {
         FilledTonalButton(
             onClick = next,
@@ -592,7 +602,7 @@ fun JchuSpeedButton(
                     containerColor = contentColor.copy(alpha = 0.2f),
                     contentColor = contentColor
                 )
-        ) { Text("${player.speed}x") }
+        ) { Text("${player.speed}x", style = LocalTextStyle.current.merge(textStyle)) }
     }
 }
 

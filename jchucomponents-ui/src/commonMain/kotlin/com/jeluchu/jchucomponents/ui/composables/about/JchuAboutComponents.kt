@@ -78,7 +78,8 @@ fun JchuAboutHeader(
     extra: @Composable ColumnScope.() -> Unit = {},
 ) {
     val colors = LocalAboutColors.current
-    val headline = MaterialTheme.typography.titleLarge.copy(fontSize = 23.sp, fontWeight = FontWeight.Bold)
+    val fonts = LocalAboutTypography.current
+    val headline = MaterialTheme.typography.titleLarge.copy(fontSize = 23.sp, fontWeight = FontWeight.Bold).merge(fonts.headline)
     BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
         val mascotWidth = (maxWidth * 0.38f).coerceIn(112.dp, 176.dp)
         // Follows the shape of the drawing, so another mascot does not leave the card half empty.
@@ -121,18 +122,20 @@ fun JchuAboutHeader(
                     Text(
                         text = version,
                         color = colors.accent,
-                        style = if (appName == null) headline else MaterialTheme.typography.titleMedium,
+                        style = if (appName == null) headline else MaterialTheme.typography.titleMedium.merge(fonts.version),
                     )
                     author?.let {
                         Text(
                             text = it,
                             color = colors.accent.copy(alpha = 0.8f),
-                            style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp),
-                            fontWeight = FontWeight.SemiBold,
+                            style =
+                                MaterialTheme.typography.bodyMedium
+                                    .copy(fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                                    .merge(fonts.author),
                         )
                     }
                     build?.let {
-                        Text(it, color = colors.content.copy(alpha = 0.66f), style = MaterialTheme.typography.bodySmall)
+                        Text(it, color = colors.content.copy(alpha = 0.66f), style = MaterialTheme.typography.bodySmall.merge(fonts.build))
                     }
                 }
             }
@@ -140,12 +143,16 @@ fun JchuAboutHeader(
                 HorizontalDivider(color = colors.accent.copy(alpha = 0.7f))
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     descriptionTitle?.let {
-                        Text(it, color = colors.accent, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold)
+                        Text(
+                            text = it,
+                            color = colors.accent,
+                            style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold).merge(fonts.descriptionTitle),
+                        )
                     }
                     Text(
                         text = description,
                         color = colors.content.copy(alpha = 0.82f),
-                        style = MaterialTheme.typography.bodyMedium,
+                        style = MaterialTheme.typography.bodyMedium.merge(fonts.description),
                     )
                 }
             }
@@ -177,6 +184,7 @@ fun JchuAboutSection(
     content: @Composable ColumnScope.() -> Unit
 ) {
     val colors = LocalAboutColors.current
+    val fonts = LocalAboutTypography.current
     Column(
         modifier =
             modifier
@@ -186,7 +194,11 @@ fun JchuAboutSection(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        Text(title, color = colors.accent, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+        Text(
+            text = title,
+            color = colors.accent,
+            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold).merge(fonts.sectionTitle),
+        )
         description?.let { JchuAboutText(it) }
         Column(
             modifier =
@@ -221,6 +233,7 @@ fun JchuAboutLinkRow(
     trailingIcon: Painter? = painterResource(Res.drawable.ic_deco_filled_arrow_right),
 ) {
     val colors = LocalAboutColors.current
+    val fonts = LocalAboutTypography.current
     Row(
         modifier =
             modifier
@@ -235,9 +248,13 @@ fun JchuAboutLinkRow(
     ) {
         icon?.let { Icon(it, contentDescription = null, tint = colors.accent, modifier = Modifier.size(24.dp)) }
         Column(Modifier.weight(1f)) {
-            Text(title, color = colors.accent, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
+            Text(
+                text = title,
+                color = colors.accent,
+                style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold).merge(fonts.linkTitle),
+            )
             detail?.let {
-                Text(it, color = colors.content.copy(alpha = 0.72f), style = MaterialTheme.typography.bodySmall)
+                Text(it, color = colors.content.copy(alpha = 0.72f), style = MaterialTheme.typography.bodySmall.merge(fonts.linkDetail))
             }
         }
         trailingIcon?.let { Icon(it, contentDescription = null, tint = colors.accent, modifier = Modifier.size(24.dp)) }
@@ -288,6 +305,7 @@ fun JchuAboutFact(
     onClick: (() -> Unit)? = null
 ) {
     val colors = LocalAboutColors.current
+    val fonts = LocalAboutTypography.current
     Column(
         modifier =
             modifier
@@ -297,8 +315,16 @@ fun JchuAboutFact(
                 .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
                 .padding(horizontal = 15.dp, vertical = 10.dp),
     ) {
-        Text(label, color = colors.accent, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold)
-        Text(value, color = colors.content.copy(alpha = 0.84f), style = MaterialTheme.typography.bodyMedium)
+        Text(
+            text = label,
+            color = colors.accent,
+            style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold).merge(fonts.factLabel),
+        )
+        Text(
+            text = value,
+            color = colors.content.copy(alpha = 0.84f),
+            style = MaterialTheme.typography.bodyMedium.merge(fonts.factValue),
+        )
     }
 }
 
@@ -306,11 +332,12 @@ fun JchuAboutFact(
 @Composable
 fun ColumnScope.JchuAboutNames(names: List<String>) {
     val colors = LocalAboutColors.current
+    val fonts = LocalAboutTypography.current
     names.forEach { name ->
         Text(
             text = name,
             color = colors.content.copy(alpha = 0.72f),
-            style = MaterialTheme.typography.bodySmall,
+            style = MaterialTheme.typography.bodySmall.merge(fonts.name),
             textAlign = TextAlign.Center,
             modifier =
                 Modifier
@@ -331,7 +358,7 @@ fun JchuAboutText(
     Text(
         text = text,
         color = LocalAboutColors.current.content.copy(alpha = 0.72f),
-        style = MaterialTheme.typography.bodyMedium,
+        style = MaterialTheme.typography.bodyMedium.merge(LocalAboutTypography.current.sectionText),
         textAlign = TextAlign.Center,
         modifier = modifier.fillMaxWidth()
     )

@@ -23,6 +23,7 @@ data class JchuPdfReaderOptions(
     val showPageIndicator: Boolean = true,
     val onLockedClick: (JchuPdfFeature) -> Unit = {},
     val colors: JchuPdfReaderColors = JchuPdfReaderColors(),
+    val typography: JchuPdfReaderTypography = JchuPdfReaderTypography(),
 )
 
 /**

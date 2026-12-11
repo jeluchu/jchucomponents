@@ -2,6 +2,7 @@
 
 package com.jeluchu.jchucomponents.gallery
 
+import androidx.compose.ui.text.TextStyle
 import com.jeluchu.jchucomponents.ui.composables.systembars.JchuSystemBarsStyle
 import androidx.compose.ui.graphics.luminance
 import com.jeluchu.jchucomponents.ui.composables.features.JchuFeature
@@ -194,15 +195,14 @@ fun JchuMediaViewerScreen(
                             color = colors.content,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
+                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold).merge(options.typography.title),
                         )
                     }
                     if (items.size > 1 && options.showCounter) {
                         Text(
                             text = "${pagerState.currentPage + 1} / ${items.size}",
                             color = colors.content.copy(alpha = 0.8f),
-                            style = MaterialTheme.typography.labelMedium,
+                            style = MaterialTheme.typography.labelMedium.merge(options.typography.counter),
                         )
                     }
                 }
@@ -262,7 +262,7 @@ fun JchuMediaViewerScreen(
             }
         }
 
-        NoticePill(
+        NoticePill(textStyle = options.typography.notice, 
             isBusy = isBusy,
             notice = if (isBusy) Res.string.jchu_gallery_downloading else notice,
             colors = colors,
@@ -322,7 +322,7 @@ fun JchuViewerActionButton(
 }
 
 @Composable
-private fun NoticePill(isBusy: Boolean, notice: StringResource?, colors: JchuViewerColors, modifier: Modifier) {
+private fun NoticePill(isBusy: Boolean, notice: StringResource?, colors: JchuViewerColors, modifier: Modifier, textStyle: TextStyle) {
     // Keeps the last message while the pill animates out.
     var last by remember { mutableStateOf<StringResource?>(null) }
     if (notice != null) last = notice
@@ -345,8 +345,7 @@ private fun NoticePill(isBusy: Boolean, notice: StringResource?, colors: JchuVie
                 last?.let {
                     Text(
                         text = stringResource(it),
-                        style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.Bold,
+                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold).merge(textStyle),
                     )
                 }
             }

@@ -1,5 +1,6 @@
 package com.jeluchu.jchucomponents.ui.composables.about
 
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -57,6 +58,7 @@ data class JchuAboutColors(
 )
 
 internal val LocalAboutColors = staticCompositionLocalOf { JchuAboutColors() }
+internal val LocalAboutTypography = staticCompositionLocalOf { JchuAboutTypography() }
 
 /**
  * "About the app" screen. Put a [JchuAboutHeader] first and then as many [JchuAboutSection] as the app needs;
@@ -72,6 +74,7 @@ internal val LocalAboutColors = staticCompositionLocalOf { JchuAboutColors() }
  * ```
  *
  * @param title Title of the top bar; "About the app" in the device language by default.
+ * @param typography Fonts of the screen and of every component inside it.
  * @param backIcon Icon of the back button.
  * @param topBarActions Extra buttons at the end of the top bar.
  */
@@ -82,6 +85,7 @@ fun JchuAboutScreen(
     modifier: Modifier = Modifier,
     title: String = stringResource(Res.string.jchu_about_title),
     colors: JchuAboutColors = JchuAboutColors(),
+    typography: JchuAboutTypography = JchuAboutTypography(),
     backIcon: ImageVector = vectorResource(Res.drawable.ic_deco_arrow_left),
     topBarActions: @Composable RowScope.() -> Unit = {},
     content: @Composable ColumnScope.() -> Unit
@@ -98,7 +102,7 @@ fun JchuAboutScreen(
         )
     JchuSystemBarsStyle(darkBackground = resolved.topBarContainer.luminance() < 0.5f)
 
-    CompositionLocalProvider(LocalAboutColors provides resolved) {
+    CompositionLocalProvider(LocalAboutColors provides resolved, LocalAboutTypography provides typography) {
         Scaffold(
             modifier = modifier,
             containerColor = resolved.container,
@@ -106,7 +110,7 @@ fun JchuAboutScreen(
             contentWindowInsets = WindowInsets.safeDrawing,
             topBar = {
                 TopAppBar(
-                    title = { Text(title) },
+                    title = { Text(title, style = LocalTextStyle.current.merge(typography.topBarTitle)) },
                     navigationIcon = {
                         IconButton(onClick = onBack) {
                             Icon(

@@ -2,6 +2,7 @@
 
 package com.jeluchu.jchucomponents.web
 
+import androidx.compose.material3.LocalTextStyle
 import com.jeluchu.jchucomponents.ui.composables.systembars.JchuSystemBarsStyle
 import androidx.compose.ui.graphics.luminance
 import com.jeluchu.jchucomponents.ui.composables.features.JchuFeature
@@ -57,6 +58,7 @@ import org.jetbrains.compose.resources.stringResource
  * @param features Which buttons show, and which are premium.
  * @param onLockedClick A premium function was pressed; navigate to the app's subscription screen from here.
  * @param colors Colors of the screen and its top bar.
+ * @param typography Fonts of the texts.
  * @param actions Extra buttons at the end of the top bar.
  * @param showTopBar Turn it off to draw only the page, with your own navigation.
  * @param showHost Shows the host under the title.
@@ -72,6 +74,7 @@ fun JchuWebScreen(
     features: JchuWebFeatures = JchuWebFeatures(),
     onLockedClick: (JchuWebFeature) -> Unit = {},
     colors: JchuWebColors = JchuWebColors(),
+    typography: JchuWebTypography = JchuWebTypography(),
     state: JchuWebViewState = rememberJchuWebViewState(),
     icons: JchuWebIcons = JchuWebDefaults.icons(),
     showTopBar: Boolean = true,
@@ -110,13 +113,13 @@ fun JchuWebScreen(
                     Column {
                         Text(
                             text = title ?: state.title ?: hostOf(current),
-                            style = MaterialTheme.typography.titleMedium,
+                            style = MaterialTheme.typography.titleMedium.merge(typography.title),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
                         if (showHost) Text(
                             text = hostOf(current),
-                            style = MaterialTheme.typography.labelMedium,
+                            style = MaterialTheme.typography.labelMedium.merge(typography.host),
                             color = colors.secondaryContent.takeOrElse { MaterialTheme.colorScheme.onSurfaceVariant },
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
@@ -195,8 +198,14 @@ fun JchuWebScreen(
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Icon(icons.error, contentDescription = null, modifier = Modifier.size(56.dp))
-                    Text(text = stringResource(Res.string.jchu_web_error), textAlign = TextAlign.Center)
-                    Button(onClick = state::reload) { Text(stringResource(Res.string.jchu_web_retry)) }
+                    Text(
+                        text = stringResource(Res.string.jchu_web_error),
+                        style = LocalTextStyle.current.merge(typography.errorMessage),
+                        textAlign = TextAlign.Center,
+                    )
+                    Button(onClick = state::reload) {
+                        Text(stringResource(Res.string.jchu_web_retry), style = LocalTextStyle.current.merge(typography.retry))
+                    }
                 }
             }
         }

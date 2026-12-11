@@ -30,6 +30,7 @@ import androidx.compose.ui.graphics.Color
  * @param skipMillis How far the skip buttons move; match it in [icons] with `JchuPlayerDefaults.icons(skipMillis)`.
  * @param features Which functions show, and which are premium.
  * @param colors Colors of the screen and its controls.
+ * @param typography Fonts of the texts of the controls.
  * @param onLockedClick A premium function was pressed; navigate to the app's subscription screen from here.
  * @param topBarActions Extra buttons in the top bar.
  * @param overlay Drawn over the video and its controls, such as a premium banner.
@@ -46,6 +47,7 @@ fun JchuVideoScreen(
     icons: JchuPlayerIcons = JchuPlayerDefaults.icons(),
     features: JchuPlayerFeatures = JchuPlayerFeatures(),
     colors: JchuPlayerColors = JchuPlayerColors(),
+    typography: JchuPlayerTypography = JchuPlayerTypography(),
     onLockedClick: (JchuPlayerFeature) -> Unit = {},
     autoHideMillis: Long = 4_000L,
     skipMillis: Long = 10_000L,
@@ -63,6 +65,7 @@ fun JchuVideoScreen(
         icons = icons,
         features = features,
         colors = colors,
+        typography = typography,
         onLockedClick = onLockedClick,
         autoHideMillis = autoHideMillis,
         skipMillis = skipMillis,
@@ -88,6 +91,7 @@ fun JchuVideoScreen(
     icons: JchuPlayerIcons = JchuPlayerDefaults.icons(),
     features: JchuPlayerFeatures = JchuPlayerFeatures(),
     colors: JchuPlayerColors = JchuPlayerColors(),
+    typography: JchuPlayerTypography = JchuPlayerTypography(),
     onLockedClick: (JchuPlayerFeature) -> Unit = {},
     autoHideMillis: Long = 4_000L,
     skipMillis: Long = 10_000L,
@@ -124,6 +128,7 @@ fun JchuVideoScreen(
                         pictureInPicture = pictureInPicture,
                         features = features,
                         colors = colors,
+                        typography = typography,
                         onLockedClick = onLockedClick,
                         autoHideMillis = autoHideMillis,
                         labels = labels,

@@ -27,6 +27,7 @@ data class JchuViewerOptions(
     val shareText: (JchuGalleryItem) -> String? = { null },
     val maxScale: Float = 3f,
     val colors: JchuViewerColors = JchuViewerColors(),
+    val typography: JchuViewerTypography = JchuViewerTypography(),
 )
 
 /**

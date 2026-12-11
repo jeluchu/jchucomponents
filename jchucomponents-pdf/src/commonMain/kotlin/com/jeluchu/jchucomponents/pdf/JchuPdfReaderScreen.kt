@@ -1,5 +1,6 @@
 package com.jeluchu.jchucomponents.pdf
 
+import androidx.compose.material3.LocalTextStyle
 import com.jeluchu.jchucomponents.ui.composables.systembars.JchuSystemBarsStyle
 import androidx.compose.ui.graphics.luminance
 import com.jeluchu.jchucomponents.ui.composables.features.JchuFeature
@@ -136,10 +137,18 @@ fun JchuPdfReaderScreen(
     if (showShareError) {
         AlertDialog(
             onDismissRequest = { showShareError = false },
-            title = { Text(stringResource(Res.string.jchu_pdf_share_error)) },
+            title = {
+                Text(
+                    text = stringResource(Res.string.jchu_pdf_share_error),
+                    style = LocalTextStyle.current.merge(LocalJchuPdfReaderOptions.current.typography.dialogTitle),
+                )
+            },
             confirmButton = {
                 TextButton(onClick = { showShareError = false }) {
-                    Text(stringResource(Res.string.jchu_pdf_share_dismiss))
+                    Text(
+                        text = stringResource(Res.string.jchu_pdf_share_dismiss),
+                        style = LocalTextStyle.current.merge(LocalJchuPdfReaderOptions.current.typography.dialogButton),
+                    )
                 }
             },
         )
@@ -224,8 +233,7 @@ private fun JchuPdfDocumentContent(
                         .background(colors.controlContainer)
                         .padding(horizontal = 24.dp, vertical = 14.dp),
                     color = colors.content,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
+                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold).merge(options.typography.pageIndicator),
                     textAlign = TextAlign.Center,
                 )
             }
@@ -349,13 +357,17 @@ private fun JchuPdfErrorContent(
         Text(
             text = stringResource(Res.string.jchu_pdf_error, message),
             color = MaterialTheme.colorScheme.onBackground,
+            style = LocalTextStyle.current.merge(LocalJchuPdfReaderOptions.current.typography.errorMessage),
             textAlign = TextAlign.Center,
         )
         Button(
             modifier = Modifier.padding(top = 16.dp),
             onClick = onRetry,
         ) {
-            Text(stringResource(Res.string.jchu_pdf_retry))
+            Text(
+                text = stringResource(Res.string.jchu_pdf_retry),
+                style = LocalTextStyle.current.merge(LocalJchuPdfReaderOptions.current.typography.retry),
+            )
         }
     }
 }

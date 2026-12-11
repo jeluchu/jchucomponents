@@ -2,6 +2,7 @@
 
 package com.jeluchu.jchucomponents.qrui
 
+import androidx.compose.material3.LocalTextStyle
 import com.jeluchu.jchucomponents.ui.composables.systembars.JchuSystemBarsStyle
 import androidx.compose.ui.graphics.luminance
 import com.jeluchu.jchucomponents.ui.composables.features.JchuFeature
@@ -81,6 +82,7 @@ import org.jetbrains.compose.resources.stringResource
  * @param style Shape of the modules.
  * @param logo Drawn in the middle of the code.
  * @param colors Colors of the screen, the code and the buttons.
+ * @param typography Fonts of the texts.
  * @param topBarActions Extra buttons at the end of the top bar.
  * @param actions Extra buttons next to share and copy.
  * @param footer Extra content below the buttons.
@@ -99,6 +101,7 @@ fun JchuQrScreen(
     style: JchuQrStyle = JchuQrStyle.Rounded,
     logo: Painter? = null,
     colors: JchuQrColors = JchuQrColors(),
+    typography: JchuQrTypography = JchuQrTypography(),
     icons: JchuQrIcons = JchuQrDefaults.icons(),
     topBarActions: @Composable RowScope.() -> Unit = {},
     actions: @Composable () -> Unit = {},
@@ -134,12 +137,12 @@ fun JchuQrScreen(
     }
     val details: @Composable ColumnScope.() -> Unit = {
         message?.let {
-            Text(text = it, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+            Text(text = it, style = MaterialTheme.typography.titleMedium.merge(typography.message), textAlign = TextAlign.Center)
         }
         if (showContent) {
             Text(
                 text = content,
-                style = MaterialTheme.typography.bodyMedium,
+                style = MaterialTheme.typography.bodyMedium.merge(typography.content),
                 color = colors.secondaryContent.takeOrElse { MaterialTheme.colorScheme.onSurfaceVariant },
                 textAlign = TextAlign.Center,
                 maxLines = 3,
@@ -164,7 +167,7 @@ fun JchuQrScreen(
                     onClick = { scope.launch { capture.captureToPngBytes()?.let { platform.share(it, content) } } },
                 ) {
                     Icon(icons.share, contentDescription = null, modifier = Modifier.padding(end = 8.dp).size(18.dp))
-                    Text(shareLabel)
+                    Text(shareLabel, style = LocalTextStyle.current.merge(typography.button))
                 }
             }
             val copyLabel = stringResource(if (copied) Res.string.jchu_qr_copied else Res.string.jchu_qr_copy)
@@ -189,7 +192,7 @@ fun JchuQrScreen(
                     },
                 ) {
                     Icon(icons.copy, contentDescription = null, modifier = Modifier.padding(end = 8.dp).size(18.dp))
-                    Text(copyLabel)
+                    Text(copyLabel, style = LocalTextStyle.current.merge(typography.button))
                 }
             }
             actions()
@@ -215,6 +218,7 @@ fun JchuQrScreen(
                 title = {
                     Text(
                         text = title ?: stringResource(Res.string.jchu_qr_title),
+                        style = LocalTextStyle.current.merge(typography.title),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -234,7 +238,11 @@ fun JchuQrScreen(
             contentAlignment = Alignment.Center,
         ) {
             if (!isValid) {
-                Text(text = stringResource(Res.string.jchu_qr_error), textAlign = TextAlign.Center)
+                Text(
+                    text = stringResource(Res.string.jchu_qr_error),
+                    style = LocalTextStyle.current.merge(typography.error),
+                    textAlign = TextAlign.Center,
+                )
             } else if (maxWidth > maxHeight) {
                 // Landscape: the code takes the height and everything else sits beside it.
                 Row(

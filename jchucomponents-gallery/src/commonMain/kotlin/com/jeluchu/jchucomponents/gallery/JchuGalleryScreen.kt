@@ -1,5 +1,6 @@
 package com.jeluchu.jchucomponents.gallery
 
+import androidx.compose.material3.LocalTextStyle
 import com.jeluchu.jchucomponents.ui.composables.systembars.JchuSystemBarsStyle
 import androidx.compose.ui.graphics.luminance
 import com.jeluchu.jchucomponents.ui.composables.features.JchuFeature
@@ -76,6 +77,7 @@ import org.jetbrains.compose.resources.stringResource
  * @param itemState Premium items are [JchuFeatureState.Locked]: the cell carries a padlock, pressing it calls
  * [onLockedItemClick] and the viewer skips it. Hidden items are not listed.
  * @param colors Colors of the grid; the viewer takes its own from [viewerOptions].
+ * @param typography Fonts of the grid; the viewer takes its own from [viewerOptions].
  * @param viewerActions Extra buttons of the viewer for the item on screen, built with [JchuViewerActionButton].
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -91,11 +93,12 @@ fun JchuGalleryScreen(
     topBarActions: @Composable RowScope.() -> Unit = {},
     cellShape: Shape = RoundedCornerShape(16.dp),
     cellSpacing: Dp = 8.dp,
-    emptyContent: @Composable () -> Unit = { Text(stringResource(Res.string.jchu_gallery_empty)) },
+    emptyContent: (@Composable () -> Unit)? = null,
     cellOverlay: @Composable BoxScope.(JchuGalleryItem) -> Unit = {},
     itemState: (JchuGalleryItem) -> JchuFeatureState = { JchuFeatureState.Enabled },
     onLockedItemClick: (JchuGalleryItem) -> Unit = {},
     colors: JchuGalleryColors = JchuGalleryColors(),
+    typography: JchuGalleryTypography = JchuGalleryTypography(),
     viewerActions: @Composable (JchuGalleryItem) -> Unit = {},
 ) {
     val direction = LocalLayoutDirection.current
@@ -138,7 +141,12 @@ fun JchuGalleryScreen(
                     titleContentColor = colors.content,
                     actionIconContentColor = colors.content,
                 ),
-                title = { Text(title ?: stringResource(Res.string.jchu_gallery_title)) },
+                title = {
+                    Text(
+                        text = title ?: stringResource(Res.string.jchu_gallery_title),
+                        style = LocalTextStyle.current.merge(typography.title),
+                    )
+                },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
@@ -152,7 +160,10 @@ fun JchuGalleryScreen(
     ) { padding ->
         if (listed.isEmpty()) {
             Box(modifier = Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
-                emptyContent()
+                emptyContent?.invoke() ?: Text(
+                    text = stringResource(Res.string.jchu_gallery_empty),
+                    style = LocalTextStyle.current.merge(typography.empty),
+                )
             }
         } else {
             LazyVerticalGrid(
