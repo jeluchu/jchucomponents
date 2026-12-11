@@ -27,6 +27,8 @@ private val appHosts =
         "x.com",
         "twitter.com",
         "instagram.com",
+        "facebook.com",
+        "m.facebook.com",
         "play.google.com",
         "apps.apple.com",
     )

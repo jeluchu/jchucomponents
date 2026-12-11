@@ -61,6 +61,39 @@ internal val LocalAboutColors = staticCompositionLocalOf { JchuAboutColors() }
 internal val LocalAboutTypography = staticCompositionLocalOf { JchuAboutTypography() }
 
 /**
+ * Colors and fonts for the about components in a screen of the app, with its own top bar and scrolling:
+ *
+ * ```
+ * JchuAboutTheme {
+ *     JchuAboutHeader(logo = logo, version = "v1.0")
+ * }
+ * ```
+ *
+ * [JchuAboutScreen] already includes it.
+ */
+@Composable
+fun JchuAboutTheme(
+    colors: JchuAboutColors = JchuAboutColors(),
+    typography: JchuAboutTypography = JchuAboutTypography(),
+    content: @Composable () -> Unit,
+) {
+    CompositionLocalProvider(
+        LocalAboutColors provides colors.resolved(),
+        LocalAboutTypography provides typography,
+        content = content,
+    )
+}
+
+@Composable
+private fun JchuAboutColors.resolved() =
+    JchuAboutColors(
+        accent = accent.takeOrElse { MaterialTheme.colorScheme.primary },
+        container = container.takeOrElse { MaterialTheme.colorScheme.background },
+        topBarContainer = topBarContainer.takeOrElse { container }.takeOrElse { MaterialTheme.colorScheme.background },
+        content = content.takeOrElse { MaterialTheme.colorScheme.onBackground },
+    )
+
+/**
  * "About the app" screen. Put a [JchuAboutHeader] first and then as many [JchuAboutSection] as the app needs;
  * any other composable fits too.
  *
@@ -90,16 +123,7 @@ fun JchuAboutScreen(
     topBarActions: @Composable RowScope.() -> Unit = {},
     content: @Composable ColumnScope.() -> Unit
 ) {
-    val resolved =
-        JchuAboutColors(
-            accent = colors.accent.takeOrElse { MaterialTheme.colorScheme.primary },
-            container = colors.container.takeOrElse { MaterialTheme.colorScheme.background },
-            topBarContainer =
-                colors.topBarContainer
-                    .takeOrElse { colors.container }
-                    .takeOrElse { MaterialTheme.colorScheme.background },
-            content = colors.content.takeOrElse { MaterialTheme.colorScheme.onBackground }
-        )
+    val resolved = colors.resolved()
     JchuSystemBarsStyle(darkBackground = resolved.topBarContainer.luminance() < 0.5f)
 
     CompositionLocalProvider(LocalAboutColors provides resolved, LocalAboutTypography provides typography) {
