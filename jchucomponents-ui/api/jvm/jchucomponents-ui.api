@@ -28,6 +28,157 @@ public final class com/jeluchu/jchucomponents/ui/animations/navigation/Navigatio
 	public static final fun getExitTransition ()Lkotlin/jvm/functions/Function1;
 }
 
+public final class com/jeluchu/jchucomponents/ui/composables/about/ComposableSingletons$JchuAboutComponentsKt {
+	public static final field INSTANCE Lcom/jeluchu/jchucomponents/ui/composables/about/ComposableSingletons$JchuAboutComponentsKt;
+	public fun <init> ()V
+	public final fun getLambda$-1434132978$io_github_jeluchu_jchucomponents_ui ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class com/jeluchu/jchucomponents/ui/composables/about/ComposableSingletons$JchuAboutScreenKt {
+	public static final field INSTANCE Lcom/jeluchu/jchucomponents/ui/composables/about/ComposableSingletons$JchuAboutScreenKt;
+	public fun <init> ()V
+	public final fun getLambda$-1627346016$io_github_jeluchu_jchucomponents_ui ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class com/jeluchu/jchucomponents/ui/composables/about/ComposableSingletons$JchuAboutSectionsKt {
+	public static final field INSTANCE Lcom/jeluchu/jchucomponents/ui/composables/about/ComposableSingletons$JchuAboutSectionsKt;
+	public fun <init> ()V
+	public final fun getLambda$1220273624$io_github_jeluchu_jchucomponents_ui ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class com/jeluchu/jchucomponents/ui/composables/about/JchuAboutColors {
+	public static final field $stable I
+	public fun <init> ()V
+	public synthetic fun <init> (JJJJILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (JJJJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-0d7_KjU ()J
+	public final fun component2-0d7_KjU ()J
+	public final fun component3-0d7_KjU ()J
+	public final fun component4-0d7_KjU ()J
+	public final fun copy-jRlVdoo (JJJJ)Lcom/jeluchu/jchucomponents/ui/composables/about/JchuAboutColors;
+	public static synthetic fun copy-jRlVdoo$default (Lcom/jeluchu/jchucomponents/ui/composables/about/JchuAboutColors;JJJJILjava/lang/Object;)Lcom/jeluchu/jchucomponents/ui/composables/about/JchuAboutColors;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAccent-0d7_KjU ()J
+	public final fun getContainer-0d7_KjU ()J
+	public final fun getContent-0d7_KjU ()J
+	public final fun getTopBarContainer-0d7_KjU ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/jeluchu/jchucomponents/ui/composables/about/JchuAboutComponentsKt {
+	public static final fun JchuAboutCopyright (Ljava/lang/String;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun JchuAboutFact (Ljava/lang/String;Ljava/lang/String;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
+	public static final fun JchuAboutFooter (Ljava/lang/String;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun JchuAboutHeader (Landroidx/compose/ui/graphics/painter/Painter;Ljava/lang/String;Landroidx/compose/ui/Modifier;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroidx/compose/ui/graphics/painter/Painter;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+	public static final fun JchuAboutLinkRow (Ljava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Ljava/lang/String;Landroidx/compose/ui/graphics/painter/Painter;Landroidx/compose/ui/graphics/painter/Painter;Landroidx/compose/runtime/Composer;II)V
+	public static final fun JchuAboutNames (Landroidx/compose/foundation/layout/ColumnScope;Ljava/util/List;Landroidx/compose/runtime/Composer;I)V
+	public static final fun JchuAboutSection (Ljava/lang/String;Landroidx/compose/ui/Modifier;Ljava/lang/String;ZLkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+	public static final fun JchuAboutSocialRow (Ljava/util/List;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun JchuAboutText (Ljava/lang/String;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/jeluchu/jchucomponents/ui/composables/about/JchuAboutScreenKt {
+	public static final fun JchuAboutScreen (Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Ljava/lang/String;Lcom/jeluchu/jchucomponents/ui/composables/about/JchuAboutColors;Lcom/jeluchu/jchucomponents/ui/composables/about/JchuAboutTypography;Landroidx/compose/ui/graphics/vector/ImageVector;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+	public static final fun JchuAboutTheme (Lcom/jeluchu/jchucomponents/ui/composables/about/JchuAboutColors;Lcom/jeluchu/jchucomponents/ui/composables/about/JchuAboutTypography;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/jeluchu/jchucomponents/ui/composables/about/JchuAboutSectionsKt {
+	public static final fun JchuAboutContact (Ljava/util/List;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroidx/compose/ui/graphics/painter/Painter;Landroidx/compose/runtime/Composer;II)V
+	public static final fun JchuAboutLegal (Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+	public static final fun JchuAboutSources (Ljava/util/List;Landroidx/compose/ui/Modifier;Ljava/lang/String;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun JchuAboutSponsors (Ljava/util/List;Landroidx/compose/ui/Modifier;Ljava/lang/String;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun JchuAboutTranslators (Ljava/util/List;Landroidx/compose/ui/Modifier;Ljava/lang/String;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/jeluchu/jchucomponents/ui/composables/about/JchuAboutSocial {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Landroidx/compose/ui/graphics/painter/Painter;Lkotlin/jvm/functions/Function0;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Landroidx/compose/ui/graphics/painter/Painter;
+	public final fun component3 ()Lkotlin/jvm/functions/Function0;
+	public final fun copy (Ljava/lang/String;Landroidx/compose/ui/graphics/painter/Painter;Lkotlin/jvm/functions/Function0;)Lcom/jeluchu/jchucomponents/ui/composables/about/JchuAboutSocial;
+	public static synthetic fun copy$default (Lcom/jeluchu/jchucomponents/ui/composables/about/JchuAboutSocial;Ljava/lang/String;Landroidx/compose/ui/graphics/painter/Painter;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)Lcom/jeluchu/jchucomponents/ui/composables/about/JchuAboutSocial;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getIcon ()Landroidx/compose/ui/graphics/painter/Painter;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getOnClick ()Lkotlin/jvm/functions/Function0;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/jeluchu/jchucomponents/ui/composables/about/JchuAboutSocials {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/jeluchu/jchucomponents/ui/composables/about/JchuAboutSocials;
+	public final fun bluesky (Landroidx/compose/ui/graphics/painter/Painter;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)Lcom/jeluchu/jchucomponents/ui/composables/about/JchuAboutSocial;
+	public final fun discord (Landroidx/compose/ui/graphics/painter/Painter;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)Lcom/jeluchu/jchucomponents/ui/composables/about/JchuAboutSocial;
+	public final fun facebook (Landroidx/compose/ui/graphics/painter/Painter;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)Lcom/jeluchu/jchucomponents/ui/composables/about/JchuAboutSocial;
+	public final fun github (Landroidx/compose/ui/graphics/painter/Painter;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)Lcom/jeluchu/jchucomponents/ui/composables/about/JchuAboutSocial;
+	public final fun instagram (Landroidx/compose/ui/graphics/painter/Painter;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)Lcom/jeluchu/jchucomponents/ui/composables/about/JchuAboutSocial;
+	public final fun telegram (Landroidx/compose/ui/graphics/painter/Painter;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)Lcom/jeluchu/jchucomponents/ui/composables/about/JchuAboutSocial;
+	public final fun whatsapp (Landroidx/compose/ui/graphics/painter/Painter;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)Lcom/jeluchu/jchucomponents/ui/composables/about/JchuAboutSocial;
+	public final fun x (Landroidx/compose/ui/graphics/painter/Painter;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)Lcom/jeluchu/jchucomponents/ui/composables/about/JchuAboutSocial;
+}
+
+public final class com/jeluchu/jchucomponents/ui/composables/about/JchuAboutSource {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lkotlin/jvm/functions/Function0;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;)Lcom/jeluchu/jchucomponents/ui/composables/about/JchuAboutSource;
+	public static synthetic fun copy$default (Lcom/jeluchu/jchucomponents/ui/composables/about/JchuAboutSource;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)Lcom/jeluchu/jchucomponents/ui/composables/about/JchuAboutSource;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getOnClick ()Lkotlin/jvm/functions/Function0;
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/jeluchu/jchucomponents/ui/composables/about/JchuAboutTypography {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;)V
+	public synthetic fun <init> (Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Landroidx/compose/ui/text/TextStyle;
+	public final fun component10 ()Landroidx/compose/ui/text/TextStyle;
+	public final fun component11 ()Landroidx/compose/ui/text/TextStyle;
+	public final fun component12 ()Landroidx/compose/ui/text/TextStyle;
+	public final fun component13 ()Landroidx/compose/ui/text/TextStyle;
+	public final fun component14 ()Landroidx/compose/ui/text/TextStyle;
+	public final fun component15 ()Landroidx/compose/ui/text/TextStyle;
+	public final fun component2 ()Landroidx/compose/ui/text/TextStyle;
+	public final fun component3 ()Landroidx/compose/ui/text/TextStyle;
+	public final fun component4 ()Landroidx/compose/ui/text/TextStyle;
+	public final fun component5 ()Landroidx/compose/ui/text/TextStyle;
+	public final fun component6 ()Landroidx/compose/ui/text/TextStyle;
+	public final fun component7 ()Landroidx/compose/ui/text/TextStyle;
+	public final fun component8 ()Landroidx/compose/ui/text/TextStyle;
+	public final fun component9 ()Landroidx/compose/ui/text/TextStyle;
+	public final fun copy (Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;)Lcom/jeluchu/jchucomponents/ui/composables/about/JchuAboutTypography;
+	public static synthetic fun copy$default (Lcom/jeluchu/jchucomponents/ui/composables/about/JchuAboutTypography;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;ILjava/lang/Object;)Lcom/jeluchu/jchucomponents/ui/composables/about/JchuAboutTypography;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAuthor ()Landroidx/compose/ui/text/TextStyle;
+	public final fun getBuild ()Landroidx/compose/ui/text/TextStyle;
+	public final fun getDescription ()Landroidx/compose/ui/text/TextStyle;
+	public final fun getDescriptionTitle ()Landroidx/compose/ui/text/TextStyle;
+	public final fun getFactLabel ()Landroidx/compose/ui/text/TextStyle;
+	public final fun getFactValue ()Landroidx/compose/ui/text/TextStyle;
+	public final fun getFooter ()Landroidx/compose/ui/text/TextStyle;
+	public final fun getHeadline ()Landroidx/compose/ui/text/TextStyle;
+	public final fun getLinkDetail ()Landroidx/compose/ui/text/TextStyle;
+	public final fun getLinkTitle ()Landroidx/compose/ui/text/TextStyle;
+	public final fun getName ()Landroidx/compose/ui/text/TextStyle;
+	public final fun getSectionText ()Landroidx/compose/ui/text/TextStyle;
+	public final fun getSectionTitle ()Landroidx/compose/ui/text/TextStyle;
+	public final fun getTopBarTitle ()Landroidx/compose/ui/text/TextStyle;
+	public final fun getVersion ()Landroidx/compose/ui/text/TextStyle;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class com/jeluchu/jchucomponents/ui/composables/accessibility/TooltipKt {
 	public static final fun Tooltip-vVqSYG4 (Landroidx/compose/runtime/MutableState;Landroidx/compose/ui/Modifier;JJJLandroidx/compose/ui/window/PopupProperties;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
 	public static final fun Tooltip-wNGeew4 (Landroidx/compose/runtime/MutableState;Ljava/lang/String;Landroidx/compose/ui/Modifier;JJJLandroidx/compose/ui/window/PopupProperties;Landroidx/compose/runtime/Composer;II)V
@@ -198,6 +349,24 @@ public final class com/jeluchu/jchucomponents/ui/composables/divider/DashDivider
 public final class com/jeluchu/jchucomponents/ui/composables/divider/JchuDividersKt {
 	public static final fun JchuIconDivider-zeX5lYg (Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/Modifier;Landroidx/compose/ui/Modifier;JLjava/lang/String;JFFFFLandroidx/compose/runtime/Composer;II)V
 	public static final fun JchuTextDivider-Daw3AN0 (Ljava/lang/String;Landroidx/compose/ui/Modifier;JLandroidx/compose/ui/text/TextStyle;JFFFLandroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/jeluchu/jchucomponents/ui/composables/features/JchuFeatureKt {
+	public static final fun JchuFeature-EVJuX4I (Lcom/jeluchu/jchucomponents/ui/composables/features/JchuFeatureState;Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;JJLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/jeluchu/jchucomponents/ui/composables/features/JchuFeatureState : java/lang/Enum {
+	public static final field Companion Lcom/jeluchu/jchucomponents/ui/composables/features/JchuFeatureState$Companion;
+	public static final field Enabled Lcom/jeluchu/jchucomponents/ui/composables/features/JchuFeatureState;
+	public static final field Hidden Lcom/jeluchu/jchucomponents/ui/composables/features/JchuFeatureState;
+	public static final field Locked Lcom/jeluchu/jchucomponents/ui/composables/features/JchuFeatureState;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/jeluchu/jchucomponents/ui/composables/features/JchuFeatureState;
+	public static fun values ()[Lcom/jeluchu/jchucomponents/ui/composables/features/JchuFeatureState;
+}
+
+public final class com/jeluchu/jchucomponents/ui/composables/features/JchuFeatureState$Companion {
+	public final fun premium (Z)Lcom/jeluchu/jchucomponents/ui/composables/features/JchuFeatureState;
 }
 
 public final class com/jeluchu/jchucomponents/ui/composables/images/JchuNetworkImageKt {
@@ -559,6 +728,10 @@ public final class com/jeluchu/jchucomponents/ui/composables/swipe/SwipeableActi
 
 public final class com/jeluchu/jchucomponents/ui/composables/swipe/SwipeableActionsStateKt {
 	public static final fun rememberSwipeableActionsState (Landroidx/compose/runtime/Composer;I)Lcom/jeluchu/jchucomponents/ui/composables/swipe/SwipeableActionsState;
+}
+
+public final class com/jeluchu/jchucomponents/ui/composables/systembars/JchuSystemBarsStyle_jvmKt {
+	public static final fun JchuSystemBarsStyle (ZLandroidx/compose/runtime/Composer;I)V
 }
 
 public final class com/jeluchu/jchucomponents/ui/composables/tabs/ComposableSingletons$ScrollableChipTabRowKt {

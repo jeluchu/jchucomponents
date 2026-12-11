@@ -8,7 +8,6 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import com.jeluchu.jchucomponents.ui.composables.about.JchuAboutTypography
-import com.jeluchu.jchucomponents.web.JchuInAppBrowser
 import com.jeluchu.jchucomponents.ui.composables.about.JchuAboutContact
 import com.jeluchu.jchucomponents.ui.composables.about.JchuAboutHeader
 import com.jeluchu.jchucomponents.ui.composables.about.JchuAboutLegal
@@ -29,13 +28,6 @@ internal fun AboutDemo(onOpen: () -> Unit) {
 
 @Composable
 internal fun AboutDemoScreen(onBack: () -> Unit) {
-    JchuInAppBrowser {
-        AboutDemoContent(onBack)
-    }
-}
-
-@Composable
-private fun AboutDemoContent(onBack: () -> Unit) {
     val uri = LocalUriHandler.current
     val open = { uri.openUri(REPOSITORY) }
     val serif = TextStyle(fontFamily = FontFamily.Serif)

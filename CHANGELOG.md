@@ -2,6 +2,30 @@
 
 ## Unreleased
 
+Ready-made screens for what the apps have in common: media, gallery, web, QR and about. Every screen takes the colors,
+fonts and icons of the app, and its functions can be enabled, locked for premium users or hidden.
+
+### New modules (Android and iOS)
+
+- `jchucomponents-media`: video and audio player with Material 3 Expressive controls (or your own), playlists,
+  picture-in-picture, full screen video screen, audio bar and `createJchuMediaPlayer` for players outside a composition.
+  Activities that use the landscape effect must declare `configChanges`.
+- `jchucomponents-gallery`: grid, full screen media viewer and single image viewer.
+- `jchucomponents-web`: web view and `JchuWebScreen` with progress, history, reload, share and open in browser.
+- `jchucomponents-qr-ui`: `JchuQrCode` and `JchuQrScreen`.
+
+### New
+
+- `jchucomponents-ui`: about the app screen (`JchuAboutScreen`) and its sections to use inside screens of the app:
+  header, contact with social buttons, sponsors, translators, data sources, legal links, footer and copyright with the
+  current year.
+- `jchucomponents-ui`: capture composables as images with `Modifier.captureable` and `JchuCaptureState`, with PNG and
+  JPEG encoding.
+- `jchucomponents-navigation3`: `@NavigateToWeb` and `JchuWebRoute`. With `jchuWebEntry` of `jchucomponents-web`, web
+  pages open as a screen with the transitions of the app. The module now uses the Kotlin serialization plugin.
+- `jchucomponents-foundation` and `jchucomponents-ui` add a `wasmJs` target.
+- `jchucomponents-pdf`: the reader accepts its own colors, fonts, icons and functions.
+
 ### Improvements
 
 - `JchuPreferenceItem` accepts a `shape` (`RectangleShape` by default). The click handling now lives inside the surface,

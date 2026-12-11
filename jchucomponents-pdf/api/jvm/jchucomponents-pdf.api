@@ -10,11 +10,128 @@ public final class com/jeluchu/jchucomponents/pdf/ComposableSingletons$JchuPdfRe
 public final class com/jeluchu/jchucomponents/pdf/ComposableSingletons$PdfPlatform_jvmKt {
 	public static final field INSTANCE Lcom/jeluchu/jchucomponents/pdf/ComposableSingletons$PdfPlatform_jvmKt;
 	public fun <init> ()V
-	public final fun getLambda$-619525012$io_github_jeluchu_jchucomponents_pdf ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$913875011$io_github_jeluchu_jchucomponents_pdf ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class com/jeluchu/jchucomponents/pdf/JchuPdfFeature : java/lang/Enum {
+	public static final field PageButtons Lcom/jeluchu/jchucomponents/pdf/JchuPdfFeature;
+	public static final field Rotate Lcom/jeluchu/jchucomponents/pdf/JchuPdfFeature;
+	public static final field Share Lcom/jeluchu/jchucomponents/pdf/JchuPdfFeature;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/jeluchu/jchucomponents/pdf/JchuPdfFeature;
+	public static fun values ()[Lcom/jeluchu/jchucomponents/pdf/JchuPdfFeature;
+}
+
+public final class com/jeluchu/jchucomponents/pdf/JchuPdfReaderColors {
+	public static final field $stable I
+	public fun <init> ()V
+	public synthetic fun <init> (JJJJJILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (JJJJJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-0d7_KjU ()J
+	public final fun component2-0d7_KjU ()J
+	public final fun component3-0d7_KjU ()J
+	public final fun component4-0d7_KjU ()J
+	public final fun component5-0d7_KjU ()J
+	public final fun copy-t635Npw (JJJJJ)Lcom/jeluchu/jchucomponents/pdf/JchuPdfReaderColors;
+	public static synthetic fun copy-t635Npw$default (Lcom/jeluchu/jchucomponents/pdf/JchuPdfReaderColors;JJJJJILjava/lang/Object;)Lcom/jeluchu/jchucomponents/pdf/JchuPdfReaderColors;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBackground-0d7_KjU ()J
+	public final fun getContent-0d7_KjU ()J
+	public final fun getControlContainer-0d7_KjU ()J
+	public final fun getLockContainer-0d7_KjU ()J
+	public final fun getLockContent-0d7_KjU ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/jeluchu/jchucomponents/pdf/JchuPdfReaderDefaults {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/jeluchu/jchucomponents/pdf/JchuPdfReaderDefaults;
+	public final fun icons (Landroidx/compose/runtime/Composer;I)Lcom/jeluchu/jchucomponents/pdf/JchuPdfReaderIcons;
+}
+
+public final class com/jeluchu/jchucomponents/pdf/JchuPdfReaderIcons {
+	public static final field $stable I
+	public fun <init> (Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;)V
+	public final fun component1 ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun component2 ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun component3 ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun component4 ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun component5 ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun component6 ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun component7 ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun copy (Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;)Lcom/jeluchu/jchucomponents/pdf/JchuPdfReaderIcons;
+	public static synthetic fun copy$default (Lcom/jeluchu/jchucomponents/pdf/JchuPdfReaderIcons;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;ILjava/lang/Object;)Lcom/jeluchu/jchucomponents/pdf/JchuPdfReaderIcons;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBack ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun getLock ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun getNextPage ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun getPreviousPage ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun getRotateLeft ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun getRotateRight ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun getShare ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/jeluchu/jchucomponents/pdf/JchuPdfReaderIconsKt {
+	public static final fun getLocalJchuPdfReaderIcons ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+}
+
+public final class com/jeluchu/jchucomponents/pdf/JchuPdfReaderOptions {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Lcom/jeluchu/jchucomponents/ui/composables/features/JchuFeatureState;Lcom/jeluchu/jchucomponents/ui/composables/features/JchuFeatureState;Lcom/jeluchu/jchucomponents/ui/composables/features/JchuFeatureState;ZLkotlin/jvm/functions/Function1;Lcom/jeluchu/jchucomponents/pdf/JchuPdfReaderColors;Lcom/jeluchu/jchucomponents/pdf/JchuPdfReaderTypography;)V
+	public synthetic fun <init> (Lcom/jeluchu/jchucomponents/ui/composables/features/JchuFeatureState;Lcom/jeluchu/jchucomponents/ui/composables/features/JchuFeatureState;Lcom/jeluchu/jchucomponents/ui/composables/features/JchuFeatureState;ZLkotlin/jvm/functions/Function1;Lcom/jeluchu/jchucomponents/pdf/JchuPdfReaderColors;Lcom/jeluchu/jchucomponents/pdf/JchuPdfReaderTypography;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/jeluchu/jchucomponents/ui/composables/features/JchuFeatureState;
+	public final fun component2 ()Lcom/jeluchu/jchucomponents/ui/composables/features/JchuFeatureState;
+	public final fun component3 ()Lcom/jeluchu/jchucomponents/ui/composables/features/JchuFeatureState;
+	public final fun component4 ()Z
+	public final fun component5 ()Lkotlin/jvm/functions/Function1;
+	public final fun component6 ()Lcom/jeluchu/jchucomponents/pdf/JchuPdfReaderColors;
+	public final fun component7 ()Lcom/jeluchu/jchucomponents/pdf/JchuPdfReaderTypography;
+	public final fun copy (Lcom/jeluchu/jchucomponents/ui/composables/features/JchuFeatureState;Lcom/jeluchu/jchucomponents/ui/composables/features/JchuFeatureState;Lcom/jeluchu/jchucomponents/ui/composables/features/JchuFeatureState;ZLkotlin/jvm/functions/Function1;Lcom/jeluchu/jchucomponents/pdf/JchuPdfReaderColors;Lcom/jeluchu/jchucomponents/pdf/JchuPdfReaderTypography;)Lcom/jeluchu/jchucomponents/pdf/JchuPdfReaderOptions;
+	public static synthetic fun copy$default (Lcom/jeluchu/jchucomponents/pdf/JchuPdfReaderOptions;Lcom/jeluchu/jchucomponents/ui/composables/features/JchuFeatureState;Lcom/jeluchu/jchucomponents/ui/composables/features/JchuFeatureState;Lcom/jeluchu/jchucomponents/ui/composables/features/JchuFeatureState;ZLkotlin/jvm/functions/Function1;Lcom/jeluchu/jchucomponents/pdf/JchuPdfReaderColors;Lcom/jeluchu/jchucomponents/pdf/JchuPdfReaderTypography;ILjava/lang/Object;)Lcom/jeluchu/jchucomponents/pdf/JchuPdfReaderOptions;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getColors ()Lcom/jeluchu/jchucomponents/pdf/JchuPdfReaderColors;
+	public final fun getOnLockedClick ()Lkotlin/jvm/functions/Function1;
+	public final fun getPageButtons ()Lcom/jeluchu/jchucomponents/ui/composables/features/JchuFeatureState;
+	public final fun getRotate ()Lcom/jeluchu/jchucomponents/ui/composables/features/JchuFeatureState;
+	public final fun getShare ()Lcom/jeluchu/jchucomponents/ui/composables/features/JchuFeatureState;
+	public final fun getShowPageIndicator ()Z
+	public final fun getTypography ()Lcom/jeluchu/jchucomponents/pdf/JchuPdfReaderTypography;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/jeluchu/jchucomponents/pdf/JchuPdfReaderOptionsKt {
+	public static final fun getLocalJchuPdfReaderOptions ()Landroidx/compose/runtime/ProvidableCompositionLocal;
 }
 
 public final class com/jeluchu/jchucomponents/pdf/JchuPdfReaderScreenKt {
 	public static final fun JchuPdfReaderScreen (Ljava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;I)V
+}
+
+public final class com/jeluchu/jchucomponents/pdf/JchuPdfReaderTypography {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;)V
+	public synthetic fun <init> (Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Landroidx/compose/ui/text/TextStyle;
+	public final fun component2 ()Landroidx/compose/ui/text/TextStyle;
+	public final fun component3 ()Landroidx/compose/ui/text/TextStyle;
+	public final fun component4 ()Landroidx/compose/ui/text/TextStyle;
+	public final fun component5 ()Landroidx/compose/ui/text/TextStyle;
+	public final fun copy (Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;)Lcom/jeluchu/jchucomponents/pdf/JchuPdfReaderTypography;
+	public static synthetic fun copy$default (Lcom/jeluchu/jchucomponents/pdf/JchuPdfReaderTypography;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;ILjava/lang/Object;)Lcom/jeluchu/jchucomponents/pdf/JchuPdfReaderTypography;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDialogButton ()Landroidx/compose/ui/text/TextStyle;
+	public final fun getDialogTitle ()Landroidx/compose/ui/text/TextStyle;
+	public final fun getErrorMessage ()Landroidx/compose/ui/text/TextStyle;
+	public final fun getPageIndicator ()Landroidx/compose/ui/text/TextStyle;
+	public final fun getRetry ()Landroidx/compose/ui/text/TextStyle;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
 }
 
 public final class com/jeluchu/jchucomponents/pdf/navigation/PdfReaderKmpNavigationKt {
