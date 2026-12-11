@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- `jchucomponents-qr-ui` is merged into `jchucomponents-qr`: one module with the QR encoder and decoder plus
+  `JchuQrCode` and `JchuQrScreen`. Replace `jchucomponents-qr-ui` with `jchucomponents-qr`; the packages do not change.
+- `jchucomponents-qr` now targets JVM desktop (`JchuQrCode` and `JchuQrScreen` work there; sharing saves the image to a
+  temporary file, opens it and copies the content) and no longer targets macOS, because Compose for macOS is
+  experimental.
+
 ## 3.0.0-beta06 - 2026-12-11
 
 Ready-made screens for what the apps have in common: media, gallery, web, QR and about. Every screen takes the colors,

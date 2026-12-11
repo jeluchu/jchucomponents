@@ -8,7 +8,6 @@ import com.jeluchu.jchucomponents.network.models.Resource
 import com.jeluchu.jchucomponents.prefs.JchuPreferenceKeys
 import com.jeluchu.jchucomponents.supabase.JchuSupabaseConfig
 import com.jeluchu.jchucomponents.supabase.database.JchuSupabaseTable
-import com.jeluchu.qr.BarcodeFormat
 
 /**
  * Compiles against the artifacts published to Maven Local. This intentionally
@@ -20,7 +19,6 @@ object ConsumerSmoke {
     val endpoint: ApiEndpoint = SmokeEndpoint
     val resource: Resource<Nothing, String> = Resource.Success("ready")
     val preferenceKey = JchuPreferenceKeys.boolean("smoke-ready")
-    val barcodeFormat: BarcodeFormat = BarcodeFormat.QR_CODE
     val supabaseConfig = JchuSupabaseConfig(
         url = "https://example.supabase.co",
         publishableKey = "public-anon-key"

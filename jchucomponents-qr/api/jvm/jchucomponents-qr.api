@@ -1,0 +1,749 @@
+public final class com/jeluchu/jchucomponents/qrui/ComposableSingletons$JchuQrScreenKt {
+	public static final field INSTANCE Lcom/jeluchu/jchucomponents/qrui/ComposableSingletons$JchuQrScreenKt;
+	public fun <init> ()V
+	public final fun getLambda$1508848034$io_github_jeluchu_jchucomponents_qr ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$682839114$io_github_jeluchu_jchucomponents_qr ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$759779884$io_github_jeluchu_jchucomponents_qr ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class com/jeluchu/jchucomponents/qrui/JchuQrCodeKt {
+	public static final fun JchuQrCode-pAZo6Ak (Ljava/lang/String;Landroidx/compose/ui/Modifier;JJLcom/jeluchu/jchucomponents/qrui/JchuQrStyle;Landroidx/compose/ui/graphics/painter/Painter;ILandroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/jeluchu/jchucomponents/qrui/JchuQrColors {
+	public static final field $stable I
+	public fun <init> ()V
+	public synthetic fun <init> (JJJJJJJJJJJJILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (JJJJJJJJJJJJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-0d7_KjU ()J
+	public final fun component10-0d7_KjU ()J
+	public final fun component11-0d7_KjU ()J
+	public final fun component12-0d7_KjU ()J
+	public final fun component2-0d7_KjU ()J
+	public final fun component3-0d7_KjU ()J
+	public final fun component4-0d7_KjU ()J
+	public final fun component5-0d7_KjU ()J
+	public final fun component6-0d7_KjU ()J
+	public final fun component7-0d7_KjU ()J
+	public final fun component8-0d7_KjU ()J
+	public final fun component9-0d7_KjU ()J
+	public final fun copy-2qZNXz8 (JJJJJJJJJJJJ)Lcom/jeluchu/jchucomponents/qrui/JchuQrColors;
+	public static synthetic fun copy-2qZNXz8$default (Lcom/jeluchu/jchucomponents/qrui/JchuQrColors;JJJJJJJJJJJJILjava/lang/Object;)Lcom/jeluchu/jchucomponents/qrui/JchuQrColors;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCode-0d7_KjU ()J
+	public final fun getCodeBackground-0d7_KjU ()J
+	public final fun getContainer-0d7_KjU ()J
+	public final fun getContent-0d7_KjU ()J
+	public final fun getCopyContainer-0d7_KjU ()J
+	public final fun getCopyContent-0d7_KjU ()J
+	public final fun getLockContainer-0d7_KjU ()J
+	public final fun getLockContent-0d7_KjU ()J
+	public final fun getSecondaryContent-0d7_KjU ()J
+	public final fun getShareContainer-0d7_KjU ()J
+	public final fun getShareContent-0d7_KjU ()J
+	public final fun getTopBarContainer-0d7_KjU ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/jeluchu/jchucomponents/qrui/JchuQrDefaults {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/jeluchu/jchucomponents/qrui/JchuQrDefaults;
+	public final fun icons (Landroidx/compose/runtime/Composer;I)Lcom/jeluchu/jchucomponents/qrui/JchuQrIcons;
+}
+
+public final class com/jeluchu/jchucomponents/qrui/JchuQrFeature : java/lang/Enum {
+	public static final field Copy Lcom/jeluchu/jchucomponents/qrui/JchuQrFeature;
+	public static final field Share Lcom/jeluchu/jchucomponents/qrui/JchuQrFeature;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/jeluchu/jchucomponents/qrui/JchuQrFeature;
+	public static fun values ()[Lcom/jeluchu/jchucomponents/qrui/JchuQrFeature;
+}
+
+public final class com/jeluchu/jchucomponents/qrui/JchuQrFeatures {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Lcom/jeluchu/jchucomponents/ui/composables/features/JchuFeatureState;Lcom/jeluchu/jchucomponents/ui/composables/features/JchuFeatureState;)V
+	public synthetic fun <init> (Lcom/jeluchu/jchucomponents/ui/composables/features/JchuFeatureState;Lcom/jeluchu/jchucomponents/ui/composables/features/JchuFeatureState;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/jeluchu/jchucomponents/ui/composables/features/JchuFeatureState;
+	public final fun component2 ()Lcom/jeluchu/jchucomponents/ui/composables/features/JchuFeatureState;
+	public final fun copy (Lcom/jeluchu/jchucomponents/ui/composables/features/JchuFeatureState;Lcom/jeluchu/jchucomponents/ui/composables/features/JchuFeatureState;)Lcom/jeluchu/jchucomponents/qrui/JchuQrFeatures;
+	public static synthetic fun copy$default (Lcom/jeluchu/jchucomponents/qrui/JchuQrFeatures;Lcom/jeluchu/jchucomponents/ui/composables/features/JchuFeatureState;Lcom/jeluchu/jchucomponents/ui/composables/features/JchuFeatureState;ILjava/lang/Object;)Lcom/jeluchu/jchucomponents/qrui/JchuQrFeatures;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCopy ()Lcom/jeluchu/jchucomponents/ui/composables/features/JchuFeatureState;
+	public final fun getShare ()Lcom/jeluchu/jchucomponents/ui/composables/features/JchuFeatureState;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/jeluchu/jchucomponents/qrui/JchuQrIcons {
+	public static final field $stable I
+	public fun <init> (Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;)V
+	public final fun component1 ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun component2 ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun component3 ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun component4 ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun copy (Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;)Lcom/jeluchu/jchucomponents/qrui/JchuQrIcons;
+	public static synthetic fun copy$default (Lcom/jeluchu/jchucomponents/qrui/JchuQrIcons;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;ILjava/lang/Object;)Lcom/jeluchu/jchucomponents/qrui/JchuQrIcons;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBack ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun getCopy ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun getLock ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun getShare ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/jeluchu/jchucomponents/qrui/JchuQrScreenKt {
+	public static final fun JchuQrScreen (Ljava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Ljava/lang/String;Ljava/lang/String;ZLcom/jeluchu/jchucomponents/qrui/JchuQrFeatures;Lkotlin/jvm/functions/Function1;Lcom/jeluchu/jchucomponents/qrui/JchuQrStyle;Landroidx/compose/ui/graphics/painter/Painter;Lcom/jeluchu/jchucomponents/qrui/JchuQrColors;Lcom/jeluchu/jchucomponents/qrui/JchuQrTypography;Lcom/jeluchu/jchucomponents/qrui/JchuQrIcons;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;III)V
+}
+
+public final class com/jeluchu/jchucomponents/qrui/JchuQrStyle : java/lang/Enum {
+	public static final field Rounded Lcom/jeluchu/jchucomponents/qrui/JchuQrStyle;
+	public static final field Square Lcom/jeluchu/jchucomponents/qrui/JchuQrStyle;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/jeluchu/jchucomponents/qrui/JchuQrStyle;
+	public static fun values ()[Lcom/jeluchu/jchucomponents/qrui/JchuQrStyle;
+}
+
+public final class com/jeluchu/jchucomponents/qrui/JchuQrTypography {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;)V
+	public synthetic fun <init> (Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Landroidx/compose/ui/text/TextStyle;
+	public final fun component2 ()Landroidx/compose/ui/text/TextStyle;
+	public final fun component3 ()Landroidx/compose/ui/text/TextStyle;
+	public final fun component4 ()Landroidx/compose/ui/text/TextStyle;
+	public final fun component5 ()Landroidx/compose/ui/text/TextStyle;
+	public final fun copy (Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;)Lcom/jeluchu/jchucomponents/qrui/JchuQrTypography;
+	public static synthetic fun copy$default (Lcom/jeluchu/jchucomponents/qrui/JchuQrTypography;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;ILjava/lang/Object;)Lcom/jeluchu/jchucomponents/qrui/JchuQrTypography;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getButton ()Landroidx/compose/ui/text/TextStyle;
+	public final fun getContent ()Landroidx/compose/ui/text/TextStyle;
+	public final fun getError ()Landroidx/compose/ui/text/TextStyle;
+	public final fun getMessage ()Landroidx/compose/ui/text/TextStyle;
+	public final fun getTitle ()Landroidx/compose/ui/text/TextStyle;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/jeluchu/qr/BarcodeFormat : java/lang/Enum {
+	public static final field AZTEC Lcom/jeluchu/qr/BarcodeFormat;
+	public static final field CODABAR Lcom/jeluchu/qr/BarcodeFormat;
+	public static final field CODE_128 Lcom/jeluchu/qr/BarcodeFormat;
+	public static final field CODE_39 Lcom/jeluchu/qr/BarcodeFormat;
+	public static final field CODE_93 Lcom/jeluchu/qr/BarcodeFormat;
+	public static final field DATA_MATRIX Lcom/jeluchu/qr/BarcodeFormat;
+	public static final field EAN_13 Lcom/jeluchu/qr/BarcodeFormat;
+	public static final field EAN_8 Lcom/jeluchu/qr/BarcodeFormat;
+	public static final field ITF Lcom/jeluchu/qr/BarcodeFormat;
+	public static final field PDF_417 Lcom/jeluchu/qr/BarcodeFormat;
+	public static final field QR_CODE Lcom/jeluchu/qr/BarcodeFormat;
+	public static final field RSS_14 Lcom/jeluchu/qr/BarcodeFormat;
+	public static final field RSS_EXPANDED Lcom/jeluchu/qr/BarcodeFormat;
+	public static final field UPC_A Lcom/jeluchu/qr/BarcodeFormat;
+	public static final field UPC_E Lcom/jeluchu/qr/BarcodeFormat;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/jeluchu/qr/BarcodeFormat;
+	public static fun values ()[Lcom/jeluchu/qr/BarcodeFormat;
+}
+
+public abstract class com/jeluchu/qr/Binarizer {
+	public static final field $stable I
+	protected fun <init> (Lcom/jeluchu/qr/LuminanceSource;)V
+	public abstract fun getBlackMatrix ()Lcom/jeluchu/qr/common/BitMatrix;
+	public final fun getHeight ()I
+	public final fun getWidth ()I
+}
+
+public final class com/jeluchu/qr/BinaryBitmap {
+	public static final field $stable I
+	public fun <init> (Lcom/jeluchu/qr/Binarizer;)V
+	public final fun getBlackMatrix ()Lcom/jeluchu/qr/common/BitMatrix;
+	public final fun getHeight ()I
+	public final fun getWidth ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/jeluchu/qr/ChecksumException : com/jeluchu/qr/ReaderException {
+	public static final field $stable I
+	public static final field Companion Lcom/jeluchu/qr/ChecksumException$Companion;
+}
+
+public final class com/jeluchu/qr/ChecksumException$Companion {
+	public final fun getChecksumInstance ()Lcom/jeluchu/qr/ChecksumException;
+}
+
+public final class com/jeluchu/qr/DecodeHintType : java/lang/Enum {
+	public static final field CHARACTER_SET Lcom/jeluchu/qr/DecodeHintType;
+	public static final field NEED_RESULT_POINT_CALLBACK Lcom/jeluchu/qr/DecodeHintType;
+	public static final field PURE_BARCODE Lcom/jeluchu/qr/DecodeHintType;
+	public static final field TRY_HARDER Lcom/jeluchu/qr/DecodeHintType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/jeluchu/qr/DecodeHintType;
+	public static fun values ()[Lcom/jeluchu/qr/DecodeHintType;
+}
+
+public final class com/jeluchu/qr/Dimension {
+	public static final field $stable I
+	public fun <init> (II)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHeight ()I
+	public final fun getWidth ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/jeluchu/qr/EncodeHintType : java/lang/Enum {
+	public static final field CHARACTER_SET Lcom/jeluchu/qr/EncodeHintType;
+	public static final field ERROR_CORRECTION Lcom/jeluchu/qr/EncodeHintType;
+	public static final field GS1_FORMAT Lcom/jeluchu/qr/EncodeHintType;
+	public static final field MARGIN Lcom/jeluchu/qr/EncodeHintType;
+	public static final field QR_MASK_PATTERN Lcom/jeluchu/qr/EncodeHintType;
+	public static final field QR_VERSION Lcom/jeluchu/qr/EncodeHintType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/jeluchu/qr/EncodeHintType;
+	public static fun values ()[Lcom/jeluchu/qr/EncodeHintType;
+}
+
+public final class com/jeluchu/qr/FormatException : com/jeluchu/qr/ReaderException {
+	public static final field $stable I
+	public static final field Companion Lcom/jeluchu/qr/FormatException$Companion;
+	public synthetic fun <init> (Ljava/lang/Throwable;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public final class com/jeluchu/qr/FormatException$Companion {
+	public final fun getFormatInstance ()Lcom/jeluchu/qr/FormatException;
+	public final fun getFormatInstance (Ljava/lang/Throwable;)Lcom/jeluchu/qr/FormatException;
+}
+
+public final class com/jeluchu/qr/InvertedLuminanceSource : com/jeluchu/qr/LuminanceSource {
+	public static final field $stable I
+	public fun <init> (Lcom/jeluchu/qr/LuminanceSource;)V
+	public fun crop (IIII)Lcom/jeluchu/qr/LuminanceSource;
+	public fun getMatrix ()[B
+	public fun getRow (I[B)[B
+	public fun invert ()Lcom/jeluchu/qr/LuminanceSource;
+	public fun isCropSupported ()Z
+	public fun isRotateSupported ()Z
+	public fun rotateCounterClockwise ()Lcom/jeluchu/qr/LuminanceSource;
+	public fun rotateCounterClockwise45 ()Lcom/jeluchu/qr/LuminanceSource;
+}
+
+public abstract class com/jeluchu/qr/LuminanceSource {
+	public static final field $stable I
+	protected fun <init> (II)V
+	public fun crop (IIII)Lcom/jeluchu/qr/LuminanceSource;
+	public final fun getHeight ()I
+	public abstract fun getMatrix ()[B
+	public abstract fun getRow (I[B)[B
+	public final fun getWidth ()I
+	public fun invert ()Lcom/jeluchu/qr/LuminanceSource;
+	public fun isCropSupported ()Z
+	public fun isRotateSupported ()Z
+	public fun rotateCounterClockwise ()Lcom/jeluchu/qr/LuminanceSource;
+	public fun rotateCounterClockwise45 ()Lcom/jeluchu/qr/LuminanceSource;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/jeluchu/qr/NotFoundException : com/jeluchu/qr/ReaderException {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/jeluchu/qr/NotFoundException;
+	public final fun getNotFoundInstance ()Lcom/jeluchu/qr/NotFoundException;
+}
+
+public abstract interface class com/jeluchu/qr/Reader {
+	public abstract fun decode (Lcom/jeluchu/qr/BinaryBitmap;)Lcom/jeluchu/qr/Result;
+	public abstract fun decode (Lcom/jeluchu/qr/BinaryBitmap;Ljava/util/Map;)Lcom/jeluchu/qr/Result;
+	public abstract fun reset ()V
+}
+
+public abstract class com/jeluchu/qr/ReaderException : java/lang/Exception {
+	public static final field $stable I
+	public static final field Companion Lcom/jeluchu/qr/ReaderException$Companion;
+}
+
+public final class com/jeluchu/qr/ReaderException$Companion {
+	public final fun isStackTrace ()Z
+}
+
+public final class com/jeluchu/qr/Result {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;[BI[Lcom/jeluchu/qr/ResultPoint;Lcom/jeluchu/qr/BarcodeFormat;J)V
+	public fun <init> (Ljava/lang/String;[B[Lcom/jeluchu/qr/ResultPoint;Lcom/jeluchu/qr/BarcodeFormat;J)V
+	public synthetic fun <init> (Ljava/lang/String;[B[Lcom/jeluchu/qr/ResultPoint;Lcom/jeluchu/qr/BarcodeFormat;JILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getBarcodeFormat ()Lcom/jeluchu/qr/BarcodeFormat;
+	public final fun getNumBits ()I
+	public final fun getRawBytes ()[B
+	public final fun getResultPoints ()[Lcom/jeluchu/qr/ResultPoint;
+	public final fun getText ()Ljava/lang/String;
+	public final fun getTimestamp ()J
+	public final fun putMetadata (Lcom/jeluchu/qr/ResultMetadataType;Ljava/lang/Object;)V
+	public final fun setResultPoints ([Lcom/jeluchu/qr/ResultPoint;)V
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/jeluchu/qr/ResultMetadataType : java/lang/Enum {
+	public static final field BYTE_SEGMENTS Lcom/jeluchu/qr/ResultMetadataType;
+	public static final field ERROR_CORRECTION_LEVEL Lcom/jeluchu/qr/ResultMetadataType;
+	public static final field ISSUE_NUMBER Lcom/jeluchu/qr/ResultMetadataType;
+	public static final field ORIENTATION Lcom/jeluchu/qr/ResultMetadataType;
+	public static final field OTHER Lcom/jeluchu/qr/ResultMetadataType;
+	public static final field PDF417_EXTRA_METADATA Lcom/jeluchu/qr/ResultMetadataType;
+	public static final field POSSIBLE_COUNTRY Lcom/jeluchu/qr/ResultMetadataType;
+	public static final field STRUCTURED_APPEND_PARITY Lcom/jeluchu/qr/ResultMetadataType;
+	public static final field STRUCTURED_APPEND_SEQUENCE Lcom/jeluchu/qr/ResultMetadataType;
+	public static final field SUGGESTED_PRICE Lcom/jeluchu/qr/ResultMetadataType;
+	public static final field UPC_EAN_EXTENSION Lcom/jeluchu/qr/ResultMetadataType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/jeluchu/qr/ResultMetadataType;
+	public static fun values ()[Lcom/jeluchu/qr/ResultMetadataType;
+}
+
+public class com/jeluchu/qr/ResultPoint {
+	public static final field $stable I
+	public static final field Companion Lcom/jeluchu/qr/ResultPoint$Companion;
+	public fun <init> (FF)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getX ()F
+	public final fun getY ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/jeluchu/qr/ResultPoint$Companion {
+	public final fun distance (Lcom/jeluchu/qr/ResultPoint;Lcom/jeluchu/qr/ResultPoint;)F
+	public final fun orderBestPatterns ([Lcom/jeluchu/qr/ResultPoint;)V
+}
+
+public abstract interface class com/jeluchu/qr/ResultPointCallback {
+	public abstract fun foundPossibleResultPoint (Lcom/jeluchu/qr/ResultPoint;)V
+}
+
+public final class com/jeluchu/qr/WriterException : java/lang/Exception {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;)V
+	public fun <init> (Ljava/lang/Throwable;)V
+}
+
+public final class com/jeluchu/qr/common/BitArray {
+	public static final field $stable I
+	public static final field Companion Lcom/jeluchu/qr/common/BitArray$Companion;
+	public fun <init> ()V
+	public final fun appendBit (Z)V
+	public final fun appendBitArray (Lcom/jeluchu/qr/common/BitArray;)V
+	public final fun appendBits (II)V
+	public final fun copy ()Lcom/jeluchu/qr/common/BitArray;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun get (I)Z
+	public final fun getBitArray ()[I
+	public final fun getSize ()I
+	public final fun getSizeInBytes ()I
+	public fun hashCode ()I
+	public final fun set (I)V
+	public final fun toBytes (I[BII)V
+	public fun toString ()Ljava/lang/String;
+	public final fun xor (Lcom/jeluchu/qr/common/BitArray;)V
+}
+
+public final class com/jeluchu/qr/common/BitArray$Companion {
+}
+
+public final class com/jeluchu/qr/common/BitMatrix {
+	public static final field $stable I
+	public static final field Companion Lcom/jeluchu/qr/common/BitMatrix$Companion;
+	public fun <init> (I)V
+	public fun <init> (III)V
+	public final fun clear ()V
+	public final fun copy ()Lcom/jeluchu/qr/common/BitMatrix;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun flip (II)V
+	public final fun get (II)Z
+	public final fun getBottomRightOnBit ()[I
+	public final fun getHeight ()I
+	public final fun getTopLeftOnBit ()[I
+	public final fun getWidth ()I
+	public fun hashCode ()I
+	public final fun set (II)V
+	public final fun setRegion (IIII)V
+	public fun toString ()Ljava/lang/String;
+	public final fun toString (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public final fun toString (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class com/jeluchu/qr/common/BitMatrix$Companion {
+	public final fun parse (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/jeluchu/qr/common/BitMatrix;
+	public final fun parse ([[Z)Lcom/jeluchu/qr/common/BitMatrix;
+}
+
+public final class com/jeluchu/qr/common/BitSource {
+	public static final field $stable I
+	public fun <init> ([B)V
+	public final fun available ()I
+	public final fun readBits (I)I
+}
+
+public final class com/jeluchu/qr/common/CharacterSetECI : java/lang/Enum {
+	public static final field ASCII Lcom/jeluchu/qr/common/CharacterSetECI;
+	public static final field Big5 Lcom/jeluchu/qr/common/CharacterSetECI;
+	public static final field Companion Lcom/jeluchu/qr/common/CharacterSetECI$Companion;
+	public static final field Cp1250 Lcom/jeluchu/qr/common/CharacterSetECI;
+	public static final field Cp1251 Lcom/jeluchu/qr/common/CharacterSetECI;
+	public static final field Cp1252 Lcom/jeluchu/qr/common/CharacterSetECI;
+	public static final field Cp1256 Lcom/jeluchu/qr/common/CharacterSetECI;
+	public static final field Cp437 Lcom/jeluchu/qr/common/CharacterSetECI;
+	public static final field EUC_KR Lcom/jeluchu/qr/common/CharacterSetECI;
+	public static final field GB18030 Lcom/jeluchu/qr/common/CharacterSetECI;
+	public static final field ISO8859_1 Lcom/jeluchu/qr/common/CharacterSetECI;
+	public static final field ISO8859_10 Lcom/jeluchu/qr/common/CharacterSetECI;
+	public static final field ISO8859_11 Lcom/jeluchu/qr/common/CharacterSetECI;
+	public static final field ISO8859_13 Lcom/jeluchu/qr/common/CharacterSetECI;
+	public static final field ISO8859_14 Lcom/jeluchu/qr/common/CharacterSetECI;
+	public static final field ISO8859_15 Lcom/jeluchu/qr/common/CharacterSetECI;
+	public static final field ISO8859_16 Lcom/jeluchu/qr/common/CharacterSetECI;
+	public static final field ISO8859_2 Lcom/jeluchu/qr/common/CharacterSetECI;
+	public static final field ISO8859_3 Lcom/jeluchu/qr/common/CharacterSetECI;
+	public static final field ISO8859_4 Lcom/jeluchu/qr/common/CharacterSetECI;
+	public static final field ISO8859_5 Lcom/jeluchu/qr/common/CharacterSetECI;
+	public static final field ISO8859_6 Lcom/jeluchu/qr/common/CharacterSetECI;
+	public static final field ISO8859_7 Lcom/jeluchu/qr/common/CharacterSetECI;
+	public static final field ISO8859_8 Lcom/jeluchu/qr/common/CharacterSetECI;
+	public static final field ISO8859_9 Lcom/jeluchu/qr/common/CharacterSetECI;
+	public static final field SJIS Lcom/jeluchu/qr/common/CharacterSetECI;
+	public static final field UTF8 Lcom/jeluchu/qr/common/CharacterSetECI;
+	public static final field UnicodeBigUnmarked Lcom/jeluchu/qr/common/CharacterSetECI;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getValue ()I
+	public static fun valueOf (Ljava/lang/String;)Lcom/jeluchu/qr/common/CharacterSetECI;
+	public static fun values ()[Lcom/jeluchu/qr/common/CharacterSetECI;
+}
+
+public final class com/jeluchu/qr/common/CharacterSetECI$Companion {
+	public final fun getCharacterSetECIByName (Ljava/lang/String;)Lcom/jeluchu/qr/common/CharacterSetECI;
+	public final fun getCharacterSetECIByValue (I)Lcom/jeluchu/qr/common/CharacterSetECI;
+}
+
+public final class com/jeluchu/qr/common/CommonExtensionsKt {
+	public static final fun and (BI)I
+	public static final fun and (IJ)J
+	public static final fun and (SI)I
+}
+
+public final class com/jeluchu/qr/common/DecoderResult {
+	public static final field $stable I
+	public fun <init> ([BLjava/lang/String;Ljava/util/List;Ljava/lang/String;II)V
+	public final fun getByteSegments ()Ljava/util/List;
+	public final fun getECLevel ()Ljava/lang/String;
+	public final fun getOther ()Ljava/lang/Object;
+	public final fun getRawBytes ()[B
+	public final fun getStructuredAppendParity ()I
+	public final fun getStructuredAppendSequenceNumber ()I
+	public final fun getText ()Ljava/lang/String;
+	public final fun hasStructuredAppend ()Z
+	public final fun setOther (Ljava/lang/Object;)V
+}
+
+public final class com/jeluchu/qr/common/DefaultGridSampler : com/jeluchu/qr/common/GridSampler {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun sampleGrid (Lcom/jeluchu/qr/common/BitMatrix;IILcom/jeluchu/qr/common/PerspectiveTransform;)Lcom/jeluchu/qr/common/BitMatrix;
+}
+
+public final class com/jeluchu/qr/common/DetectorResult {
+	public static final field $stable I
+	public fun <init> (Lcom/jeluchu/qr/common/BitMatrix;[Lcom/jeluchu/qr/ResultPoint;)V
+	public final fun getBits ()Lcom/jeluchu/qr/common/BitMatrix;
+	public final fun getPoints ()[Lcom/jeluchu/qr/ResultPoint;
+}
+
+public abstract class com/jeluchu/qr/common/GridSampler {
+	public static final field $stable I
+	public static final field Companion Lcom/jeluchu/qr/common/GridSampler$Companion;
+	public fun <init> ()V
+	public abstract fun sampleGrid (Lcom/jeluchu/qr/common/BitMatrix;IILcom/jeluchu/qr/common/PerspectiveTransform;)Lcom/jeluchu/qr/common/BitMatrix;
+}
+
+public final class com/jeluchu/qr/common/GridSampler$Companion {
+	public final fun checkAndNudgePoints (Lcom/jeluchu/qr/common/BitMatrix;[F)V
+	public final fun getInstance ()Lcom/jeluchu/qr/common/GridSampler;
+}
+
+public final class com/jeluchu/qr/common/PerspectiveTransform {
+	public static final field $stable I
+	public static final field Companion Lcom/jeluchu/qr/common/PerspectiveTransform$Companion;
+	public synthetic fun <init> (FFFFFFFFFLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun buildAdjoint ()Lcom/jeluchu/qr/common/PerspectiveTransform;
+	public final fun times (Lcom/jeluchu/qr/common/PerspectiveTransform;)Lcom/jeluchu/qr/common/PerspectiveTransform;
+	public final fun transformPoints ([F)V
+}
+
+public final class com/jeluchu/qr/common/PerspectiveTransform$Companion {
+	public final fun quadrilateralToQuadrilateral (FFFFFFFFFFFFFFFF)Lcom/jeluchu/qr/common/PerspectiveTransform;
+}
+
+public final class com/jeluchu/qr/common/StringUtils {
+	public static final field $stable I
+	public static final field GB2312 Ljava/lang/String;
+	public static final field INSTANCE Lcom/jeluchu/qr/common/StringUtils;
+	public static final field SHIFT_JIS Ljava/lang/String;
+	public final fun guessEncoding ([BLjava/util/Map;)Ljava/lang/String;
+}
+
+public final class com/jeluchu/qr/common/detector/MathUtils {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/jeluchu/qr/common/detector/MathUtils;
+	public final fun distance (FFFF)F
+	public final fun distance (IIII)F
+	public final fun round (F)I
+}
+
+public final class com/jeluchu/qr/common/reedsolomon/GenericGF {
+	public static final field $stable I
+	public static final field Companion Lcom/jeluchu/qr/common/reedsolomon/GenericGF$Companion;
+	public fun <init> (III)V
+	public final fun buildMonomial (II)Lcom/jeluchu/qr/common/reedsolomon/GenericGFPoly;
+	public final fun exp (I)I
+	public final fun getGeneratorBase ()I
+	public final fun getOne ()Lcom/jeluchu/qr/common/reedsolomon/GenericGFPoly;
+	public final fun getSize ()I
+	public final fun getZero ()Lcom/jeluchu/qr/common/reedsolomon/GenericGFPoly;
+	public final fun inverse (I)I
+	public final fun log (I)I
+	public final fun multiply (II)I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/jeluchu/qr/common/reedsolomon/GenericGF$Companion {
+	public final fun addOrSubtract (II)I
+	public final fun getQR_CODE_FIELD_256 ()Lcom/jeluchu/qr/common/reedsolomon/GenericGF;
+}
+
+public final class com/jeluchu/qr/common/reedsolomon/GenericGFPoly {
+	public static final field $stable I
+	public fun <init> (Lcom/jeluchu/qr/common/reedsolomon/GenericGF;[I)V
+	public final fun addOrSubtract (Lcom/jeluchu/qr/common/reedsolomon/GenericGFPoly;)Lcom/jeluchu/qr/common/reedsolomon/GenericGFPoly;
+	public final fun divide (Lcom/jeluchu/qr/common/reedsolomon/GenericGFPoly;)[Lcom/jeluchu/qr/common/reedsolomon/GenericGFPoly;
+	public final fun evaluateAt (I)I
+	public final fun getCoefficient (I)I
+	public final fun getCoefficients ()[I
+	public final fun getDegree ()I
+	public final fun isZero ()Z
+	public final fun multiply (I)Lcom/jeluchu/qr/common/reedsolomon/GenericGFPoly;
+	public final fun multiply (Lcom/jeluchu/qr/common/reedsolomon/GenericGFPoly;)Lcom/jeluchu/qr/common/reedsolomon/GenericGFPoly;
+	public final fun multiplyByMonomial (II)Lcom/jeluchu/qr/common/reedsolomon/GenericGFPoly;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/jeluchu/qr/common/reedsolomon/ReedSolomonDecoder {
+	public static final field $stable I
+	public fun <init> (Lcom/jeluchu/qr/common/reedsolomon/GenericGF;)V
+	public final fun decode ([II)V
+}
+
+public final class com/jeluchu/qr/common/reedsolomon/ReedSolomonEncoder {
+	public static final field $stable I
+	public fun <init> (Lcom/jeluchu/qr/common/reedsolomon/GenericGF;)V
+	public final fun encode ([II)V
+}
+
+public final class com/jeluchu/qr/common/reedsolomon/ReedSolomonException : java/lang/Exception {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;)V
+}
+
+public final class com/jeluchu/qr/qrcode/QRCodeReader : com/jeluchu/qr/Reader {
+	public static final field $stable I
+	public static final field Companion Lcom/jeluchu/qr/qrcode/QRCodeReader$Companion;
+	public fun <init> ()V
+	public fun decode (Lcom/jeluchu/qr/BinaryBitmap;)Lcom/jeluchu/qr/Result;
+	public fun decode (Lcom/jeluchu/qr/BinaryBitmap;Ljava/util/Map;)Lcom/jeluchu/qr/Result;
+	public fun reset ()V
+}
+
+public final class com/jeluchu/qr/qrcode/QRCodeReader$Companion {
+}
+
+public final class com/jeluchu/qr/qrcode/decoder/Decoder {
+	public static final field $stable I
+	public fun <init> ()V
+	public final fun decode (Lcom/jeluchu/qr/common/BitMatrix;Ljava/util/Map;)Lcom/jeluchu/qr/common/DecoderResult;
+	public final fun decode ([[ZLjava/util/Map;)Lcom/jeluchu/qr/common/DecoderResult;
+	public static synthetic fun decode$default (Lcom/jeluchu/qr/qrcode/decoder/Decoder;Lcom/jeluchu/qr/common/BitMatrix;Ljava/util/Map;ILjava/lang/Object;)Lcom/jeluchu/qr/common/DecoderResult;
+	public static synthetic fun decode$default (Lcom/jeluchu/qr/qrcode/decoder/Decoder;[[ZLjava/util/Map;ILjava/lang/Object;)Lcom/jeluchu/qr/common/DecoderResult;
+}
+
+public final class com/jeluchu/qr/qrcode/decoder/ErrorCorrectionLevel : java/lang/Enum {
+	public static final field Companion Lcom/jeluchu/qr/qrcode/decoder/ErrorCorrectionLevel$Companion;
+	public static final field H Lcom/jeluchu/qr/qrcode/decoder/ErrorCorrectionLevel;
+	public static final field L Lcom/jeluchu/qr/qrcode/decoder/ErrorCorrectionLevel;
+	public static final field M Lcom/jeluchu/qr/qrcode/decoder/ErrorCorrectionLevel;
+	public static final field Q Lcom/jeluchu/qr/qrcode/decoder/ErrorCorrectionLevel;
+	public final fun getBits ()I
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/jeluchu/qr/qrcode/decoder/ErrorCorrectionLevel;
+	public static fun values ()[Lcom/jeluchu/qr/qrcode/decoder/ErrorCorrectionLevel;
+}
+
+public final class com/jeluchu/qr/qrcode/decoder/ErrorCorrectionLevel$Companion {
+	public final fun forBits (I)Lcom/jeluchu/qr/qrcode/decoder/ErrorCorrectionLevel;
+}
+
+public final class com/jeluchu/qr/qrcode/decoder/Mode : java/lang/Enum {
+	public static final field ALPHANUMERIC Lcom/jeluchu/qr/qrcode/decoder/Mode;
+	public static final field BYTE Lcom/jeluchu/qr/qrcode/decoder/Mode;
+	public static final field Companion Lcom/jeluchu/qr/qrcode/decoder/Mode$Companion;
+	public static final field ECI Lcom/jeluchu/qr/qrcode/decoder/Mode;
+	public static final field FNC1_FIRST_POSITION Lcom/jeluchu/qr/qrcode/decoder/Mode;
+	public static final field FNC1_SECOND_POSITION Lcom/jeluchu/qr/qrcode/decoder/Mode;
+	public static final field HANZI Lcom/jeluchu/qr/qrcode/decoder/Mode;
+	public static final field KANJI Lcom/jeluchu/qr/qrcode/decoder/Mode;
+	public static final field NUMERIC Lcom/jeluchu/qr/qrcode/decoder/Mode;
+	public static final field STRUCTURED_APPEND Lcom/jeluchu/qr/qrcode/decoder/Mode;
+	public static final field TERMINATOR Lcom/jeluchu/qr/qrcode/decoder/Mode;
+	public final fun getBits ()I
+	public final fun getCharacterCountBits (Lcom/jeluchu/qr/qrcode/decoder/Version;)I
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/jeluchu/qr/qrcode/decoder/Mode;
+	public static fun values ()[Lcom/jeluchu/qr/qrcode/decoder/Mode;
+}
+
+public final class com/jeluchu/qr/qrcode/decoder/Mode$Companion {
+	public final fun forBits (I)Lcom/jeluchu/qr/qrcode/decoder/Mode;
+}
+
+public final class com/jeluchu/qr/qrcode/decoder/QRCodeDecoderMetaData {
+	public static final field $stable I
+	public final fun applyMirroredCorrection ([Lcom/jeluchu/qr/ResultPoint;)V
+}
+
+public final class com/jeluchu/qr/qrcode/decoder/Version {
+	public static final field $stable I
+	public static final field Companion Lcom/jeluchu/qr/qrcode/decoder/Version$Companion;
+	public synthetic fun <init> (I[I[Lcom/jeluchu/qr/qrcode/decoder/Version$ECBlocks;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun buildFunctionPattern ()Lcom/jeluchu/qr/common/BitMatrix;
+	public final fun getAlignmentPatternCenters ()[I
+	public final fun getDimensionForVersion ()I
+	public final fun getECBlocksForLevel (Lcom/jeluchu/qr/qrcode/decoder/ErrorCorrectionLevel;)Lcom/jeluchu/qr/qrcode/decoder/Version$ECBlocks;
+	public final fun getTotalCodewords ()I
+	public final fun getVersionNumber ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/jeluchu/qr/qrcode/decoder/Version$Companion {
+	public final fun decodeVersionInformation (I)Lcom/jeluchu/qr/qrcode/decoder/Version;
+	public final fun getProvisionalVersionForDimension (I)Lcom/jeluchu/qr/qrcode/decoder/Version;
+	public final fun getVersionForNumber (I)Lcom/jeluchu/qr/qrcode/decoder/Version;
+}
+
+public final class com/jeluchu/qr/qrcode/decoder/Version$ECB {
+	public static final field $stable I
+	public final fun getCount ()I
+	public final fun getDataCodewords ()I
+}
+
+public final class com/jeluchu/qr/qrcode/decoder/Version$ECBlocks {
+	public static final field $stable I
+	public final fun getECBlocks ()Ljava/util/List;
+	public final fun getECCodewordsPerBlock ()I
+	public final fun getNumBlocks ()I
+	public final fun getTotalECCodewords ()I
+}
+
+public final class com/jeluchu/qr/qrcode/detector/AlignmentPattern : com/jeluchu/qr/ResultPoint {
+	public static final field $stable I
+	public final fun aboutEquals (FFF)Z
+	public final fun combineEstimate (FFF)Lcom/jeluchu/qr/qrcode/detector/AlignmentPattern;
+}
+
+public final class com/jeluchu/qr/qrcode/detector/Detector {
+	public static final field $stable I
+	public static final field Companion Lcom/jeluchu/qr/qrcode/detector/Detector$Companion;
+	public fun <init> (Lcom/jeluchu/qr/common/BitMatrix;)V
+	public final fun detect (Ljava/util/Map;)Lcom/jeluchu/qr/common/DetectorResult;
+	public static synthetic fun detect$default (Lcom/jeluchu/qr/qrcode/detector/Detector;Ljava/util/Map;ILjava/lang/Object;)Lcom/jeluchu/qr/common/DetectorResult;
+}
+
+public final class com/jeluchu/qr/qrcode/detector/Detector$Companion {
+}
+
+public final class com/jeluchu/qr/qrcode/detector/FinderPattern : com/jeluchu/qr/ResultPoint {
+	public static final field $stable I
+	public fun <init> (FFFI)V
+	public final fun aboutEquals (FFF)Z
+	public final fun combineEstimate (FFF)Lcom/jeluchu/qr/qrcode/detector/FinderPattern;
+	public final fun getCount ()I
+	public final fun getEstimatedModuleSize ()F
+}
+
+public final class com/jeluchu/qr/qrcode/detector/FinderPatternFinder {
+	public static final field $stable I
+	public static final field Companion Lcom/jeluchu/qr/qrcode/detector/FinderPatternFinder$Companion;
+	public fun <init> (Lcom/jeluchu/qr/common/BitMatrix;Lcom/jeluchu/qr/ResultPointCallback;)V
+	public synthetic fun <init> (Lcom/jeluchu/qr/common/BitMatrix;Lcom/jeluchu/qr/ResultPointCallback;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun find (Ljava/util/Map;)Lcom/jeluchu/qr/qrcode/detector/FinderPatternInfo;
+}
+
+public final class com/jeluchu/qr/qrcode/detector/FinderPatternFinder$Companion {
+}
+
+public final class com/jeluchu/qr/qrcode/detector/FinderPatternInfo {
+	public static final field $stable I
+	public fun <init> ([Lcom/jeluchu/qr/qrcode/detector/FinderPattern;)V
+	public final fun getBottomLeft ()Lcom/jeluchu/qr/qrcode/detector/FinderPattern;
+	public final fun getTopLeft ()Lcom/jeluchu/qr/qrcode/detector/FinderPattern;
+	public final fun getTopRight ()Lcom/jeluchu/qr/qrcode/detector/FinderPattern;
+}
+
+public final class com/jeluchu/qr/qrcode/encoder/ByteMatrix {
+	public static final field $stable I
+	public fun <init> (II)V
+	public final fun clear (B)V
+	public final fun get (II)B
+	public final fun getArray ()[[B
+	public final fun getHeight ()I
+	public final fun getWidth ()I
+	public final fun set (IIB)V
+	public final fun set (III)V
+	public final fun set (IIZ)V
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/jeluchu/qr/qrcode/encoder/Encoder {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/jeluchu/qr/qrcode/encoder/Encoder;
+	public final fun append8BitBytes (Ljava/lang/String;Lcom/jeluchu/qr/common/BitArray;Ljava/lang/String;)V
+	public final fun appendAlphanumericBytes (Ljava/lang/CharSequence;Lcom/jeluchu/qr/common/BitArray;)V
+	public final fun appendBytes (Ljava/lang/String;Lcom/jeluchu/qr/qrcode/decoder/Mode;Lcom/jeluchu/qr/common/BitArray;Ljava/lang/String;)V
+	public final fun appendKanjiBytes (Ljava/lang/String;Lcom/jeluchu/qr/common/BitArray;)V
+	public final fun appendLengthInfo (ILcom/jeluchu/qr/qrcode/decoder/Version;Lcom/jeluchu/qr/qrcode/decoder/Mode;Lcom/jeluchu/qr/common/BitArray;)V
+	public final fun encode (Ljava/lang/String;Lcom/jeluchu/qr/qrcode/decoder/ErrorCorrectionLevel;Ljava/util/HashMap;)Lcom/jeluchu/qr/qrcode/encoder/QRCode;
+	public static synthetic fun encode$default (Lcom/jeluchu/qr/qrcode/encoder/Encoder;Ljava/lang/String;Lcom/jeluchu/qr/qrcode/decoder/ErrorCorrectionLevel;Ljava/util/HashMap;ILjava/lang/Object;)Lcom/jeluchu/qr/qrcode/encoder/QRCode;
+	public final fun getNumDataBytesAndNumECBytesForBlockID (IIII[I[I)V
+	public final fun interleaveWithECBytes (Lcom/jeluchu/qr/common/BitArray;III)Lcom/jeluchu/qr/common/BitArray;
+	public final fun terminateBits (ILcom/jeluchu/qr/common/BitArray;)V
+}
+
+public final class com/jeluchu/qr/qrcode/encoder/QRCode {
+	public static final field $stable I
+	public static final field Companion Lcom/jeluchu/qr/qrcode/encoder/QRCode$Companion;
+	public static final field NUM_MASK_PATTERNS I
+	public fun <init> ()V
+	public final fun getECLevel ()Lcom/jeluchu/qr/qrcode/decoder/ErrorCorrectionLevel;
+	public final fun getMaskPattern ()I
+	public final fun getMatrix ()Lcom/jeluchu/qr/qrcode/encoder/ByteMatrix;
+	public final fun getMode ()Lcom/jeluchu/qr/qrcode/decoder/Mode;
+	public final fun getVersion ()Lcom/jeluchu/qr/qrcode/decoder/Version;
+	public final fun setECLevel (Lcom/jeluchu/qr/qrcode/decoder/ErrorCorrectionLevel;)V
+	public final fun setMaskPattern (I)V
+	public final fun setMatrix (Lcom/jeluchu/qr/qrcode/encoder/ByteMatrix;)V
+	public final fun setMode (Lcom/jeluchu/qr/qrcode/decoder/Mode;)V
+	public final fun setVersion (Lcom/jeluchu/qr/qrcode/decoder/Version;)V
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/jeluchu/qr/qrcode/encoder/QRCode$Companion {
+	public final fun isValidMaskPattern (I)Z
+}
+

@@ -18,8 +18,8 @@ import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import com.jeluchu.jchucomponents.qrui.resources.Res
-import com.jeluchu.jchucomponents.qrui.resources.jchu_qr_description
+import com.jeluchu.jchucomponents.qr.resources.Res
+import com.jeluchu.jchucomponents.qr.resources.jchu_qr_description
 import com.jeluchu.qr.EncodeHintType
 import com.jeluchu.qr.qrcode.decoder.ErrorCorrectionLevel
 import com.jeluchu.qr.qrcode.encoder.ByteMatrix

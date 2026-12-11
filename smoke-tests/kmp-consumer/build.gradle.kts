@@ -33,9 +33,6 @@ kotlin {
                 "io.github.jeluchu:jchucomponents-prefs:$jchuComponentsVersion"
             )
             implementation(
-                "io.github.jeluchu:jchucomponents-qr:$jchuComponentsVersion"
-            )
-            implementation(
                 "io.github.jeluchu:jchucomponents-supabase:$jchuComponentsVersion"
             )
         }
@@ -47,6 +44,9 @@ kotlin {
             implementation(
                 "io.github.jeluchu:jchucomponents-pay:$jchuComponentsVersion"
             )
+            implementation(
+                "io.github.jeluchu:jchucomponents-qr:$jchuComponentsVersion"
+            )
         }
 
         iosSimulatorArm64Main.dependencies {
@@ -55,6 +55,9 @@ kotlin {
             )
             implementation(
                 "io.github.jeluchu:jchucomponents-pay:$jchuComponentsVersion"
+            )
+            implementation(
+                "io.github.jeluchu:jchucomponents-qr:$jchuComponentsVersion"
             )
         }
     }

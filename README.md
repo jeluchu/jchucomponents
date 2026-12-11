@@ -23,8 +23,7 @@ Apple targets are ARM64 only: `iosArm64`, `iosSimulatorArm64` and
 | `jchucomponents-network` | ✅ | ✅ | ✅ | ✅ | Ktor client configuration, resources and flow helpers |
 | `jchucomponents-prefs` | ✅ | ✅ | ✅ | ✅ | Multiplatform DataStore preferences |
 | `jchucomponents-pay` | ✅ | ✅ | — | — | Shared RevenueCat purchases for Android and iOS (iOS ARM targets) |
-| `jchucomponents-qr` | ✅ | ✅ | ✅ | — | QR encoding and decoding utilities |
-| `jchucomponents-qr-ui` | ✅ | ✅ | — | — | QR code composable and a screen that shows, shares and copies it |
+| `jchucomponents-qr` | ✅ | ✅ | — | ✅ | QR encoding and decoding, a QR code composable and a screen that shows, shares and copies it |
 | `jchucomponents-room` | ✅ | ✅ | — | ✅ | Room 3 runtime configuration and SQL migrations |
 | `jchucomponents-supabase` | ✅ | ✅ | ✅ | — | Supabase Auth, database, realtime, Edge Functions and Koin setup |
 | `jchucomponents-android` | ✅ | — | — | — | Android-only utilities: Context and lifecycle extensions, ViewModel base, media player and Google Play in-app updates |

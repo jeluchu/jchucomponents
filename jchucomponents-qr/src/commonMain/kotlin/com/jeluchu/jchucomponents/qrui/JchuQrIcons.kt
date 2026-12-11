@@ -1,13 +1,13 @@
 package com.jeluchu.jchucomponents.qrui
 
-import com.jeluchu.jchucomponents.qrui.resources.ic_deco_lock_solid
+import com.jeluchu.jchucomponents.qr.resources.ic_deco_lock_solid
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.vector.ImageVector
-import com.jeluchu.jchucomponents.qrui.resources.Res
-import com.jeluchu.jchucomponents.qrui.resources.ic_deco_arrow_left
-import com.jeluchu.jchucomponents.qrui.resources.ic_deco_copy
-import com.jeluchu.jchucomponents.qrui.resources.ic_deco_share_android_solid
+import com.jeluchu.jchucomponents.qr.resources.Res
+import com.jeluchu.jchucomponents.qr.resources.ic_deco_arrow_left
+import com.jeluchu.jchucomponents.qr.resources.ic_deco_copy
+import com.jeluchu.jchucomponents.qr.resources.ic_deco_share_android_solid
 import org.jetbrains.compose.resources.vectorResource
 
 /** Icons of [JchuQrScreen]. They are tinted, so only their shape matters. */

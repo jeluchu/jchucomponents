@@ -31,7 +31,7 @@ Available modules:
 | `jchucomponents-network` | Android, iOS ARM64, macOS ARM64 | Ktor configuration, resources and flow helpers |
 | `jchucomponents-pay` | Android, iOS ARM64 | RevenueCat purchases and subscription models |
 | `jchucomponents-prefs` | Android, iOS ARM64, macOS ARM64 | Typed observable preferences |
-| `jchucomponents-qr` | Android, iOS ARM64, macOS ARM64 | QR encoding and decoding |
+| `jchucomponents-qr` | Android, iOS ARM64, JVM | QR encoding and decoding, QR code and QR screen |
 | `jchucomponents-supabase` | Android, iOS ARM64, macOS ARM64 | Supabase Auth, PostgREST, RPC, Realtime and Edge Functions |
 | `jchucomponents-ui` | Android, iOS ARM64, JVM | Compose Multiplatform components, with Android-specific extras on Android |
 
