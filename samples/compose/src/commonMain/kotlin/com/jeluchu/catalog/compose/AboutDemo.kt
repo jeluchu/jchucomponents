@@ -5,6 +5,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
+import com.jeluchu.jchucomponents.ui.composables.about.JchuAboutTypography
+import com.jeluchu.jchucomponents.web.JchuInAppBrowser
 import com.jeluchu.jchucomponents.ui.composables.about.JchuAboutContact
 import com.jeluchu.jchucomponents.ui.composables.about.JchuAboutHeader
 import com.jeluchu.jchucomponents.ui.composables.about.JchuAboutLegal
@@ -25,9 +29,17 @@ internal fun AboutDemo(onOpen: () -> Unit) {
 
 @Composable
 internal fun AboutDemoScreen(onBack: () -> Unit) {
+    JchuInAppBrowser {
+        AboutDemoContent(onBack)
+    }
+}
+
+@Composable
+private fun AboutDemoContent(onBack: () -> Unit) {
     val uri = LocalUriHandler.current
     val open = { uri.openUri(REPOSITORY) }
-    JchuAboutScreen(onBack = onBack) {
+    val serif = TextStyle(fontFamily = FontFamily.Serif)
+    JchuAboutScreen(onBack = onBack, typography = JchuAboutTypography(sectionTitle = serif, headline = serif)) {
         JchuAboutHeader(
             logo = DemoLogo,
             version = "v3.0.0",
@@ -35,14 +47,14 @@ internal fun AboutDemoScreen(onBack: () -> Unit) {
             description = "Every screen and component of the library in one app.",
         )
         JchuAboutContact(
-            onEmail = open,
+            onEmail = { uri.openUri("mailto:hello@example.com") },
             socials =
                 listOf(
                     JchuAboutSocials.x(open),
                     JchuAboutSocials.discord(open),
                     JchuAboutSocials.bluesky(open),
                     JchuAboutSocials.telegram(open),
-                    JchuAboutSocials.whatsapp(open),
+                    JchuAboutSocials.whatsapp { uri.openUri("https://wa.me/") },
                 ),
         )
         JchuAboutSponsors(names = listOf("First sponsor", "Second sponsor"), description = "Thank you for your support.")
