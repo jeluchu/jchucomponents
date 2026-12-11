@@ -43,7 +43,6 @@ internal fun AboutDemoScreen(onBack: () -> Unit) {
                     JchuAboutSocials.bluesky(open),
                     JchuAboutSocials.telegram(open),
                     JchuAboutSocials.whatsapp(open),
-                    JchuAboutSocials.github(open),
                 ),
         )
         JchuAboutSponsors(names = listOf("First sponsor", "Second sponsor"), description = "Thank you for your support.")

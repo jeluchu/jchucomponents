@@ -51,7 +51,7 @@ private val LogoShape = RoundedCornerShape(17.dp)
 private val RowShape = RoundedCornerShape(12.dp)
 private val SocialShape = RoundedCornerShape(18.dp)
 private val SocialSpacing = 10.dp
-private const val SOCIALS_PER_LINE = 5
+private const val MAX_SOCIALS = 5
 
 /**
  * Header of the apps: logo, version, author and build, a description and the mascot over the bottom end corner.
@@ -235,7 +235,10 @@ fun JchuAboutLinkRow(
     }
 }
 
-/** Square buttons with the icons of the social networks; more than five go in lines of a similar length. */
+/**
+ * Square buttons with the icons of the social networks, in one line that shares the width. The app picks which
+ * ones and in which order; only the first five are shown.
+ */
 @Composable
 fun JchuAboutSocialRow(
     networks: List<JchuAboutSocial>,
@@ -243,32 +246,24 @@ fun JchuAboutSocialRow(
 ) {
     if (networks.isEmpty()) return
     val colors = LocalAboutColors.current
+    val shown = networks.take(MAX_SOCIALS)
     BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
-        // Six networks make two lines of three rather than five and a lonely one.
-        val lines = (networks.size + SOCIALS_PER_LINE - 1) / SOCIALS_PER_LINE
-        val perLine = (networks.size + lines - 1) / lines
-        val columns = networks.size.coerceAtMost(SOCIALS_PER_LINE)
-        val side = ((maxWidth - SocialSpacing * (columns - 1)) / columns).coerceAtMost(76.dp)
-        Column(
+        val side = ((maxWidth - SocialSpacing * (shown.size - 1)) / shown.size).coerceAtMost(76.dp)
+        Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(SocialSpacing),
+            horizontalArrangement = Arrangement.spacedBy(SocialSpacing, Alignment.CenterHorizontally),
         ) {
-            networks.chunked(perLine).forEach { line ->
-                Row(horizontalArrangement = Arrangement.spacedBy(SocialSpacing)) {
-                    line.forEach { network ->
-                        Box(
-                            modifier =
-                                Modifier
-                                    .size(side)
-                                    .clip(SocialShape)
-                                    .background(colors.accent.copy(alpha = 0.1f))
-                                    .clickable(role = Role.Button, onClick = network.onClick),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Icon(network.icon, network.name, tint = colors.accent, modifier = Modifier.size(side * 0.55f))
-                        }
-                    }
+            shown.forEach { network ->
+                Box(
+                    modifier =
+                        Modifier
+                            .size(side)
+                            .clip(SocialShape)
+                            .background(colors.accent.copy(alpha = 0.1f))
+                            .clickable(role = Role.Button, onClick = network.onClick),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(network.icon, network.name, tint = colors.accent, modifier = Modifier.size(side * 0.55f))
                 }
             }
         }
