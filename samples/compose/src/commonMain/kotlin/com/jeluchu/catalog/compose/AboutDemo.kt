@@ -42,6 +42,7 @@ internal fun AboutDemoScreen(onBack: () -> Unit) {
                     JchuAboutSocials.discord(open),
                     JchuAboutSocials.bluesky(open),
                     JchuAboutSocials.telegram(open),
+                    JchuAboutSocials.whatsapp(open),
                     JchuAboutSocials.github(open),
                 ),
         )

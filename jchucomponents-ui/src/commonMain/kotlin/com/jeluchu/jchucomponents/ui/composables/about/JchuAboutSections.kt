@@ -10,6 +10,7 @@ import com.jeluchu.jchucomponents.ui.resources.ic_deco_social_bluesky
 import com.jeluchu.jchucomponents.ui.resources.ic_deco_social_discord
 import com.jeluchu.jchucomponents.ui.resources.ic_deco_social_github
 import com.jeluchu.jchucomponents.ui.resources.ic_deco_social_telegram
+import com.jeluchu.jchucomponents.ui.resources.ic_deco_social_whatsapp
 import com.jeluchu.jchucomponents.ui.resources.ic_deco_social_x
 import com.jeluchu.jchucomponents.ui.resources.jchu_about_contact
 import com.jeluchu.jchucomponents.ui.resources.jchu_about_legal
@@ -50,6 +51,10 @@ object JchuAboutSocials {
     @Composable
     fun telegram(onClick: () -> Unit) =
         JchuAboutSocial("Telegram", painterResource(Res.drawable.ic_deco_social_telegram), onClick)
+
+    @Composable
+    fun whatsapp(onClick: () -> Unit) =
+        JchuAboutSocial("WhatsApp", painterResource(Res.drawable.ic_deco_social_whatsapp), onClick)
 
     @Composable
     fun github(onClick: () -> Unit) =

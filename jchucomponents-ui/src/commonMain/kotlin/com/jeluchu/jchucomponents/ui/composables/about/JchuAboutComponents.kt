@@ -235,7 +235,7 @@ fun JchuAboutLinkRow(
     }
 }
 
-/** Square buttons with the icons of the social networks, up to five per line sharing its width. */
+/** Square buttons with the icons of the social networks; more than five go in lines of a similar length. */
 @Composable
 fun JchuAboutSocialRow(
     networks: List<JchuAboutSocial>,
@@ -244,14 +244,17 @@ fun JchuAboutSocialRow(
     if (networks.isEmpty()) return
     val colors = LocalAboutColors.current
     BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
-        val perLine = networks.size.coerceAtMost(SOCIALS_PER_LINE)
-        val side = ((maxWidth - SocialSpacing * (perLine - 1)) / perLine).coerceAtMost(76.dp)
+        // Six networks make two lines of three rather than five and a lonely one.
+        val lines = (networks.size + SOCIALS_PER_LINE - 1) / SOCIALS_PER_LINE
+        val perLine = (networks.size + lines - 1) / lines
+        val columns = networks.size.coerceAtMost(SOCIALS_PER_LINE)
+        val side = ((maxWidth - SocialSpacing * (columns - 1)) / columns).coerceAtMost(76.dp)
         Column(
             modifier = Modifier.fillMaxWidth(),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(SocialSpacing),
         ) {
-            networks.chunked(SOCIALS_PER_LINE).forEach { line ->
+            networks.chunked(perLine).forEach { line ->
                 Row(horizontalArrangement = Arrangement.spacedBy(SocialSpacing)) {
                     line.forEach { network ->
                         Box(
