@@ -32,7 +32,9 @@ scripts/check-visual-readiness.sh
 scripts/check-api-readiness.sh
 
 step "Build, tests, API checks and Maven Local publications"
-./gradlew ciCheck -x :app:assembleRelease
+# The release APKs of the sample apps are not published. Packaging the Compose one failed at the end of this build
+# on the macOS runner, and CI still assembles it on Linux. --stacktrace shows the cause of any other failure.
+./gradlew ciCheck --stacktrace -x :app:assembleRelease -x :samples:androidApp:assembleRelease
 scripts/check-published-android-resources.sh "$version"
 
 if [[ "$(uname)" == "Darwin" ]]; then
