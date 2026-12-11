@@ -21,6 +21,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -33,6 +34,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.jeluchu.jchucomponents.foundation.time.JchuDateTime
 import com.jeluchu.jchucomponents.ui.composables.divider.JchuTextDivider
 import com.jeluchu.jchucomponents.ui.resources.Res
 import com.jeluchu.jchucomponents.ui.resources.about_mascot_jeluchu
@@ -220,11 +222,7 @@ fun JchuAboutSection(
 }
 
 /**
- * Closes the screen with a short text between two lines, such as the copyright.
- *
- * ```
- * JchuAboutFooter("© 2027 Jéluchu")
- * ```
+ * Closes the screen with a short text between two lines, narrower than the sections.
  */
 @Composable
 fun JchuAboutFooter(
@@ -235,12 +233,28 @@ fun JchuAboutFooter(
     val fonts = LocalAboutTypography.current
     JchuTextDivider(
         text = text,
-        modifier = modifier.fillMaxWidth().padding(vertical = 8.dp),
+        modifier = modifier.fillMaxWidth().padding(horizontal = 40.dp, vertical = 8.dp),
         tint = colors.accent.copy(alpha = 0.6f),
         textStyle = MaterialTheme.typography.labelLarge.merge(fonts.footer),
         lineThickness = 1.dp,
         spacing = 12.dp,
     )
+}
+
+/**
+ * [JchuAboutFooter] with the copyright of the current year.
+ *
+ * ```
+ * JchuAboutCopyright("Jéluchu")
+ * ```
+ */
+@Composable
+fun JchuAboutCopyright(
+    owner: String,
+    modifier: Modifier = Modifier,
+) {
+    val year = remember { JchuDateTime.currentYear() }
+    JchuAboutFooter(text = "© $year $owner", modifier = modifier)
 }
 
 /**
