@@ -171,16 +171,18 @@ fun JchuAboutHeader(
 }
 
 /**
- * Outlined card with a centered [title], an optional [description] and the rows of the section.
+ * Section with a centered [title], an optional [description] and its rows, each one a block of its own.
  *
- * @param boxed Groups the rows inside a tinted block; without it each row is a block of its own in the card.
+ * @param boxed Groups the rows inside a tinted block.
+ * @param outlined Draws the card around the section; turn it off for long lists, so their blocks stand alone.
  */
 @Composable
 fun JchuAboutSection(
     title: String,
     modifier: Modifier = Modifier,
     description: String? = null,
-    boxed: Boolean = true,
+    boxed: Boolean = false,
+    outlined: Boolean = true,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val colors = LocalAboutColors.current
@@ -189,7 +191,9 @@ fun JchuAboutSection(
         modifier =
             modifier
                 .fillMaxWidth()
-                .border(1.dp, colors.accent.copy(alpha = 0.4f), CardShape)
+                .then(
+                    if (outlined) Modifier.border(1.dp, colors.accent.copy(alpha = 0.4f), CardShape) else Modifier,
+                )
                 .padding(12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(10.dp)
@@ -243,21 +247,23 @@ fun JchuAboutLinkRow(
                 .clickable(role = Role.Button, onClick = onClick)
                 .heightIn(min = 52.dp)
                 .padding(horizontal = 15.dp, vertical = 10.dp),
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        icon?.let { Icon(it, contentDescription = null, tint = colors.accent, modifier = Modifier.size(24.dp)) }
+        icon?.let { Icon(it, contentDescription = null, tint = colors.accent, modifier = Modifier.size(20.dp)) }
         Column(Modifier.weight(1f)) {
             Text(
                 text = title,
                 color = colors.accent,
-                style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold).merge(fonts.linkTitle),
+                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold).merge(fonts.linkTitle),
             )
             detail?.let {
                 Text(it, color = colors.content.copy(alpha = 0.72f), style = MaterialTheme.typography.bodySmall.merge(fonts.linkDetail))
             }
         }
-        trailingIcon?.let { Icon(it, contentDescription = null, tint = colors.accent, modifier = Modifier.size(24.dp)) }
+        trailingIcon?.let {
+            Icon(it, contentDescription = null, tint = colors.accent.copy(alpha = 0.6f), modifier = Modifier.size(16.dp))
+        }
     }
 }
 

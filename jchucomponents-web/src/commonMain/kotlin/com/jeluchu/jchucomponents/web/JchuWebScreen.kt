@@ -111,14 +111,17 @@ fun JchuWebScreen(
                 },
                 title = {
                     Column {
+                        val host = hostOf(current)
+                        val heading = (title ?: state.title)?.takeIf { it.isNotBlank() } ?: host
                         Text(
-                            text = title ?: state.title ?: hostOf(current),
+                            text = heading,
                             style = MaterialTheme.typography.titleMedium.merge(typography.title),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
-                        if (showHost) Text(
-                            text = hostOf(current),
+                        // While the page has no title the host is already the heading.
+                        if (showHost && heading != host) Text(
+                            text = host,
                             style = MaterialTheme.typography.labelMedium.merge(typography.host),
                             color = colors.secondaryContent.takeOrElse { MaterialTheme.colorScheme.onSurfaceVariant },
                             maxLines = 1,
@@ -182,9 +185,12 @@ fun JchuWebScreen(
         ) {
             JchuWebView(url = url, state = state, modifier = Modifier.fillMaxSize())
             if (state.isLoading) {
+                val progressColor = colors.progress.takeOrElse { MaterialTheme.colorScheme.primary }
                 LinearWavyProgressIndicator(
                     progress = { state.progress },
-                    color = colors.progress.takeOrElse { MaterialTheme.colorScheme.primary },
+                    color = progressColor,
+                    trackColor = progressColor.copy(alpha = 0.2f),
+                    stopSize = 0.dp,
                     modifier = Modifier.align(Alignment.TopCenter).fillMaxWidth(),
                 )
             }

@@ -96,7 +96,7 @@ fun JchuAboutSponsors(
     description: String? = null,
 ) {
     if (names.isEmpty()) return
-    JchuAboutSection(title = title, modifier = modifier, description = description, boxed = false) { JchuAboutNames(names) }
+    JchuAboutSection(title = title, modifier = modifier, description = description, outlined = false) { JchuAboutNames(names) }
 }
 
 /** People who translated the app; nothing is shown without names. */
@@ -108,7 +108,7 @@ fun JchuAboutTranslators(
     description: String? = null,
 ) {
     if (names.isEmpty()) return
-    JchuAboutSection(title = title, modifier = modifier, description = description, boxed = false) { JchuAboutNames(names) }
+    JchuAboutSection(title = title, modifier = modifier, description = description, outlined = false) { JchuAboutNames(names) }
 }
 
 /** Where the data of the app comes from; nothing is shown without sources. */
@@ -120,7 +120,7 @@ fun JchuAboutSources(
     description: String? = null,
 ) {
     if (sources.isEmpty()) return
-    JchuAboutSection(title = title, modifier = modifier, description = description, boxed = false) {
+    JchuAboutSection(title = title, modifier = modifier, description = description, outlined = false) {
         sources.forEach { JchuAboutFact(label = it.label, value = it.value, onClick = it.onClick) }
     }
 }
@@ -140,7 +140,7 @@ fun JchuAboutLegal(
     description: String? = null,
     extra: @Composable ColumnScope.() -> Unit = {},
 ) {
-    JchuAboutSection(title = title, modifier = modifier, description = description, boxed = false) {
+    JchuAboutSection(title = title, modifier = modifier, description = description) {
         onPrivacy?.let { JchuAboutLinkRow(title = stringResource(Res.string.jchu_about_privacy), onClick = it) }
         onTerms?.let { JchuAboutLinkRow(title = stringResource(Res.string.jchu_about_terms), onClick = it) }
         onLicenses?.let { JchuAboutLinkRow(title = stringResource(Res.string.jchu_about_licenses), onClick = it) }
