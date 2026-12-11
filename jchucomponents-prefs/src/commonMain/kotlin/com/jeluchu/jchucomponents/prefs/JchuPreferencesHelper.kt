@@ -13,6 +13,8 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import org.koin.mp.KoinPlatform
 
 /**
@@ -154,10 +156,14 @@ fun createJchuPreferencesHelper(preferences: JchuPreferences): JchuPreferencesHe
 private class DataStoreJchuPreferencesHelper(
     private val preferences: JchuPreferences
 ) : JchuPreferencesHelper {
-    private object Removed
+    /** A write that DataStore has not confirmed yet. A null [key] clears everything. */
+    private class Write(val key: String?, val value: Any?)
 
-    private val stored = MutableStateFlow<Map<String, Any>>(emptyMap())
-    private val pending = MutableStateFlow<Map<String, Any>>(emptyMap())
+    /** What DataStore holds plus the writes still on their way, which are applied on top when reading. */
+    private data class State(val stored: Map<String, Any> = emptyMap(), val pending: List<Write> = emptyList())
+
+    private val state = MutableStateFlow(State())
+    private val refresh = Mutex()
     private val version = MutableStateFlow(0)
     private val writer = CoroutineScope(SupervisorJob() + Dispatchers.Default.limitedParallelism(1))
 
@@ -170,20 +176,23 @@ private class DataStoreJchuPreferencesHelper(
         // Nothing blocks: reads made before the first snapshot arrives return the default value.
         writer.launch {
             runCatching {
-                preferences.dataStore.data.collect { snapshot ->
-                    val values = snapshot.asMap().mapKeys { it.key.name }
-                    stored.value = values
-                    // A staged write is dropped once DataStore reports it.
-                    pending.update { staged ->
-                        staged.filter { (key, value) ->
-                            if (value === Removed) values.containsKey(key) else values[key] != value
-                        }
-                    }
+                preferences.dataStore.data.collect {
+                    load()
                     version.update { it + 1 }
                 }
             }
         }
     }
+
+    /**
+     * Takes the latest snapshot of DataStore, never an older one than the one already held, and drops [done]
+     * in the same step, so a read can not see the cache without the write and without its result.
+     */
+    private suspend fun load(done: Write? = null) =
+        refresh.withLock {
+            val values = preferences.dataStore.data.first().asMap().mapKeys { it.key.name }
+            state.update { State(values, if (done == null) it.pending else it.pending - done) }
+        }
 
     override fun saveInt(key: String, value: Int) = write(key, value) { preferences.setInt(key, value) }
     override fun saveLong(key: String, value: Long) = write(key, value) { preferences.setLong(key, value) }
@@ -205,11 +214,7 @@ private class DataStoreJchuPreferencesHelper(
 
     override fun contains(key: String): Boolean = raw(key) != null
 
-    override fun remove(key: String) {
-        pending.update { it + (key to Removed) }
-        version.update { it + 1 }
-        persistLater { preferences.remove(key) }
-    }
+    override fun remove(key: String) = stage(Write(key, null)) { preferences.remove(key) }
 
     override suspend fun flush() {
         // The writer runs concurrently while DataStore is suspended on I/O, so joining an empty job would
@@ -217,30 +222,27 @@ private class DataStoreJchuPreferencesHelper(
         writesInFlight.first { it == 0 }
     }
 
-    override fun clearAll() {
-        pending.value = emptyMap()
-        stored.value = emptyMap()
-        version.update { it + 1 }
-        persistLater { preferences.clear() }
-    }
+    override fun clearAll() = stage(Write(null, null)) { preferences.clear() }
 
     private fun raw(key: String): Any? {
-        val staged = pending.value[key]
-        if (staged != null) return staged.takeUnless { it === Removed }
-        return stored.value[key]
+        val current = state.value
+        val write = current.pending.lastOrNull { it.key == null || it.key == key }
+        return if (write != null) write.value else current.stored[key]
     }
 
-    private fun write(key: String, value: Any, persist: suspend () -> Unit) {
-        pending.update { it + (key to value) }
+    private fun write(key: String, value: Any, persist: suspend () -> Unit) = stage(Write(key, value), persist)
+
+    private fun stage(write: Write, persist: suspend () -> Unit) {
+        state.update { it.copy(pending = it.pending + write) }
         version.update { it + 1 }
-        persistLater(persist)
-    }
-
-    private fun persistLater(persist: suspend () -> Unit) {
         writesInFlight.update { it + 1 }
         writer.launch {
             try {
-                runCatching { persist() }
+                // A write that fails stays staged, so the app keeps reading the value it saved.
+                runCatching {
+                    persist()
+                    load(done = write)
+                }
             } finally {
                 writesInFlight.update { it - 1 }
             }

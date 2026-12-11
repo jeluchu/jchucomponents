@@ -48,4 +48,22 @@ class DataStoreHelperTest {
         assertEquals(7L, helper.getLong("n", 0L))
         assertEquals(7, helper.getAny("n"))
     }
+
+    @Test
+    fun removedValuesNeverComeBackWhileWritesAreStillRunning() {
+        val dir = Files.createTempDirectory("jchu-helper").toFile()
+        val helper = createJchuPreferencesHelper(createJchuPreferences("r.preferences_pb", dir))
+
+        repeat(200) { round ->
+            helper.saveInt("count", round)
+            helper.saveString("name", "Lucía")
+            if (round % 2 == 0) helper.clearAll() else helper.remove("count")
+            // Keep reading while DataStore reports the earlier writes, until everything is persisted.
+            val persisted = Thread { kotlinx.coroutines.runBlocking { helper.flush() } }.apply { start() }
+            do {
+                assertFalse(helper.contains("count"), "round $round")
+            } while (persisted.isAlive)
+        }
+        assertFalse(helper.contains("count"))
+    }
 }
