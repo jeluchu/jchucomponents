@@ -5,6 +5,8 @@ internal object NavigationConstants {
     const val BACK_ANNOTATION = "com.jeluchu.jchucomponents.navigation3.BackStackBack"
     const val NAVIGATE_ANNOTATION = "com.jeluchu.jchucomponents.navigation3.NavigateTo"
     const val NAVIGATE_WEB_ANNOTATION = "com.jeluchu.jchucomponents.navigation3.NavigateToWeb"
+    const val NAVIGATE_MEDIA_VIEWER_ANNOTATION = "com.jeluchu.jchucomponents.navigation3.NavigateToMediaViewer"
+    const val MEDIA_VIEWER_ROUTE = "com.jeluchu.jchucomponents.navigation3.JchuMediaViewerRoute"
     const val WEB_ROUTE = "com.jeluchu.jchucomponents.navigation3.JchuWebRoute"
     const val NAVIGATE_SINGLE_TOP_EXTENSION = "com.jeluchu.jchucomponents.navigation3.extensions.navigateSingleTop"
     const val CUSTOM_ACTION_ANNOTATION = "com.jeluchu.jchucomponents.navigation3.CustomAction"

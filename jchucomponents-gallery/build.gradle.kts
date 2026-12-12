@@ -4,7 +4,6 @@ plugins {
     alias(libs.plugins.jetbrains.dokka)
     alias(libs.plugins.compose.multiplatform)
     alias(libs.plugins.compose.compiler)
-    alias(libs.plugins.kotlinx.serialization)
     id("jchucomponents.publish")
 }
 
@@ -39,7 +38,6 @@ kotlin {
             api(compose.runtime)
             api(compose.ui)
             api(project(":jchucomponents-navigation3"))
-            api(libs.org.jetbrains.kotlinx.kotlinx.serialization.json)
             implementation(project(":jchucomponents-ui"))
             implementation(project(":jchucomponents-media"))
             implementation(project(":jchucomponents-network"))

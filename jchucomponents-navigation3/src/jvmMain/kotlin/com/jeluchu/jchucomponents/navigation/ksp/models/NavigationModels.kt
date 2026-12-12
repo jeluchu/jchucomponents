@@ -8,6 +8,7 @@ internal enum class ParameterKind {
     BACK,
     NAVIGATE,
     NAVIGATE_WEB,
+    NAVIGATE_MEDIA_VIEWER,
     CUSTOM_ACTION,
     KOIN_VIEW_MODEL
 }

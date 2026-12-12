@@ -66,7 +66,7 @@ import org.jetbrains.compose.resources.stringResource
  * @param items What to show; the screen does not load or paginate them.
  * @param onBack Called from the grid's back button.
  * @param onItemClick Called with the items the viewer can page through and the one pressed. When set, the screen does
- * not open the viewer itself: push a [JchuMediaViewerRoute] (see [jchuMediaViewerEntry]) so it is a destination of the
+ * not open the viewer itself: push a `JchuMediaViewerRoute` (see [jchuMediaViewerEntry] and `@NavigateToMediaViewer`) so it is a destination of the
  * app's `NavDisplay`. Without it the viewer opens inside this screen, outside the navigation.
  * @param title Top bar title, "Gallery" by default.
  * @param minCellSize The grid fits as many square cells of at least this size as it can.

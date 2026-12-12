@@ -157,8 +157,10 @@ internal class NavigationProcessor(
         val customActionAnnotation = parameter.annotations.firstOrNull { it.qualifiedName() == NavigationConstants.CUSTOM_ACTION_ANNOTATION }
         val koinViewModelAnnotation = parameter.annotations.firstOrNull { it.qualifiedName() == NavigationConstants.SCREEN_KOIN_VIEW_MODEL_ANNOTATION }
         val webAnnotation = parameter.annotations.firstOrNull { it.qualifiedName() == NavigationConstants.NAVIGATE_WEB_ANNOTATION }
+        val mediaViewerAnnotation = parameter.annotations.firstOrNull { it.qualifiedName() == NavigationConstants.NAVIGATE_MEDIA_VIEWER_ANNOTATION }
         val navigationAnnotations = listOfNotNull(
             webAnnotation,
+            mediaViewerAnnotation,
             backAnnotation,
             navigateAnnotation,
             customActionAnnotation,
@@ -203,6 +205,17 @@ internal class NavigationProcessor(
                     return null
                 }
                 ParameterModel(name, type, ParameterKind.NAVIGATE_WEB, callbackArguments = arguments, sourceNode = parameter)
+            }
+            mediaViewerAnnotation != null -> {
+                val arguments = parameter.type.resolve().arguments.size - 1
+                if (arguments !in 1..3) {
+                    logger.error(
+                        "@NavigateToMediaViewer needs a (urls), (urls, initialIndex) or (urls, initialIndex, title) callback.",
+                        parameter
+                    )
+                    return null
+                }
+                ParameterModel(name, type, ParameterKind.NAVIGATE_MEDIA_VIEWER, callbackArguments = arguments, sourceNode = parameter)
             }
             customActionAnnotation != null ->
                 ParameterModel(name, type, ParameterKind.CUSTOM_ACTION, sourceNode = parameter)

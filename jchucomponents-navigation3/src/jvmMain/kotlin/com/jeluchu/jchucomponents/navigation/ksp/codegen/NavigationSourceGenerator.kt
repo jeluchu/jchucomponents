@@ -111,7 +111,8 @@ internal object NavigationSourceGenerator {
         "injectByParams",
         "navigateTo",
         "navigateSingleTop",
-        "JchuWebRoute"
+        "JchuWebRoute",
+        "JchuMediaViewerRoute"
     )
 
     private fun createTypeReferences(
@@ -194,6 +195,10 @@ internal object NavigationSourceGenerator {
                 add(NavigationConstants.NAVIGATE_SINGLE_TOP_EXTENSION)
                 add(NavigationConstants.WEB_ROUTE)
             }
+            if (screens.any { screen -> screen.parameters.any { it.kind == ParameterKind.NAVIGATE_MEDIA_VIEWER } }) {
+                add(NavigationConstants.NAVIGATE_SINGLE_TOP_EXTENSION)
+                add(NavigationConstants.MEDIA_VIEWER_ROUTE)
+            }
             if (screens.any { screen -> screen.parameters.any { it.kind == ParameterKind.KOIN_VIEW_MODEL } }) {
                 add(NavigationConstants.KOIN_INJECT_EXTENSION)
             }
@@ -242,6 +247,13 @@ internal object NavigationSourceGenerator {
                             val title = parameter.callbackArguments == 2
                             appendLine("            $parameterName = { ${if (title) "url, title" else "url"} ->")
                             appendLine("                backStack.navigateSingleTop(JchuWebRoute(url = url${if (title) ", title = title" else ""}))")
+                            appendLine("            },")
+                        }
+                        ParameterKind.NAVIGATE_MEDIA_VIEWER -> {
+                            val names = listOf("urls", "initialIndex", "title").take(parameter.callbackArguments)
+                            val arguments = names.joinToString(", ") { "$it = $it" }
+                            appendLine("            $parameterName = { ${names.joinToString(", ")} ->")
+                            appendLine("                backStack.navigateSingleTop(JchuMediaViewerRoute($arguments))")
                             appendLine("            },")
                         }
                         ParameterKind.CUSTOM_ACTION ->

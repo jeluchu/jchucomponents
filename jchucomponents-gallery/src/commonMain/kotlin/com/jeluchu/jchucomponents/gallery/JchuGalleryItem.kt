@@ -1,9 +1,6 @@
 package com.jeluchu.jchucomponents.gallery
 
-import kotlinx.serialization.Serializable
-
 /** What a [JchuGalleryItem] points to. */
-@Serializable
 enum class JchuGalleryItemType { Image, Video }
 
 /**
@@ -14,7 +11,6 @@ enum class JchuGalleryItemType { Image, Video }
  * @param title Shown in the viewer's top bar and used as the content description.
  * @param type Guessed from the extension of [url]; set it when the URL has none.
  */
-@Serializable
 data class JchuGalleryItem(
     val url: String,
     val thumbnailUrl: String? = null,

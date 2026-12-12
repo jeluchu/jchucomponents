@@ -61,6 +61,18 @@ annotation class CustomAction
 @Retention(AnnotationRetention.SOURCE)
 annotation class NavigateToWeb
 
+/**
+ * Supplies a generated destination with a callback that pushes [JchuMediaViewerRoute], the full screen viewer of
+ * images and videos. The callback is `(urls: List<String>) -> Unit`, `(urls: List<String>, initialIndex: Int) -> Unit`
+ * or `(urls: List<String>, initialIndex: Int, title: String) -> Unit`.
+ *
+ * The application declares the destination once, with `jchuMediaViewerEntry` of `jchucomponents-gallery`, and
+ * registers [JchuMediaViewerRoute] in the serializers of its back stack.
+ */
+@Target(AnnotationTarget.VALUE_PARAMETER)
+@Retention(AnnotationRetention.SOURCE)
+annotation class NavigateToMediaViewer
+
 /** Marks a ViewModel parameter to be resolved by Koin in the generated Navigation 3 entry. */
 @Target(AnnotationTarget.VALUE_PARAMETER)
 @Retention(AnnotationRetention.SOURCE)
