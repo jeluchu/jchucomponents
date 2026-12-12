@@ -74,6 +74,13 @@ tasks.matching { it.name == "sourcesJar" || it.name.endsWith("SourcesJar") }.con
     dependsOn("kspCommonMainKotlinMetadata")
 }
 
+// The platform KSP tasks read the generated commonMain sources too, so they must wait for them.
+tasks.configureEach {
+    if (name.startsWith("ksp") && name != "kspCommonMainKotlinMetadata") {
+        dependsOn("kspCommonMainKotlinMetadata")
+    }
+}
+
 tasks.configureEach {
     if (name.startsWith("compile") && name != "compileKotlinMetadata") {
         dependsOn("kspCommonMainKotlinMetadata")

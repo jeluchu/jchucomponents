@@ -30,6 +30,7 @@ kotlin {
             implementation(project(":jchucomponents-foundation"))
             implementation(project(":jchucomponents-media"))
             implementation(project(":jchucomponents-gallery"))
+            implementation(project(":jchucomponents-qr"))
             implementation(project(":jchucomponents-pdf"))
             implementation(project(":jchucomponents-web"))
             implementation(compose.runtime)
