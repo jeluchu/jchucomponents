@@ -4,8 +4,13 @@
 
 ### Changed
 
+- `jchucomponents-gallery`: the media viewer can be a destination of the app's `NavDisplay`, like the web screen.
+  `JchuGalleryScreen` takes `onItemClick`: when set it no longer opens the viewer inside itself; push
+  `JchuMediaViewerRoute(items, index)` and declare it with `jchuMediaViewerEntry(backStack)`. Register the route in the
+  serializers of the back stack. `JchuGalleryItem` is `@Serializable`. Without `onItemClick` nothing changes.
 - `jchucomponents-qr-ui` is merged into `jchucomponents-qr`: one module with the QR encoder and decoder plus
   `JchuQrCode` and `JchuQrScreen`. Replace `jchucomponents-qr-ui` with `jchucomponents-qr`; the packages do not change.
+- The libraries are built with Kotlin 2.5.0 and Compose Multiplatform 1.13.0: applications need Kotlin 2.5.0 or later.
 - `jchucomponents-qr` now targets JVM desktop (`JchuQrCode` and `JchuQrScreen` work there; sharing saves the image to a
   temporary file, opens it and copies the content) and no longer targets macOS, because Compose for macOS is
   experimental.

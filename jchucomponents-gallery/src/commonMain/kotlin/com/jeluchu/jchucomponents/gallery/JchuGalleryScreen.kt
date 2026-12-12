@@ -65,6 +65,9 @@ import org.jetbrains.compose.resources.stringResource
  *
  * @param items What to show; the screen does not load or paginate them.
  * @param onBack Called from the grid's back button.
+ * @param onItemClick Called with the items the viewer can page through and the one pressed. When set, the screen does
+ * not open the viewer itself: push a [JchuMediaViewerRoute] (see [jchuMediaViewerEntry]) so it is a destination of the
+ * app's `NavDisplay`. Without it the viewer opens inside this screen, outside the navigation.
  * @param title Top bar title, "Gallery" by default.
  * @param minCellSize The grid fits as many square cells of at least this size as it can.
  * @param icons Icons of the grid and the viewer.
@@ -86,6 +89,7 @@ fun JchuGalleryScreen(
     items: List<JchuGalleryItem>,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
+    onItemClick: ((items: List<JchuGalleryItem>, index: Int) -> Unit)? = null,
     title: String? = null,
     minCellSize: Dp = 110.dp,
     icons: JchuGalleryIcons = JchuGalleryDefaults.icons(),
@@ -110,7 +114,7 @@ fun JchuGalleryScreen(
     // The viewer only pages through what can be opened.
     val openable = listed.filter { itemState(it) == JchuFeatureState.Enabled }
 
-    if (selected in openable.indices) {
+    if (onItemClick == null && selected in openable.indices) {
         GalleryBackHandler { selected = NO_SELECTION }
         JchuMediaViewerScreen(
             items = openable,
@@ -193,7 +197,10 @@ fun JchuGalleryScreen(
                             playIcon = icons.play,
                             shape = cellShape,
                             colors = colors,
-                            onClick = { selected = openable.indexOf(item) },
+                            onClick = {
+                                val index = openable.indexOf(item)
+                                if (onItemClick != null) onItemClick(openable, index) else selected = index
+                            },
                         ) {
                             cellOverlay(item)
                         }
