@@ -1141,6 +1141,12 @@ public final class com/jeluchu/jchucomponents/ui/extensions/color/ColorExtension
 	public static final fun toColorFilter-8_81llA (J)Landroidx/compose/ui/graphics/ColorFilter;
 }
 
+public final class com/jeluchu/jchucomponents/ui/extensions/color/ColorParsingExtensionsKt {
+	public static final fun toComposeColor-4WTKRHQ (Ljava/lang/String;J)J
+	public static synthetic fun toComposeColor-4WTKRHQ$default (Ljava/lang/String;JILjava/lang/Object;)J
+	public static final fun toComposeColorOrNull (Ljava/lang/String;)Landroidx/compose/ui/graphics/Color;
+}
+
 public final class com/jeluchu/jchucomponents/ui/extensions/dimensions/DpExtensionsKt {
 	public static final fun getPx (FLandroidx/compose/runtime/Composer;I)F
 	public static final fun getRoundToPx (FLandroidx/compose/runtime/Composer;I)I
@@ -1198,6 +1204,11 @@ public final class com/jeluchu/jchucomponents/ui/extensions/modifier/ModifierExt
 	public static final fun disableHorizontalScroll (Landroidx/compose/ui/Modifier;)Landroidx/compose/ui/Modifier;
 	public static final fun disableVerticalScroll (Landroidx/compose/ui/Modifier;)Landroidx/compose/ui/Modifier;
 	public static final fun graphicsCollapse (Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/lazy/LazyListState;)Landroidx/compose/ui/Modifier;
+}
+
+public final class com/jeluchu/jchucomponents/ui/extensions/modifier/PressScaleExtensionKt {
+	public static final fun pressScale (Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/interaction/InteractionSource;F)Landroidx/compose/ui/Modifier;
+	public static synthetic fun pressScale$default (Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/interaction/InteractionSource;FILjava/lang/Object;)Landroidx/compose/ui/Modifier;
 }
 
 public final class com/jeluchu/jchucomponents/ui/extensions/modifier/ShakeExtensionKt {

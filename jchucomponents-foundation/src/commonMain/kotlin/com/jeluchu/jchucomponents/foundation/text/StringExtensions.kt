@@ -24,3 +24,15 @@ fun String.isNotZero(): Boolean = this != "0"
  */
 fun String.isBuyNotAvailability(): Boolean =
     isEmpty() || this == "0" || this == "na" || this == "NA" || this == "nts" || this == "NFS"
+
+private val isoDateRegex = Regex("\\d{4}-\\d{2}-\\d{2}")
+
+/**
+ * The leading `yyyy-MM-dd` of an ISO-8601 date or date-time (`2026-12-11` or `2026-12-11T10:00:00Z`),
+ * or `null` when the text does not start with one. The calendar is not validated, only the shape.
+ */
+fun String?.toIsoDateOrNull(): String? =
+    this?.trim()
+        ?.takeIf { it.length >= 10 }
+        ?.substring(startIndex = 0, endIndex = 10)
+        ?.takeIf(isoDateRegex::matches)

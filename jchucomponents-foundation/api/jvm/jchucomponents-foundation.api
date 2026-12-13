@@ -304,6 +304,7 @@ public final class com/jeluchu/jchucomponents/foundation/text/StringExtensionsKt
 	public static final fun getTranslateOrDefault (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 	public static final fun isBuyNotAvailability (Ljava/lang/String;)Z
 	public static final fun isNotZero (Ljava/lang/String;)Z
+	public static final fun toIsoDateOrNull (Ljava/lang/String;)Ljava/lang/String;
 }
 
 public final class com/jeluchu/jchucomponents/foundation/text/TextExtensionsKt {
