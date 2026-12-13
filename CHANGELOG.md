@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased
+## 3.0.0-beta07 - 2026-12-14
+
+### Added
+
+- `jchucomponents-ui`: `String.toComposeColor` and `toComposeColorOrNull` parse `RRGGBB` and `AARRGGBB` hex colors, with or
+  without `#`, and `Modifier.pressScale` shrinks the content while it is pressed and springs back on release.
+- `jchucomponents-foundation`: `String?.toIsoDateOrNull` keeps the leading `yyyy-MM-dd` of an ISO-8601 date or
+  date-time.
 
 ### Changed
 
