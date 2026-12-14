@@ -77,3 +77,14 @@ annotation class NavigateToMediaViewer
 @Target(AnnotationTarget.VALUE_PARAMETER)
 @Retention(AnnotationRetention.SOURCE)
 annotation class ScreenKoinViewModel
+
+/**
+ * Supplies a generated destination with a callback that pushes [JchuScanRoute], the QR and barcode scanner. The
+ * callback is `() -> Unit`, `(requestKey: String) -> Unit` or `(requestKey: String, type: JchuScanType) -> Unit`.
+ *
+ * The application declares the destination once, with `jchuScannerEntry` of `jchucomponents-qr`, and registers
+ * [JchuScanRoute] in the serializers of its back stack. The screen receives the code with `JchuScanResultEffect`.
+ */
+@Target(AnnotationTarget.VALUE_PARAMETER)
+@Retention(AnnotationRetention.SOURCE)
+annotation class NavigateToScan

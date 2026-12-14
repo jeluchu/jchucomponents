@@ -7,4 +7,12 @@
     <string name="jchu_qr_copied">Copied</string>
     <string name="jchu_qr_error">This content cannot be turned into a QR code</string>
     <string name="jchu_qr_description">QR code</string>
+    <string name="jchu_scanner_title_qr">Scan the QR code</string>
+    <string name="jchu_scanner_title_barcode">Scan the barcode</string>
+    <string name="jchu_scanner_action_back">Back</string>
+    <string name="jchu_scanner_action_torch">Flashlight</string>
+    <string name="jchu_scanner_action_settings">Open settings</string>
+    <string name="jchu_scanner_permission">Allow access to the camera to scan codes</string>
+    <string name="jchu_scanner_error">The camera is not available</string>
+    <string name="jchu_scanner_action_allow">Allow camera</string>
 </resources>

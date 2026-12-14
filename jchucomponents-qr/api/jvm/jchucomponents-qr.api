@@ -6,6 +6,35 @@ public final class com/jeluchu/jchucomponents/qrui/ComposableSingletons$JchuQrSc
 	public final fun getLambda$759779884$io_github_jeluchu_jchucomponents_qr ()Lkotlin/jvm/functions/Function3;
 }
 
+public final class com/jeluchu/jchucomponents/qrui/ComposableSingletons$JchuScannerKt {
+	public static final field INSTANCE Lcom/jeluchu/jchucomponents/qrui/ComposableSingletons$JchuScannerKt;
+	public fun <init> ()V
+	public final fun getLambda$339362723$io_github_jeluchu_jchucomponents_qr ()Lkotlin/jvm/functions/Function5;
+	public final fun getLambda$545796173$io_github_jeluchu_jchucomponents_qr ()Lkotlin/jvm/functions/Function4;
+}
+
+public final class com/jeluchu/jchucomponents/qrui/ComposableSingletons$JchuScannerNavigationKt {
+	public static final field INSTANCE Lcom/jeluchu/jchucomponents/qrui/ComposableSingletons$JchuScannerNavigationKt;
+	public fun <init> ()V
+	public final fun getLambda$178061654$io_github_jeluchu_jchucomponents_qr ()Lkotlin/jvm/functions/Function6;
+}
+
+public final class com/jeluchu/jchucomponents/qrui/ComposableSingletons$JchuScannerScreenKt {
+	public static final field INSTANCE Lcom/jeluchu/jchucomponents/qrui/ComposableSingletons$JchuScannerScreenKt;
+	public fun <init> ()V
+	public final fun getLambda$-849379981$io_github_jeluchu_jchucomponents_qr ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1730426395$io_github_jeluchu_jchucomponents_qr ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class com/jeluchu/jchucomponents/qrui/JchuCameraPermission : java/lang/Enum {
+	public static final field Denied Lcom/jeluchu/jchucomponents/qrui/JchuCameraPermission;
+	public static final field Granted Lcom/jeluchu/jchucomponents/qrui/JchuCameraPermission;
+	public static final field Unknown Lcom/jeluchu/jchucomponents/qrui/JchuCameraPermission;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/jeluchu/jchucomponents/qrui/JchuCameraPermission;
+	public static fun values ()[Lcom/jeluchu/jchucomponents/qrui/JchuCameraPermission;
+}
+
 public final class com/jeluchu/jchucomponents/qrui/JchuQrCodeKt {
 	public static final fun JchuQrCode-pAZo6Ak (Ljava/lang/String;Landroidx/compose/ui/Modifier;JJLcom/jeluchu/jchucomponents/qrui/JchuQrStyle;Landroidx/compose/ui/graphics/painter/Painter;ILandroidx/compose/runtime/Composer;II)V
 }
@@ -122,6 +151,235 @@ public final class com/jeluchu/jchucomponents/qrui/JchuQrTypography {
 	public final fun getButton ()Landroidx/compose/ui/text/TextStyle;
 	public final fun getContent ()Landroidx/compose/ui/text/TextStyle;
 	public final fun getError ()Landroidx/compose/ui/text/TextStyle;
+	public final fun getMessage ()Landroidx/compose/ui/text/TextStyle;
+	public final fun getTitle ()Landroidx/compose/ui/text/TextStyle;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/jeluchu/jchucomponents/qrui/JchuScanAnimation : java/lang/Enum {
+	public static final field Line Lcom/jeluchu/jchucomponents/qrui/JchuScanAnimation;
+	public static final field None Lcom/jeluchu/jchucomponents/qrui/JchuScanAnimation;
+	public static final field Pulse Lcom/jeluchu/jchucomponents/qrui/JchuScanAnimation;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/jeluchu/jchucomponents/qrui/JchuScanAnimation;
+	public static fun values ()[Lcom/jeluchu/jchucomponents/qrui/JchuScanAnimation;
+}
+
+public final class com/jeluchu/jchucomponents/qrui/JchuScanArea {
+	public static final field $stable I
+	public static final field Companion Lcom/jeluchu/jchucomponents/qrui/JchuScanArea$Companion;
+	public fun <init> ()V
+	public synthetic fun <init> (FFFFILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (FFFFLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()F
+	public final fun component2 ()F
+	public final fun component3 ()F
+	public final fun component4-D9Ej5fM ()F
+	public final fun copy-eqLRuRQ (FFFF)Lcom/jeluchu/jchucomponents/qrui/JchuScanArea;
+	public static synthetic fun copy-eqLRuRQ$default (Lcom/jeluchu/jchucomponents/qrui/JchuScanArea;FFFFILjava/lang/Object;)Lcom/jeluchu/jchucomponents/qrui/JchuScanArea;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAspectRatio ()F
+	public final fun getMaxWidth-D9Ej5fM ()F
+	public final fun getVerticalBias ()F
+	public final fun getWidthFraction ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/jeluchu/jchucomponents/qrui/JchuScanArea$Companion {
+	public final fun getBarcode ()Lcom/jeluchu/jchucomponents/qrui/JchuScanArea;
+	public final fun getSquare ()Lcom/jeluchu/jchucomponents/qrui/JchuScanArea;
+	public final fun of (Ljava/util/Set;)Lcom/jeluchu/jchucomponents/qrui/JchuScanArea;
+}
+
+public final class com/jeluchu/jchucomponents/qrui/JchuScanFormat : java/lang/Enum {
+	public static final field Aztec Lcom/jeluchu/jchucomponents/qrui/JchuScanFormat;
+	public static final field Code128 Lcom/jeluchu/jchucomponents/qrui/JchuScanFormat;
+	public static final field Code39 Lcom/jeluchu/jchucomponents/qrui/JchuScanFormat;
+	public static final field Code93 Lcom/jeluchu/jchucomponents/qrui/JchuScanFormat;
+	public static final field Companion Lcom/jeluchu/jchucomponents/qrui/JchuScanFormat$Companion;
+	public static final field DataMatrix Lcom/jeluchu/jchucomponents/qrui/JchuScanFormat;
+	public static final field Ean13 Lcom/jeluchu/jchucomponents/qrui/JchuScanFormat;
+	public static final field Ean8 Lcom/jeluchu/jchucomponents/qrui/JchuScanFormat;
+	public static final field Itf Lcom/jeluchu/jchucomponents/qrui/JchuScanFormat;
+	public static final field Pdf417 Lcom/jeluchu/jchucomponents/qrui/JchuScanFormat;
+	public static final field QrCode Lcom/jeluchu/jchucomponents/qrui/JchuScanFormat;
+	public static final field UpcA Lcom/jeluchu/jchucomponents/qrui/JchuScanFormat;
+	public static final field UpcE Lcom/jeluchu/jchucomponents/qrui/JchuScanFormat;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/jeluchu/jchucomponents/qrui/JchuScanFormat;
+	public static fun values ()[Lcom/jeluchu/jchucomponents/qrui/JchuScanFormat;
+}
+
+public final class com/jeluchu/jchucomponents/qrui/JchuScanFormat$Companion {
+	public final fun getAll ()Ljava/util/Set;
+	public final fun getBarcodes ()Ljava/util/Set;
+	public final fun getProducts ()Ljava/util/Set;
+	public final fun getQr ()Ljava/util/Set;
+}
+
+public final class com/jeluchu/jchucomponents/qrui/JchuScanFrame : java/lang/Enum {
+	public static final field Border Lcom/jeluchu/jchucomponents/qrui/JchuScanFrame;
+	public static final field Corners Lcom/jeluchu/jchucomponents/qrui/JchuScanFrame;
+	public static final field None Lcom/jeluchu/jchucomponents/qrui/JchuScanFrame;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/jeluchu/jchucomponents/qrui/JchuScanFrame;
+	public static fun values ()[Lcom/jeluchu/jchucomponents/qrui/JchuScanFrame;
+}
+
+public final class com/jeluchu/jchucomponents/qrui/JchuScanOutcome : java/lang/Enum {
+	public static final field Close Lcom/jeluchu/jchucomponents/qrui/JchuScanOutcome;
+	public static final field Handled Lcom/jeluchu/jchucomponents/qrui/JchuScanOutcome;
+	public static final field Stay Lcom/jeluchu/jchucomponents/qrui/JchuScanOutcome;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/jeluchu/jchucomponents/qrui/JchuScanOutcome;
+	public static fun values ()[Lcom/jeluchu/jchucomponents/qrui/JchuScanOutcome;
+}
+
+public final class com/jeluchu/jchucomponents/qrui/JchuScanResult {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Lcom/jeluchu/jchucomponents/qrui/JchuScanFormat;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lcom/jeluchu/jchucomponents/qrui/JchuScanFormat;
+	public final fun copy (Ljava/lang/String;Lcom/jeluchu/jchucomponents/qrui/JchuScanFormat;)Lcom/jeluchu/jchucomponents/qrui/JchuScanResult;
+	public static synthetic fun copy$default (Lcom/jeluchu/jchucomponents/qrui/JchuScanResult;Ljava/lang/String;Lcom/jeluchu/jchucomponents/qrui/JchuScanFormat;ILjava/lang/Object;)Lcom/jeluchu/jchucomponents/qrui/JchuScanResult;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFormat ()Lcom/jeluchu/jchucomponents/qrui/JchuScanFormat;
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/jeluchu/jchucomponents/qrui/JchuScannerColors {
+	public static final field $stable I
+	public fun <init> ()V
+	public synthetic fun <init> (JJJJJJJJJILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (JJJJJJJJJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-0d7_KjU ()J
+	public final fun component2-0d7_KjU ()J
+	public final fun component3-0d7_KjU ()J
+	public final fun component4-0d7_KjU ()J
+	public final fun component5-0d7_KjU ()J
+	public final fun component6-0d7_KjU ()J
+	public final fun component7-0d7_KjU ()J
+	public final fun component8-0d7_KjU ()J
+	public final fun component9-0d7_KjU ()J
+	public final fun copy-5r9EGqc (JJJJJJJJJ)Lcom/jeluchu/jchucomponents/qrui/JchuScannerColors;
+	public static synthetic fun copy-5r9EGqc$default (Lcom/jeluchu/jchucomponents/qrui/JchuScannerColors;JJJJJJJJJILjava/lang/Object;)Lcom/jeluchu/jchucomponents/qrui/JchuScannerColors;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAnimation-0d7_KjU ()J
+	public final fun getButtonContainer-0d7_KjU ()J
+	public final fun getButtonContent-0d7_KjU ()J
+	public final fun getContent-0d7_KjU ()J
+	public final fun getFrame-0d7_KjU ()J
+	public final fun getScrim-0d7_KjU ()J
+	public final fun getSuccess-0d7_KjU ()J
+	public final fun getTorchOnContainer-0d7_KjU ()J
+	public final fun getTorchOnContent-0d7_KjU ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/jeluchu/jchucomponents/qrui/JchuScannerDefaults {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/jeluchu/jchucomponents/qrui/JchuScannerDefaults;
+	public final fun icons (Landroidx/compose/runtime/Composer;I)Lcom/jeluchu/jchucomponents/qrui/JchuScannerIcons;
+}
+
+public final class com/jeluchu/jchucomponents/qrui/JchuScannerFrameKt {
+	public static final fun JchuScannerFrame (Landroidx/compose/ui/geometry/Rect;Landroidx/compose/ui/Modifier;Lcom/jeluchu/jchucomponents/qrui/JchuScannerStyle;Lcom/jeluchu/jchucomponents/qrui/JchuScannerColors;ZLandroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/jeluchu/jchucomponents/qrui/JchuScannerIcons {
+	public static final field $stable I
+	public fun <init> (Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;)V
+	public final fun component1 ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun component2 ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun component3 ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun component4 ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun component5 ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun copy (Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;)Lcom/jeluchu/jchucomponents/qrui/JchuScannerIcons;
+	public static synthetic fun copy$default (Lcom/jeluchu/jchucomponents/qrui/JchuScannerIcons;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;ILjava/lang/Object;)Lcom/jeluchu/jchucomponents/qrui/JchuScannerIcons;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBack ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun getBarcode ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun getQr ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun getTorchOff ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun getTorchOn ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/jeluchu/jchucomponents/qrui/JchuScannerKt {
+	public static final fun JchuScanner (Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lcom/jeluchu/jchucomponents/qrui/JchuScannerState;Ljava/util/Set;Lcom/jeluchu/jchucomponents/qrui/JchuScanArea;ZZZLkotlin/jvm/functions/Function5;Lkotlin/jvm/functions/Function4;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/jeluchu/jchucomponents/qrui/JchuScannerNavigationKt {
+	public static final fun JchuScanResultEffect (Ljava/lang/String;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+	public static final fun getFormats (Lcom/jeluchu/jchucomponents/navigation3/JchuScanType;)Ljava/util/Set;
+	public static final fun jchuScannerEntry (Landroidx/navigation3/runtime/EntryProviderScope;Landroidx/navigation3/runtime/NavBackStack;Ljava/util/Map;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function6;)V
+	public static synthetic fun jchuScannerEntry$default (Landroidx/navigation3/runtime/EntryProviderScope;Landroidx/navigation3/runtime/NavBackStack;Ljava/util/Map;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function6;ILjava/lang/Object;)V
+}
+
+public final class com/jeluchu/jchucomponents/qrui/JchuScannerScreenKt {
+	public static final fun JchuScannerButton-4EFweAY (Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Lcom/jeluchu/jchucomponents/qrui/JchuScannerColors;ZFFLandroidx/compose/runtime/Composer;II)V
+	public static final fun JchuScannerScreen (Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Lcom/jeluchu/jchucomponents/qrui/JchuScannerState;Ljava/util/Set;Lcom/jeluchu/jchucomponents/qrui/JchuScanArea;ZZZLjava/lang/String;Ljava/lang/String;Lcom/jeluchu/jchucomponents/qrui/JchuScannerStyle;Lcom/jeluchu/jchucomponents/qrui/JchuScannerColors;Lcom/jeluchu/jchucomponents/qrui/JchuScannerTypography;Lcom/jeluchu/jchucomponents/qrui/JchuScannerIcons;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/ui/graphics/vector/ImageVector;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function5;Landroidx/compose/runtime/Composer;IIII)V
+	public static final fun JchuScannerTorchButton (Lcom/jeluchu/jchucomponents/qrui/JchuScannerState;Landroidx/compose/ui/Modifier;Lcom/jeluchu/jchucomponents/qrui/JchuScannerColors;Lcom/jeluchu/jchucomponents/qrui/JchuScannerIcons;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/jeluchu/jchucomponents/qrui/JchuScannerState {
+	public static final field $stable I
+	public fun <init> ()V
+	public final fun getError ()Ljava/lang/String;
+	public final fun getHasTorch ()Z
+	public final fun getLastResult ()Lcom/jeluchu/jchucomponents/qrui/JchuScanResult;
+	public final fun getPermission ()Lcom/jeluchu/jchucomponents/qrui/JchuCameraPermission;
+	public final fun isPaused ()Z
+	public final fun isTorchOn ()Z
+	public final fun pause ()V
+	public final fun resume ()V
+	public final fun toggleTorch ()V
+}
+
+public final class com/jeluchu/jchucomponents/qrui/JchuScannerStateKt {
+	public static final fun rememberJchuScannerState (Landroidx/compose/runtime/Composer;I)Lcom/jeluchu/jchucomponents/qrui/JchuScannerState;
+}
+
+public final class com/jeluchu/jchucomponents/qrui/JchuScannerStyle {
+	public static final field $stable I
+	public fun <init> ()V
+	public synthetic fun <init> (Lcom/jeluchu/jchucomponents/qrui/JchuScanFrame;Lcom/jeluchu/jchucomponents/qrui/JchuScanAnimation;FFFIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lcom/jeluchu/jchucomponents/qrui/JchuScanFrame;Lcom/jeluchu/jchucomponents/qrui/JchuScanAnimation;FFFILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/jeluchu/jchucomponents/qrui/JchuScanFrame;
+	public final fun component2 ()Lcom/jeluchu/jchucomponents/qrui/JchuScanAnimation;
+	public final fun component3-D9Ej5fM ()F
+	public final fun component4-D9Ej5fM ()F
+	public final fun component5-D9Ej5fM ()F
+	public final fun component6 ()I
+	public final fun copy-tLMAlsc (Lcom/jeluchu/jchucomponents/qrui/JchuScanFrame;Lcom/jeluchu/jchucomponents/qrui/JchuScanAnimation;FFFI)Lcom/jeluchu/jchucomponents/qrui/JchuScannerStyle;
+	public static synthetic fun copy-tLMAlsc$default (Lcom/jeluchu/jchucomponents/qrui/JchuScannerStyle;Lcom/jeluchu/jchucomponents/qrui/JchuScanFrame;Lcom/jeluchu/jchucomponents/qrui/JchuScanAnimation;FFFIILjava/lang/Object;)Lcom/jeluchu/jchucomponents/qrui/JchuScannerStyle;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAnimation ()Lcom/jeluchu/jchucomponents/qrui/JchuScanAnimation;
+	public final fun getAnimationMillis ()I
+	public final fun getCornerLength-D9Ej5fM ()F
+	public final fun getCornerRadius-D9Ej5fM ()F
+	public final fun getFrame ()Lcom/jeluchu/jchucomponents/qrui/JchuScanFrame;
+	public final fun getStrokeWidth-D9Ej5fM ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/jeluchu/jchucomponents/qrui/JchuScannerTypography {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;)V
+	public synthetic fun <init> (Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Landroidx/compose/ui/text/TextStyle;
+	public final fun component2 ()Landroidx/compose/ui/text/TextStyle;
+	public final fun copy (Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;)Lcom/jeluchu/jchucomponents/qrui/JchuScannerTypography;
+	public static synthetic fun copy$default (Lcom/jeluchu/jchucomponents/qrui/JchuScannerTypography;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;ILjava/lang/Object;)Lcom/jeluchu/jchucomponents/qrui/JchuScannerTypography;
+	public fun equals (Ljava/lang/Object;)Z
 	public final fun getMessage ()Landroidx/compose/ui/text/TextStyle;
 	public final fun getTitle ()Landroidx/compose/ui/text/TextStyle;
 	public fun hashCode ()I

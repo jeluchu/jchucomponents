@@ -158,7 +158,9 @@ internal class NavigationProcessor(
         val koinViewModelAnnotation = parameter.annotations.firstOrNull { it.qualifiedName() == NavigationConstants.SCREEN_KOIN_VIEW_MODEL_ANNOTATION }
         val webAnnotation = parameter.annotations.firstOrNull { it.qualifiedName() == NavigationConstants.NAVIGATE_WEB_ANNOTATION }
         val mediaViewerAnnotation = parameter.annotations.firstOrNull { it.qualifiedName() == NavigationConstants.NAVIGATE_MEDIA_VIEWER_ANNOTATION }
+        val scanAnnotation = parameter.annotations.firstOrNull { it.qualifiedName() == NavigationConstants.NAVIGATE_SCAN_ANNOTATION }
         val navigationAnnotations = listOfNotNull(
+            scanAnnotation,
             webAnnotation,
             mediaViewerAnnotation,
             backAnnotation,
@@ -216,6 +218,17 @@ internal class NavigationProcessor(
                     return null
                 }
                 ParameterModel(name, type, ParameterKind.NAVIGATE_MEDIA_VIEWER, callbackArguments = arguments, sourceNode = parameter)
+            }
+            scanAnnotation != null -> {
+                val arguments = parameter.type.resolve().arguments.size - 1
+                if (arguments !in 0..2) {
+                    logger.error(
+                        "@NavigateToScan needs a (), (requestKey) or (requestKey, type) callback.",
+                        parameter
+                    )
+                    return null
+                }
+                ParameterModel(name, type, ParameterKind.NAVIGATE_SCAN, callbackArguments = arguments, sourceNode = parameter)
             }
             customActionAnnotation != null ->
                 ParameterModel(name, type, ParameterKind.CUSTOM_ACTION, sourceNode = parameter)

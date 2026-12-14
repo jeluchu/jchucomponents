@@ -8,7 +8,7 @@ plugins {
 }
 
 version = libs.versions.jchucomponents.get()
-description = "Kotlin Multiplatform QR encoding and decoding, plus a Compose QR code and QR screen, for Android, iOS, macOS and JVM desktop."
+description = "Kotlin Multiplatform QR encoding and decoding, plus a Compose QR code and QR screen, for Android, iOS, macOS and JVM desktop, and a QR and barcode camera scanner for Android and iOS."
 
 kotlin {
     compilerOptions {
@@ -43,6 +43,8 @@ kotlin {
             api(compose.runtime)
             api(compose.ui)
             implementation(project(":jchucomponents-ui"))
+            // The destination of JchuScanRoute.
+            api(project(":jchucomponents-navigation3"))
             implementation(compose.foundation)
             implementation(compose.components.resources)
             implementation(libs.compose.material3.expressive)
@@ -51,6 +53,13 @@ kotlin {
 
         androidMain.dependencies {
             implementation(libs.androidx.core.core.ktx)
+            implementation(libs.androidx.activity.activity.compose)
+            implementation(libs.androidx.lifecycle.runtime.compose)
+            implementation(libs.androidx.camera.camera2)
+            implementation(libs.androidx.camera.lifecycle)
+            implementation(libs.androidx.camera.view)
+            implementation(libs.androidx.camera.mlkit.vision)
+            implementation(libs.com.google.mlkit.barcode.scanning)
         }
 
         all {

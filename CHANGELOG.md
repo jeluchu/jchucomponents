@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- `jchucomponents-qr`: camera scanner of QR codes and barcodes on Android (CameraX, ML Kit) and iOS (AVFoundation).
+  `JchuScannerScreen` asks for the camera and has a replaceable back button, flash button, icon, header and footer,
+  with a configurable frame, animation, colors, texts and icons; `JchuScanner` is only the camera and the detection.
+  As a destination, `@NavigateToScan` pushes `JchuScanRoute` (in `jchucomponents-navigation3`), declared with
+  `jchuScannerEntry(backStack)`; the code goes back to `JchuScanResultEffect` or is handled by the entry.
+
+### Changed
+
+- `jchucomponents-qr` now brings the camera permission, CameraX, ML Kit and `jchucomponents-navigation3`. On iOS an
+  app that opens the scanner needs `NSCameraUsageDescription`.
+
 ## 3.0.0-beta07 - 2026-12-14
 
 ### Added

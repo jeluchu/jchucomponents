@@ -7,4 +7,12 @@
     <string name="jchu_qr_copied">Copiado</string>
     <string name="jchu_qr_error">No se puede crear un código QR con este contenido</string>
     <string name="jchu_qr_description">Código QR</string>
+    <string name="jchu_scanner_title_qr">Escanea el código QR</string>
+    <string name="jchu_scanner_title_barcode">Escanea el código de barras</string>
+    <string name="jchu_scanner_action_back">Atrás</string>
+    <string name="jchu_scanner_action_torch">Linterna</string>
+    <string name="jchu_scanner_action_settings">Abrir ajustes</string>
+    <string name="jchu_scanner_permission">Permite el acceso a la cámara para escanear códigos</string>
+    <string name="jchu_scanner_error">La cámara no está disponible</string>
+    <string name="jchu_scanner_action_allow">Permitir cámara</string>
 </resources>

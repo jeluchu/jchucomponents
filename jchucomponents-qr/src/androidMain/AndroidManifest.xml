@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.CAMERA" />
+    <!-- Apps with a scanner stay installable on devices without a camera. -->
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
     <application>
         <!-- Own subclass: two libraries cannot both declare androidx.core.content.FileProvider. -->
         <provider

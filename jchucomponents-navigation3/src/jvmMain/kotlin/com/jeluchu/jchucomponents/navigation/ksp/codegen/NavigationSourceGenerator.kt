@@ -112,7 +112,8 @@ internal object NavigationSourceGenerator {
         "navigateTo",
         "navigateSingleTop",
         "JchuWebRoute",
-        "JchuMediaViewerRoute"
+        "JchuMediaViewerRoute",
+        "JchuScanRoute"
     )
 
     private fun createTypeReferences(
@@ -199,6 +200,10 @@ internal object NavigationSourceGenerator {
                 add(NavigationConstants.NAVIGATE_SINGLE_TOP_EXTENSION)
                 add(NavigationConstants.MEDIA_VIEWER_ROUTE)
             }
+            if (screens.any { screen -> screen.parameters.any { it.kind == ParameterKind.NAVIGATE_SCAN } }) {
+                add(NavigationConstants.NAVIGATE_SINGLE_TOP_EXTENSION)
+                add(NavigationConstants.SCAN_ROUTE)
+            }
             if (screens.any { screen -> screen.parameters.any { it.kind == ParameterKind.KOIN_VIEW_MODEL } }) {
                 add(NavigationConstants.KOIN_INJECT_EXTENSION)
             }
@@ -254,6 +259,14 @@ internal object NavigationSourceGenerator {
                             val arguments = names.joinToString(", ") { "$it = $it" }
                             appendLine("            $parameterName = { ${names.joinToString(", ")} ->")
                             appendLine("                backStack.navigateSingleTop(JchuMediaViewerRoute($arguments))")
+                            appendLine("            },")
+                        }
+                        ParameterKind.NAVIGATE_SCAN -> {
+                            val names = listOf("requestKey", "type").take(parameter.callbackArguments)
+                            val arguments = names.joinToString(", ") { "$it = $it" }
+                            val lambda = if (names.isEmpty()) "{" else "{ ${names.joinToString(", ")} ->"
+                            appendLine("            $parameterName = $lambda")
+                            appendLine("                backStack.navigateSingleTop(JchuScanRoute($arguments))")
                             appendLine("            },")
                         }
                         ParameterKind.CUSTOM_ACTION ->
