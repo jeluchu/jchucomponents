@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- `jchucomponents-network`: `networkBoundResource(emitStale = true)` emits what is already stored before refreshing it
+  (stale-while-revalidate), so a screen can show the old data and animate to the new instead of waiting on the network.
+  Off by default: existing callers behave as before.
+
 ## 3.0.0-beta08 - 2026-12-14
 
 ### Added
