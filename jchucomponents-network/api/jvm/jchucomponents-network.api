@@ -395,8 +395,8 @@ public final class com/jeluchu/jchucomponents/network/models/Resource$Success : 
 public final class com/jeluchu/jchucomponents/network/resource/NetworkBoundResourceKt {
 	public static final fun mapToResource (Lkotlinx/coroutines/flow/Flow;Lkotlin/jvm/functions/Function1;Lcom/jeluchu/jchucomponents/network/models/Failure;)Lkotlinx/coroutines/flow/Flow;
 	public static synthetic fun mapToResource$default (Lkotlinx/coroutines/flow/Flow;Lkotlin/jvm/functions/Function1;Lcom/jeluchu/jchucomponents/network/models/Failure;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
-	public static final fun networkBoundResource (Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;)Lkotlinx/coroutines/flow/Flow;
-	public static synthetic fun networkBoundResource$default (Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+	public static final fun networkBoundResource (Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;ZLkotlin/jvm/functions/Function2;)Lkotlinx/coroutines/flow/Flow;
+	public static synthetic fun networkBoundResource$default (Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;ZLkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
 	public static final fun networkResource (Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;)Lkotlinx/coroutines/flow/Flow;
 	public static synthetic fun networkResource$default (Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
 }
