@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.0.0-beta10 - 2026-12-20
+
+### Fixed
+
+- The wasm Yarn lock file is updated for `kotlinx-datetime` 0.9.0, so `check` passes on a clean checkout. 3.0.0-beta09
+  was tagged without it; the libraries are otherwise the same as in 3.0.0-beta09.
+
 ## 3.0.0-beta09 - 2026-12-20
 
 ### Added

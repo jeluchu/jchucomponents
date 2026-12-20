@@ -22,7 +22,7 @@ Declare the library in the version catalog:
 
 ```toml
 [versions]
-jchucomponents = "3.0.0-beta09"
+jchucomponents = "3.0.0-beta10"
 
 [libraries]
 jchucomponents-prefs = {
