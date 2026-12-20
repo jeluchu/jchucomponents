@@ -42,7 +42,7 @@ The Swift package complements the shared Kotlin code with
 
 ## Installation
 
-The examples below use `3.0.0-beta08`. Replace it with the
+The examples below use `3.0.0-beta09`. Replace it with the
 [latest available release](https://github.com/Jeluchu/jchucomponents/releases).
 
 ### Kotlin Multiplatform
@@ -55,13 +55,13 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             implementation(
-                "io.github.jeluchu:jchucomponents-foundation:3.0.0-beta08"
+                "io.github.jeluchu:jchucomponents-foundation:3.0.0-beta09"
             )
             implementation(
-                "io.github.jeluchu:jchucomponents-network:3.0.0-beta08"
+                "io.github.jeluchu:jchucomponents-network:3.0.0-beta09"
             )
             implementation(
-                "io.github.jeluchu:jchucomponents-ui:3.0.0-beta08"
+                "io.github.jeluchu:jchucomponents-ui:3.0.0-beta09"
             )
         }
     }
@@ -142,7 +142,7 @@ Use the BOM to keep every module on the same version:
 ```kotlin
 dependencies {
     implementation(
-        platform("io.github.jeluchu:jchucomponents-bom:3.0.0-beta08")
+        platform("io.github.jeluchu:jchucomponents-bom:3.0.0-beta09")
     )
     implementation("io.github.jeluchu:jchucomponents-ui")
     implementation("io.github.jeluchu:jchucomponents-android")
@@ -164,7 +164,7 @@ to `commonMain`:
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("io.github.jeluchu:jchucomponents-pay:3.0.0-beta08")
+            implementation("io.github.jeluchu:jchucomponents-pay:3.0.0-beta09")
         }
     }
 }
