@@ -8,6 +8,11 @@
   (stale-while-revalidate), so a screen can show the old data and animate to the new instead of waiting on the network.
   Off by default: existing callers behave as before.
 
+### Changed
+
+- Dependencies updated: AndroidX Activity 1.13.1, AndroidX Core 1.20.0, KSP 2.3.16, Ktor 3.6.3, RevenueCat 4.5.0 and
+  kotlinx-datetime 0.9.0.
+
 ## 3.0.0-beta08 - 2026-12-14
 
 ### Added

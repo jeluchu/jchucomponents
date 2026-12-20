@@ -8,7 +8,7 @@ import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.UtcOffset
 import kotlinx.datetime.number
-import kotlinx.datetime.offsetAt
+import kotlinx.datetime.offsetIn
 import kotlinx.datetime.toLocalDateTime
 import kotlinx.datetime.until
 import kotlin.time.Clock
@@ -51,7 +51,7 @@ object JchuDateTime {
     fun currentUtcOffset(
         instant: Instant = now(),
         timeZone: TimeZone = TimeZone.currentSystemDefault()
-    ): UtcOffset = timeZone.offsetAt(instant)
+    ): UtcOffset = instant.offsetIn(timeZone)
 
     fun nowLocal(
         instant: Instant = now(),
