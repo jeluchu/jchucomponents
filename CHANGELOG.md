@@ -16,7 +16,9 @@
     grows, `showValues` writes each value inside its slice and `centerContent` fills the hole.
   - `JchuPieChart`: the same without the hole, with the rounded slices meeting in the middle.
   - `JchuSectorAnnotation`: labels outside a donut or pie chart (`annotations`), joined to a slice by a dotted line that
-    starts at its start, middle or end (`JchuAnnotationAnchor`); the chart leaves room for the widest label.
+    starts at its start, middle or end (`JchuAnnotationAnchor`); the chart leaves room for the widest label and
+    pushes apart labels that would overlap, joining them to their line with a dotted elbow. Slices too thin for the full
+    gap and corners shrink both instead of disappearing.
   - `JchuRingsChart`: concentric activity rings with rounded ends and a gradient that darkens towards the start; they
     fill one after another and a ring past 1 wraps around over itself.
   - Selection is hoisted (`selectedIndex` and `onSelectedIndexChange`) so the selected value can be shown elsewhere;

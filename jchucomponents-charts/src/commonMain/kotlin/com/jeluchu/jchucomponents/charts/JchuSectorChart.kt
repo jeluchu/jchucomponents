@@ -85,8 +85,17 @@ internal fun DrawScope.drawRoundedSector(
         }
         return
     }
-    val corner = cornerRadius.coerceIn(0f, if (innerRadius <= 0f) outerRadius / 3f else thickness / 2f - 0.5f).coerceAtLeast(0f)
-    val offset = gap / 2f + corner
+    var corner = cornerRadius.coerceIn(0f, if (innerRadius <= 0f) outerRadius / 3f else thickness / 2f - 0.5f).coerceAtLeast(0f)
+    var gapWidth = gap
+    // A thin slice has no room for the full gap and corners: shrink both with it, so it stays visible.
+    val room = (if (innerRadius > 0f) innerRadius else outerRadius) * sin((span / 2f).toRadiansF())
+    val wanted = gapWidth / 2f + corner
+    if (wanted > room * 0.7f && wanted > 0f) {
+        val scale = room * 0.7f / wanted
+        corner *= scale
+        gapWidth *= scale
+    }
+    val offset = gapWidth / 2f + corner
     val ro = outerRadius - corner
     val ri = innerRadius + corner
     if (ro <= 0f || offset >= ro) return
@@ -274,8 +283,9 @@ internal fun JchuSectorChart(
                     from += JchuChartMath.fraction(slice.value.coerceAtLeast(0.0), total) * 360f
                     begin
                 }
-                annotations.forEach { note ->
-                    val slice = slices.getOrNull(note.sliceIndex) ?: return@forEach
+                class Placed(val slice: Int, val angle: Float, val lineEnd: Offset, val text: androidx.compose.ui.text.TextLayoutResult, var y: Float)
+                val placed = annotations.mapNotNull { note ->
+                    val slice = slices.getOrNull(note.sliceIndex) ?: return@mapNotNull null
                     val span = JchuChartMath.fraction(slice.value.coerceAtLeast(0.0), total) * 360f
                     val angle = when (note.anchor) {
                         JchuAnnotationAnchor.Start -> starts[note.sliceIndex]
@@ -283,20 +293,39 @@ internal fun JchuSectorChart(
                         JchuAnnotationAnchor.End -> starts[note.sliceIndex] + span
                     }.toRadiansF()
                     val reach = outer + grow * focus[note.sliceIndex].value
-                    val begin = Offset(center.x + (reach + 3.dp.toPx()) * cos(angle), center.y + (reach + 3.dp.toPx()) * sin(angle))
                     val end = Offset(center.x + (reach + AnnotationLine.toPx()) * cos(angle), center.y + (reach + AnnotationLine.toPx()) * sin(angle))
-                    drawLine(
-                        color = annotationColor.copy(alpha = annotationColor.alpha * alpha),
-                        start = begin,
-                        end = end,
-                        strokeWidth = 2.dp.toPx(),
-                        cap = StrokeCap.Round,
-                        pathEffect = dotted,
-                    )
-                    val text = textMeasurer.measure(note.text, annotationStyle)
+                    Placed(note.sliceIndex, angle, end, textMeasurer.measure(note.text, annotationStyle), end.y)
+                }
+                // Labels on the same side that would overlap are pushed apart vertically, keeping their order.
+                val spacing = 2.dp.toPx()
+                for (right in listOf(true, false)) {
+                    val side = placed.filter { (cos(it.angle) >= 0f) == right }.sortedBy { it.lineEnd.y }
+                    for (k in 1 until side.size) {
+                        side[k].y = maxOf(side[k].y, side[k - 1].y + side[k - 1].text.size.height + spacing)
+                    }
+                    if (side.isNotEmpty()) {
+                        val limit = size.height - side.last().text.size.height / 2f
+                        if (side.last().y > limit) {
+                            side.last().y = limit
+                            for (k in side.size - 2 downTo 0) {
+                                side[k].y = minOf(side[k].y, side[k + 1].y - side[k].text.size.height - spacing)
+                            }
+                        }
+                    }
+                }
+                placed.forEach { item ->
+                    val color = annotationColor.copy(alpha = annotationColor.alpha * alpha)
+                    val reach = outer + grow * focus[item.slice].value
+                    val begin = Offset(center.x + (reach + 3.dp.toPx()) * cos(item.angle), center.y + (reach + 3.dp.toPx()) * sin(item.angle))
+                    drawLine(color, begin, item.lineEnd, strokeWidth = 2.dp.toPx(), cap = StrokeCap.Round, pathEffect = dotted)
+                    val anchor = Offset(item.lineEnd.x, item.y)
+                    // A label that had to move keeps a dotted elbow to its line.
+                    if (kotlin.math.abs(item.y - item.lineEnd.y) > 1f) {
+                        drawLine(color, item.lineEnd, anchor, strokeWidth = 2.dp.toPx(), cap = StrokeCap.Round, pathEffect = dotted)
+                    }
                     val gapToLine = 4.dp.toPx()
-                    val x = if (cos(angle) >= 0f) end.x + gapToLine else end.x - gapToLine - text.size.width
-                    drawText(text, topLeft = Offset(x, end.y - text.size.height / 2f), alpha = alpha)
+                    val x = if (cos(item.angle) >= 0f) anchor.x + gapToLine else anchor.x - gapToLine - item.text.size.width
+                    drawText(item.text, topLeft = Offset(x, anchor.y - item.text.size.height / 2f), alpha = alpha)
                 }
             }
         }
