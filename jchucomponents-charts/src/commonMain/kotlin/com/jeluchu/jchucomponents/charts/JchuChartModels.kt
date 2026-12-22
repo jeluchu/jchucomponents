@@ -22,6 +22,20 @@ public data class JchuDonutSlice(
     val color: Color,
 )
 
+/** Where along a slice an annotation points: its start, its middle or its end (clockwise). */
+public enum class JchuAnnotationAnchor { Start, Middle, End }
+
+/**
+ * A label drawn outside a [JchuDonutChart] or [JchuPieChart], joined to the slice at [sliceIndex] by a dotted
+ * line that starts at the [anchor] angle of the slice.
+ */
+@Immutable
+public data class JchuSectorAnnotation(
+    val sliceIndex: Int,
+    val text: String,
+    val anchor: JchuAnnotationAnchor = JchuAnnotationAnchor.Middle,
+)
+
 /** Colours of the bar and line charts. */
 @Immutable
 public data class JchuChartColors(

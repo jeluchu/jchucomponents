@@ -34,6 +34,8 @@ import com.jeluchu.composer.core.ui.theme.milky
 import com.jeluchu.composer.core.ui.theme.primary
 import com.jeluchu.composer.core.ui.theme.secondary
 import com.jeluchu.composer.core.utils.Names
+import com.jeluchu.jchucomponents.charts.JchuAnnotationAnchor
+import com.jeluchu.jchucomponents.charts.JchuSectorAnnotation
 import com.jeluchu.jchucomponents.charts.JchuBarChart
 import com.jeluchu.jchucomponents.charts.JchuChartColors
 import com.jeluchu.jchucomponents.charts.JchuChartPoint
@@ -158,6 +160,19 @@ private fun Charts(onBack: () -> Unit) =
                                 fontWeight = FontWeight.Black,
                             )
                         },
+                    )
+                }
+            }
+
+            ChartCard(title = "Donut with annotations", value = "Running total") {
+                Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    JchuDonutChart(
+                        slices = slices,
+                        modifier = Modifier.fillMaxWidth(),
+                        annotations = slices.indices.map { i ->
+                            JchuSectorAnnotation(i, slices.take(i + 1).sumOf { it.value }.toInt().toString(), JchuAnnotationAnchor.End)
+                        },
+                        annotationColor = milky,
                     )
                 }
             }

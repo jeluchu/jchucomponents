@@ -18,6 +18,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.jeluchu.jchucomponents.charts.JchuAnnotationAnchor
+import com.jeluchu.jchucomponents.charts.JchuSectorAnnotation
 import com.jeluchu.jchucomponents.charts.JchuBarChart
 import com.jeluchu.jchucomponents.charts.JchuChartColors
 import com.jeluchu.jchucomponents.charts.JchuChartPoint
@@ -126,6 +128,33 @@ JchuDonutChart(
                         }
                     )
                 }
+            }
+        },
+        Demo(
+            "Charts", "JchuSectorAnnotation", "Compose", "Labels outside a donut or pie chart, joined to a slice by a dotted line that starts at its start, middle or end.",
+            """JchuDonutChart(
+    slices = slices,
+    annotations = slices.indices.map { i ->
+        JchuSectorAnnotation(i, runningTotal(i).toString(), JchuAnnotationAnchor.End)
+    }
+)"""
+        ) {
+            val p = LocalPalette.current
+            val slices = listOf(
+                JchuDonutSlice("Food", 45.0, Color(0xFF66BB6A)),
+                JchuDonutSlice("Shops", 30.0, Color(0xFFFFA726)),
+                JchuDonutSlice("Services", 15.0, Color(0xFF42A5F5)),
+                JchuDonutSlice("Other", 10.0, Color(0xFFAB47BC))
+            )
+            Box(Modifier.widthIn(max = 360.dp).fillMaxWidth(), contentAlignment = Alignment.Center) {
+                JchuDonutChart(
+                    slices = slices,
+                    trackColor = p.line,
+                    annotations = slices.indices.map { i ->
+                        JchuSectorAnnotation(i, slices.take(i + 1).sumOf { it.value }.toInt().toString(), JchuAnnotationAnchor.End)
+                    },
+                    annotationColor = p.muted
+                )
             }
         },
         Demo(

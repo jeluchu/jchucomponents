@@ -33,6 +33,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.jeluchu.jchucomponents.charts.JchuAnnotationAnchor
+import com.jeluchu.jchucomponents.charts.JchuSectorAnnotation
 import com.jeluchu.jchucomponents.charts.JchuBarChart
 import com.jeluchu.jchucomponents.charts.JchuChartColors
 import com.jeluchu.jchucomponents.charts.JchuChartPoint
@@ -125,6 +127,18 @@ private fun ChartsDemoContent(onBack: () -> Unit) {
                             fontWeight = FontWeight.Black,
                         )
                     },
+                )
+            }
+        }
+        ChartCard("Donut with annotations", "Running total") {
+            Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                JchuDonutChart(
+                    slices = slices,
+                    modifier = Modifier.fillMaxWidth(),
+                    annotations = slices.indices.map { i ->
+                        JchuSectorAnnotation(i, slices.take(i + 1).sumOf { it.value }.toInt().toString(), JchuAnnotationAnchor.End)
+                    },
+                    annotationColor = MaterialTheme.colorScheme.onSurface,
                 )
             }
         }

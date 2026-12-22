@@ -11,7 +11,8 @@ import androidx.compose.ui.unit.dp
  * Donut chart in the style of Apple's `SectorMark`: every slice is a ring sector with rounded corners
  * ([cornerRadius]) and a thin gap ([gap]) between neighbours. The slices sweep in clockwise, a tapped slice grows
  * and tapping it again or the empty space clears it. [centerContent] is drawn in the hole (the total, or the
- * selected slice). With [showValues] each slice shows its value when it is wide enough. Selection is hoisted like
+ * selected slice). With [showValues] each slice shows its value when it is wide enough, and [annotations] put
+ * labels outside the ring, joined to a slice by a dotted line. Selection is hoisted like
  * in the other charts.
  */
 @Composable
@@ -27,6 +28,8 @@ public fun JchuDonutChart(
     showValues: Boolean = false,
     valueFormatter: (Double) -> String = ::jchuDefaultValueFormat,
     valueColor: Color = Color.White,
+    annotations: List<JchuSectorAnnotation> = emptyList(),
+    annotationColor: Color = Color.Gray,
     centerContent: (@Composable BoxScope.() -> Unit)? = null,
     contentDescription: String? = null,
 ) {
@@ -42,6 +45,8 @@ public fun JchuDonutChart(
         showValues = showValues,
         valueFormatter = valueFormatter,
         valueColor = valueColor,
+        annotations = annotations,
+        annotationColor = annotationColor,
         centerContent = centerContent,
         contentDescription = contentDescription,
     )
@@ -62,6 +67,8 @@ public fun JchuPieChart(
     showValues: Boolean = false,
     valueFormatter: (Double) -> String = ::jchuDefaultValueFormat,
     valueColor: Color = Color.White,
+    annotations: List<JchuSectorAnnotation> = emptyList(),
+    annotationColor: Color = Color.Gray,
     contentDescription: String? = null,
 ) {
     JchuSectorChart(
@@ -76,6 +83,8 @@ public fun JchuPieChart(
         showValues = showValues,
         valueFormatter = valueFormatter,
         valueColor = valueColor,
+        annotations = annotations,
+        annotationColor = annotationColor,
         centerContent = null,
         contentDescription = contentDescription,
     )

@@ -24,6 +24,9 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -46,6 +49,7 @@ import kotlin.math.sin
 import kotlin.math.sqrt
 
 private val GrowOnSelect = 6.dp
+private val AnnotationLine = 16.dp
 
 private fun Double.toRadians(): Double = this * PI / 180.0
 private fun Float.toRadiansF(): Float = (this * PI / 180.0).toFloat()
@@ -136,6 +140,8 @@ internal fun JchuSectorChart(
     showValues: Boolean,
     valueFormatter: (Double) -> String,
     valueColor: Color,
+    annotations: List<JchuSectorAnnotation>,
+    annotationColor: Color,
     centerContent: (@Composable BoxScope.() -> Unit)?,
     contentDescription: String?,
 ) {
@@ -166,6 +172,17 @@ internal fun JchuSectorChart(
     }
     val textMeasurer = rememberTextMeasurer()
     val valueStyle = remember(valueColor) { TextStyle(color = valueColor, fontSize = 12.sp, fontWeight = FontWeight.SemiBold) }
+    val annotationStyle = remember(annotationColor) { TextStyle(color = annotationColor, fontSize = 12.sp, fontWeight = FontWeight.Medium) }
+    val density = LocalDensity.current
+    // Room kept around the ring: enough for a slice to grow and, with annotations, for a line and the widest text.
+    val inset = remember(annotations, annotationStyle, density) {
+        if (annotations.isEmpty()) {
+            GrowOnSelect
+        } else {
+            val widest = annotations.maxOf { textMeasurer.measure(it.text, annotationStyle).size.width }
+            GrowOnSelect + with(density) { widest.toDp() } + AnnotationLine + 12.dp
+        }
+    }
 
     Box(
         contentAlignment = Alignment.Center,
@@ -181,14 +198,14 @@ internal fun JchuSectorChart(
             modifier = Modifier
                 .fillMaxWidth()
                 .aspectRatio(1f)
-                .pointerInput(slices, total, thickness) {
+                .pointerInput(slices, total, thickness, inset) {
                     detectTapGestures { offset ->
                         val c = Offset(size.width / 2f, size.height / 2f)
                         val dx = offset.x - c.x
                         val dy = offset.y - c.y
                         val radius = sqrt(dx * dx + dy * dy)
                         val grow = GrowOnSelect.toPx()
-                        val (inner, outer) = sectorRadii(minOf(size.width, size.height).toFloat(), thickness?.toPx(), grow)
+                        val (inner, outer) = sectorRadii(minOf(size.width, size.height).toFloat(), thickness?.toPx(), inset.toPx())
                         if (total <= 0.0 || radius > outer + grow || radius < inner) {
                             currentSelect(null)
                             return@detectTapGestures
@@ -210,7 +227,7 @@ internal fun JchuSectorChart(
                 },
         ) {
             val grow = GrowOnSelect.toPx()
-            val (inner, outer) = sectorRadii(size.minDimension, thickness?.toPx(), grow)
+            val (inner, outer) = sectorRadii(size.minDimension, thickness?.toPx(), inset.toPx())
             val center = Offset(size.width / 2f, size.height / 2f)
             if (trackColor != null && thickness != null) {
                 drawCircle(trackColor, (inner + outer) / 2f, center, style = Stroke(width = outer - inner))
@@ -247,6 +264,40 @@ internal fun JchuSectorChart(
                     }
                 }
                 start += visible
+            }
+            if (annotations.isNotEmpty() && sweep.value > 0.8f) {
+                val alpha = ((sweep.value - 0.8f) / 0.2f).coerceIn(0f, 1f)
+                val dotted = PathEffect.dashPathEffect(floatArrayOf(0.1f, 5.dp.toPx()))
+                var from = -90f
+                val starts = slices.map { slice ->
+                    val begin = from
+                    from += JchuChartMath.fraction(slice.value.coerceAtLeast(0.0), total) * 360f
+                    begin
+                }
+                annotations.forEach { note ->
+                    val slice = slices.getOrNull(note.sliceIndex) ?: return@forEach
+                    val span = JchuChartMath.fraction(slice.value.coerceAtLeast(0.0), total) * 360f
+                    val angle = when (note.anchor) {
+                        JchuAnnotationAnchor.Start -> starts[note.sliceIndex]
+                        JchuAnnotationAnchor.Middle -> starts[note.sliceIndex] + span / 2f
+                        JchuAnnotationAnchor.End -> starts[note.sliceIndex] + span
+                    }.toRadiansF()
+                    val reach = outer + grow * focus[note.sliceIndex].value
+                    val begin = Offset(center.x + (reach + 3.dp.toPx()) * cos(angle), center.y + (reach + 3.dp.toPx()) * sin(angle))
+                    val end = Offset(center.x + (reach + AnnotationLine.toPx()) * cos(angle), center.y + (reach + AnnotationLine.toPx()) * sin(angle))
+                    drawLine(
+                        color = annotationColor.copy(alpha = annotationColor.alpha * alpha),
+                        start = begin,
+                        end = end,
+                        strokeWidth = 2.dp.toPx(),
+                        cap = StrokeCap.Round,
+                        pathEffect = dotted,
+                    )
+                    val text = textMeasurer.measure(note.text, annotationStyle)
+                    val gapToLine = 4.dp.toPx()
+                    val x = if (cos(angle) >= 0f) end.x + gapToLine else end.x - gapToLine - text.size.width
+                    drawText(text, topLeft = Offset(x, end.y - text.size.height / 2f), alpha = alpha)
+                }
             }
         }
         centerContent?.invoke(this)
