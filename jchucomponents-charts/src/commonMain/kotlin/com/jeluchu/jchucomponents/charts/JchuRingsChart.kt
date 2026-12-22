@@ -141,15 +141,19 @@ public fun JchuRingsChart(
                                 }
                             }
                             val closed = part >= 0.999f
+                            // The second lap starts with the colour the first one ends in, so nothing cuts at 12
+                            // o'clock, and brightens towards its head instead.
+                            val startColor = if (lap == 0) dark else ring.color
+                            val headColor = if (lap == 0) ring.color else lerp(ring.color, Color.White, .12f)
                             val sweepDegrees = (part * 360f).coerceAtLeast(0.01f)
                             val capRadius = stroke / 2f
                             // The caps are circles drawn by hand: a round cap at the start would pick up the
                             // gradient's wrapped colour and show as a bright bump next to the dark start.
                             if (lap == 0 && !closed) {
-                                drawCircle(dark, capRadius, Offset(center.x + radius, center.y))
+                                drawCircle(startColor, capRadius, Offset(center.x + radius, center.y))
                             }
                             drawArc(
-                                brush = Brush.sweepGradient(0f to dark, part.coerceAtLeast(0.01f) to ring.color, 1f to ring.color, center = center),
+                                brush = Brush.sweepGradient(0f to startColor, part.coerceAtLeast(0.01f) to headColor, 1f to headColor, center = center),
                                 startAngle = 0f,
                                 sweepAngle = sweepDegrees,
                                 useCenter = false,
@@ -159,7 +163,7 @@ public fun JchuRingsChart(
                             )
                             if (!closed) {
                                 val head = (sweepDegrees).toRadiansDegrees()
-                                drawCircle(ring.color, capRadius, Offset(center.x + radius * cos(head), center.y + radius * sin(head)))
+                                drawCircle(headColor, capRadius, Offset(center.x + radius * cos(head), center.y + radius * sin(head)))
                             }
                             lap++
                         }
