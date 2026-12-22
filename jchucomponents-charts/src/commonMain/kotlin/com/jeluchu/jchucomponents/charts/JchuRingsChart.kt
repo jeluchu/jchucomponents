@@ -1,8 +1,8 @@
 package com.jeluchu.jchucomponents.charts
 
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -22,19 +22,22 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.roundToInt
@@ -57,7 +60,8 @@ public data class JchuRing(
  * Concentric activity rings in the style of Apple's Activity app: each ring fills clockwise from the top with a
  * rounded end and a gradient that darkens towards its start, and the first ring is the outermost. A ring past 1
  * wraps around over itself and its head casts a shadow on the lap below. A ring can carry an icon at its start
- * ([JchuRing.icon], tinted [iconColor]). The rings fill one after another; [centerContent] is drawn in the middle.
+ * ([JchuRing.icon], tinted [iconColor]). The rings fill together, each a little behind the one outside it, with a spring that keeps its velocity when a
+ * value changes mid-animation; [centerContent] is drawn in the middle.
  */
 @Composable
 public fun JchuRingsChart(
@@ -73,10 +77,18 @@ public fun JchuRingsChart(
     val filled = remember(rings.size) { rings.map { Animatable(0f) } }
     val icons = rings.map { ring -> ring.icon?.let { rememberVectorPainter(it) } }
     LaunchedEffect(rings.map { it.progress }) {
-        rings.forEachIndexed { index, ring ->
-            val animation = filled[index]
-            delay(index * 150L)
-            animation.animateTo(ring.progress.coerceAtLeast(0f), tween(durationMillis = 900, easing = FastOutSlowInEasing))
+        // Every ring runs on its own, slightly behind the previous one. A critically damped spring keeps the
+        // velocity when the value changes in the middle of an animation, so it never jerks.
+        coroutineScope {
+            rings.forEachIndexed { index, ring ->
+                launch {
+                    delay(index * 120L)
+                    filled[index].animateTo(
+                        ring.progress.coerceAtLeast(0f),
+                        spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = 45f, visibilityThreshold = 0.0005f),
+                    )
+                }
+            }
         }
     }
     Box(
@@ -116,7 +128,7 @@ public fun JchuRingsChart(
                                 // The head of the second lap shades the first one, so the overlap reads as depth.
                                 val angle = (part * 360f).toRadiansDegrees()
                                 // The shadow falls ahead of the head, on the lap underneath.
-                                val ahead = stroke * 0.5f
+                                val ahead = stroke * 0.35f
                                 val shadow = Offset(
                                     center.x + radius * cos(angle) - ahead * sin(angle),
                                     center.y + radius * sin(angle) + ahead * cos(angle),
@@ -126,18 +138,26 @@ public fun JchuRingsChart(
                                     addOval(Rect(center, radius + stroke / 2f))
                                     addOval(Rect(center, radius - stroke / 2f))
                                 }
+                                // It fades in as the second lap starts, so it never pops into view.
+                                val strength = (part * 12f).coerceAtMost(1f)
                                 clipPath(ringBand) {
-                                    drawCircle(
-                                        brush = Brush.radialGradient(
-                                            0f to Color.Black.copy(alpha = .65f),
-                                            .55f to Color.Black.copy(alpha = .25f),
-                                            1f to Color.Transparent,
-                                            center = shadow,
-                                            radius = stroke * 1.3f,
-                                        ),
-                                        radius = stroke * 1.3f,
-                                        center = shadow,
-                                    )
+                                    // Stretched along the ring, like the soft shadow of the rounded head.
+                                    rotate(angle * 180f / PI.toFloat(), pivot = shadow) {
+                                        scale(1f, 1.7f, pivot = shadow) {
+                                            drawCircle(
+                                                brush = Brush.radialGradient(
+                                                    0f to Color.Black.copy(alpha = .6f * strength),
+                                                    .45f to Color.Black.copy(alpha = .28f * strength),
+                                                    .8f to Color.Black.copy(alpha = .07f * strength),
+                                                    1f to Color.Transparent,
+                                                    center = shadow,
+                                                    radius = stroke * 0.95f,
+                                                ),
+                                                radius = stroke * 0.95f,
+                                                center = shadow,
+                                            )
+                                        }
+                                    }
                                 }
                             }
                             val closed = part >= 0.999f
