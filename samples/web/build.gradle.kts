@@ -24,6 +24,7 @@ kotlin {
         wasmJsMain.dependencies {
             implementation(project(":jchucomponents-ui"))
             implementation(project(":jchucomponents-foundation"))
+            implementation(project(":jchucomponents-charts"))
             implementation(compose.runtime)
             implementation(compose.foundation)
             implementation(compose.material3)

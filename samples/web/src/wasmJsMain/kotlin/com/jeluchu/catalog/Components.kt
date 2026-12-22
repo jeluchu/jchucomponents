@@ -493,7 +493,7 @@ JchuAnimatedBottomSheet(
     )
 }
 
-val demos: List<Demo> by lazy { baseDemos + moreDemos + closeDemos + gapDemos + aboutDemos }
+val demos: List<Demo> by lazy { baseDemos + moreDemos + closeDemos + gapDemos + aboutDemos + chartsDemos }
 
 private const val UiPath = "jchucomponents-ui/src/commonMain/kotlin/com/jeluchu/jchucomponents/ui/composables/"
 
@@ -527,6 +527,11 @@ private val sourceFiles =
         "PreferencesHintCard" to "preferences/PreferencesHintCard.kt", "Type" to "chips/Type.kt", "RemovableChip" to "chips/Chips.kt"
     )
 
+private const val ChartsPath = "jchucomponents-charts/src/commonMain/kotlin/com/jeluchu/jchucomponents/charts/"
+
+private val chartsSourceFiles =
+    mapOf("JchuBarChart" to "JchuBarChart.kt", "JchuLineChart" to "JchuLineChart.kt", "JchuDonutChart" to "JchuDonutChart.kt")
+
 private const val FoundationPath = "jchucomponents-ui/src/commonMain/kotlin/com/jeluchu/jchucomponents/ui/foundation/"
 
 private val foundationSourceFiles =
@@ -541,7 +546,7 @@ private val foundationSourceFiles =
 /** GitHub URL of the file that declares this component. */
 fun Demo.sourceUrl(): String =
     "https://github.com/jeluchu/jchucomponents/blob/main/" +
-        (sourceFiles[name]?.let { UiPath + it } ?: foundationSourceFiles[name]?.let { FoundationPath + it } ?: "jchucomponents-ui")
+        (sourceFiles[name]?.let { UiPath + it } ?: foundationSourceFiles[name]?.let { FoundationPath + it } ?: chartsSourceFiles[name]?.let { ChartsPath + it } ?: "jchucomponents-ui")
 
 private val apiAliases = mapOf("Dividers" to "JchuTextDivider")
 

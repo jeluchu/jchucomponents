@@ -163,7 +163,7 @@ val generateApiLinks =
         group = "documentation"
         description = "Generates ApiLinks.kt: the Dokka page of every public symbol, so catalog links never go stale."
 
-        val libraryRoots = listOf("jchucomponents-ui", "jchucomponents-foundation").map { rootProject.file("$it/src/commonMain") }
+        val libraryRoots = listOf("jchucomponents-ui", "jchucomponents-foundation", "jchucomponents-charts").map { rootProject.file("$it/src/commonMain") }
         val outputDir = layout.buildDirectory.dir("generated/apiLinks")
         val projectDir = rootProject.projectDir
 
