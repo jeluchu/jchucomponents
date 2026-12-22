@@ -13,8 +13,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -55,6 +57,9 @@ public fun JchuDonutChart(
         ownSelection = index
         onSelectedIndexChange?.invoke(index)
     }
+    // The gesture handlers outlive recompositions, so they read the selection through these.
+    val currentSelected by rememberUpdatedState(selected)
+    val currentSelect by rememberUpdatedState(select)
     val total = slices.sumOf { it.value.coerceAtLeast(0.0) }
     val sweep = remember { Animatable(0f) }
     LaunchedEffect(slices) {
@@ -62,11 +67,14 @@ public fun JchuDonutChart(
         sweep.animateTo(1f, tween(durationMillis = 1_000, easing = FastOutSlowInEasing))
     }
     val focus = slices.indices.map { index ->
-        animateFloatAsState(
-            targetValue = if (selected == index) 1f else 0f,
-            animationSpec = tween(durationMillis = 240),
-            label = "donut-slice-$index",
-        )
+        // Keyed by slice, so a change in the number of slices does not shift the animation states.
+        key(index) {
+            animateFloatAsState(
+                targetValue = if (selected == index) 1f else 0f,
+                animationSpec = tween(durationMillis = 240),
+                label = "donut-slice-$index",
+            )
+        }
     }
 
     Box(
@@ -91,7 +99,7 @@ public fun JchuDonutChart(
                         val radius = sqrt(dx * dx + dy * dy)
                         val outer = minOf(size.width, size.height) / 2f
                         if (total <= 0.0 || radius > outer || radius < outer - thickness.toPx() * 1.6f) {
-                            select(null)
+                            currentSelect(null)
                             return@detectTapGestures
                         }
                         // Angle clockwise from 12 o'clock, in 0..360.
@@ -101,12 +109,12 @@ public fun JchuDonutChart(
                         for ((index, slice) in slices.withIndex()) {
                             val span = JchuChartMath.fraction(slice.value.coerceAtLeast(0.0), total) * 360f
                             if (angle >= start && angle < start + span) {
-                                select(if (selected == index) null else index)
+                                currentSelect(if (currentSelected == index) null else index)
                                 return@detectTapGestures
                             }
                             start += span
                         }
-                        select(null)
+                        currentSelect(null)
                     }
                 },
         ) {

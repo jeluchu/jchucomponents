@@ -19,6 +19,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -77,6 +78,9 @@ public fun JchuBarChart(
         ownSelection = index
         onSelectedIndexChange?.invoke(index)
     }
+    // The gesture handlers outlive recompositions, so they read the selection through these.
+    val currentSelected by rememberUpdatedState(selected)
+    val currentSelect by rememberUpdatedState(select)
 
     val values = points.map { it.value.coerceAtLeast(0.0) }
     val maxScale = JchuChartMath.niceMax(values.max())
@@ -141,14 +145,14 @@ public fun JchuBarChart(
                         val plotWidth = size.width - axisWidthPx
                         if (offset.x <= plotWidth) {
                             val index = JchuChartMath.slotIndexAt(offset.x, plotWidth, points.size)
-                            select(if (selected == index) null else index)
+                            currentSelect(if (currentSelected == index) null else index)
                         }
                     }
                 }
                 .pointerInput(points.size) {
                     detectHorizontalDragGestures { change, _ ->
                         val plotWidth = size.width - axisWidthPx
-                        select(JchuChartMath.slotIndexAt(change.position.x, plotWidth, points.size))
+                        currentSelect(JchuChartMath.slotIndexAt(change.position.x, plotWidth, points.size))
                     }
                 },
         ) {
