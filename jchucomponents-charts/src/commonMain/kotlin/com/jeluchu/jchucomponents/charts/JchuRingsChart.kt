@@ -106,7 +106,7 @@ public fun JchuRingsChart(
                 drawCircle(ring.color.copy(alpha = trackAlpha), radius, center, style = Stroke(width = stroke))
                 val progress = filled[index].value
                 if (progress > 0f) {
-                    val dark = lerp(ring.color, Color.Black, .14f)
+                    val dark = lerp(ring.color, Color.Black, .12f)
                     // Starts at 3 o'clock, so it is turned up to 12 o'clock.
                     rotate(-90f, pivot = center) {
                         var lap = 0
@@ -140,15 +140,27 @@ public fun JchuRingsChart(
                                     )
                                 }
                             }
+                            val closed = part >= 0.999f
+                            val sweepDegrees = (part * 360f).coerceAtLeast(0.01f)
+                            val capRadius = stroke / 2f
+                            // The caps are circles drawn by hand: a round cap at the start would pick up the
+                            // gradient's wrapped colour and show as a bright bump next to the dark start.
+                            if (lap == 0 && !closed) {
+                                drawCircle(dark, capRadius, Offset(center.x + radius, center.y))
+                            }
                             drawArc(
-                                brush = Brush.sweepGradient(0f to dark, part.coerceAtLeast(0.01f) to lerp(ring.color, Color.White, .08f), 1f to ring.color, center = center),
+                                brush = Brush.sweepGradient(0f to dark, part.coerceAtLeast(0.01f) to ring.color, 1f to ring.color, center = center),
                                 startAngle = 0f,
-                                sweepAngle = (part * 360f).coerceAtLeast(0.01f),
+                                sweepAngle = sweepDegrees,
                                 useCenter = false,
                                 topLeft = topLeft,
                                 size = arcSize,
-                                style = Stroke(width = stroke, cap = StrokeCap.Round),
+                                style = Stroke(width = stroke, cap = StrokeCap.Butt),
                             )
+                            if (!closed) {
+                                val head = (sweepDegrees).toRadiansDegrees()
+                                drawCircle(ring.color, capRadius, Offset(center.x + radius * cos(head), center.y + radius * sin(head)))
+                            }
                             lap++
                         }
                     }
