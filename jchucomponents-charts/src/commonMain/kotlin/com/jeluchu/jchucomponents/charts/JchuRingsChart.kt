@@ -85,7 +85,7 @@ public fun JchuRingsChart(
                     delay(index * 120L)
                     filled[index].animateTo(
                         ring.progress.coerceAtLeast(0f),
-                        spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = 45f, visibilityThreshold = 0.0005f),
+                        spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = 22f, visibilityThreshold = 0.0005f),
                     )
                 }
             }
