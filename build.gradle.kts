@@ -47,6 +47,7 @@ dependencies {
     dokka(project(":jchucomponents-config"))
     dokka(project(":jchucomponents-monitoring"))
     dokka(project(":jchucomponents-qr"))
+    dokka(project(":jchucomponents-charts"))
     dokka(project(":jchucomponents-room"))
     dokka(project(":jchucomponents-supabase"))
     dokka(project(":jchucomponents-ui"))

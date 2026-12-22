@@ -59,6 +59,7 @@ include(
         ":jchucomponents-navigation3",
         ":jchucomponents-android",
         ":jchucomponents-qr",
+        ":jchucomponents-charts",
         ":jchucomponents-pay",
         ":jchucomponents-prefs",
         ":jchucomponents-room",
