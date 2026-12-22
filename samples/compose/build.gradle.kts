@@ -33,6 +33,7 @@ kotlin {
             implementation(project(":jchucomponents-qr"))
             implementation(project(":jchucomponents-pdf"))
             implementation(project(":jchucomponents-web"))
+            implementation(project(":jchucomponents-charts"))
             implementation(compose.runtime)
             implementation(compose.foundation)
             implementation(compose.material3)

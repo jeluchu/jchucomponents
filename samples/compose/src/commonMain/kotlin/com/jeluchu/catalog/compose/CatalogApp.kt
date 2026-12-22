@@ -32,6 +32,8 @@ fun CatalogApp() {
 
     var showQr by rememberSaveable { mutableStateOf(false) }
 
+    var showCharts by rememberSaveable { mutableStateOf(false) }
+
     var subscribed by rememberSaveable { mutableStateOf(false) }
     var paywall by rememberSaveable { mutableStateOf<String?>(null) }
 
@@ -42,6 +44,10 @@ fun CatalogApp() {
             return@MaterialTheme
         }
         val openPaywall: (Any) -> Unit = { paywall = it.toString() }
+        if (showCharts) {
+            ChartsDemoScreen(onBack = { showCharts = false })
+            return@MaterialTheme
+        }
         if (showAbout) {
             AboutDemoScreen(onBack = { showAbout = false })
             return@MaterialTheme
@@ -83,6 +89,7 @@ fun CatalogApp() {
             WebDemo(onOpen = { showWeb = true })
             VideoDemo(onOpen = { showVideo = true })
             QrDemo(onOpen = { showQr = true })
+            ChartsDemo(onOpen = { showCharts = true })
             AboutDemo(onOpen = { showAbout = true })
         }
     }
