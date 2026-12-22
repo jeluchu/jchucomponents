@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 3.0.0-beta11 - 2026-12-22
 
 ### Added
 
@@ -15,16 +15,15 @@
     corners (`cornerRadius`) and a thin, even gap between neighbours (`gap`); slices sweep in clockwise, a tapped slice
     grows, `showValues` writes each value inside its slice and `centerContent` fills the hole.
   - `JchuPieChart`: the same without the hole, with the rounded slices meeting in the middle.
-  - `JchuRingsChart`: a ring can carry an icon at its start (`JchuRing.icon`, tinted with `iconColor`), and the head of a
-    ring that wraps past 100% casts a soft shadow, stretched along the ring and faded in as the lap starts, ahead of it on the lap below. Without `thickness` the rings size
-    themselves to leave a hole of about a third of the radius, like Apple's.
   - `JchuSectorAnnotation`: labels outside a donut or pie chart (`annotations`), joined to a slice by a dotted line that
     starts at its start, middle or end (`JchuAnnotationAnchor`); the chart leaves room for the widest label and
     pushes apart labels that would overlap, joining them to their line with a dotted elbow. Slices too thin for the full
     gap and corners shrink both instead of disappearing.
-  - `JchuRingsChart`: concentric activity rings with rounded ends and a gradient that darkens towards the start; they
-    fill together, each a little behind the previous one, with a spring that keeps its velocity if a value changes
-    mid-animation, and a ring past 1 wraps around over itself.
+  - `JchuRingsChart`: concentric activity rings in the style of Apple's Activity app. They have rounded ends and a
+    gradient that darkens towards the start, a ring past 1 wraps around over itself and its head casts a soft shadow
+    on the lap below. A ring can carry an icon at its start (`JchuRing.icon`, tinted with `iconColor`). Without
+    `thickness` the rings size themselves to leave a hole of about a third of the radius. They fill together, each a
+    little behind the previous one, with a spring that keeps its velocity if a value changes mid-animation.
   - Selection is hoisted (`selectedIndex` and `onSelectedIndexChange`) so the selected value can be shown elsewhere;
     without them each chart keeps its own. Colours come from `JchuChartColors` and values are formatted by the caller.
   - `JchuChartMath` exposes the pure helpers behind them: tidy scale maximum, average from the first active slot and
