@@ -39,6 +39,9 @@ import com.jeluchu.jchucomponents.charts.JchuChartPoint
 import com.jeluchu.jchucomponents.charts.JchuDonutChart
 import com.jeluchu.jchucomponents.charts.JchuDonutSlice
 import com.jeluchu.jchucomponents.charts.JchuLineChart
+import com.jeluchu.jchucomponents.charts.JchuPieChart
+import com.jeluchu.jchucomponents.charts.JchuRing
+import com.jeluchu.jchucomponents.charts.JchuRingsChart
 
 private val Months = listOf("E", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D")
 private val Sales = listOf(40.0, 0.0, 120.0, 60.0, 0.0, 210.0, 90.0, 15.0, 300.0, 75.0, 160.0, 95.0)
@@ -66,6 +69,7 @@ private fun ChartsDemoContent(onBack: () -> Unit) {
     var barSelection by remember { mutableStateOf<Int?>(null) }
     var lineSelection by remember { mutableStateOf<Int?>(null) }
     var donutSelection by remember { mutableStateOf<Int?>(null) }
+    var pieSelection by remember { mutableStateOf<Int?>(null) }
     val values = if (empty) List(12) { 0.0 } else Sales
     val colors = JchuChartColors.from(primary = if (isSystemInDarkTheme()) Color(0xFF81C784) else Color(0xFF2E7D32), content = MaterialTheme.colorScheme.onSurface)
     val slices = listOf(
@@ -113,6 +117,7 @@ private fun ChartsDemoContent(onBack: () -> Unit) {
                     modifier = Modifier.fillMaxWidth(.7f),
                     selectedIndex = donutSelection,
                     onSelectedIndexChange = { donutSelection = it },
+                    showValues = true,
                     centerContent = {
                         Text(
                             text = donutSelection?.let { "${slices[it].value.toInt()}%" } ?: "100%",
@@ -120,6 +125,29 @@ private fun ChartsDemoContent(onBack: () -> Unit) {
                             fontWeight = FontWeight.Black,
                         )
                     },
+                )
+            }
+        }
+        ChartCard("Pie chart", pieSelection?.let { slices[it].label } ?: "Tap a slice") {
+            Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                JchuPieChart(
+                    slices = slices,
+                    modifier = Modifier.fillMaxWidth(.7f),
+                    selectedIndex = pieSelection,
+                    onSelectedIndexChange = { pieSelection = it },
+                    showValues = true,
+                )
+            }
+        }
+        ChartCard("Activity rings", "Move 80%") {
+            Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                JchuRingsChart(
+                    rings = listOf(
+                        JchuRing("Move", .8f, Color(0xFFFF2D6F)),
+                        JchuRing("Exercise", 1.15f, Color(0xFF9DF700)),
+                        JchuRing("Stand", .55f, Color(0xFF00E5E0)),
+                    ),
+                    modifier = Modifier.fillMaxWidth(.7f),
                 )
             }
         }

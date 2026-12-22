@@ -60,7 +60,8 @@ public final class com/jeluchu/jchucomponents/charts/JchuChartPoint {
 }
 
 public final class com/jeluchu/jchucomponents/charts/JchuDonutChartKt {
-	public static final fun JchuDonutChart-Y6xPZig (Ljava/util/List;Landroidx/compose/ui/Modifier;Ljava/lang/Integer;Lkotlin/jvm/functions/Function1;FFJLkotlin/jvm/functions/Function3;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun JchuDonutChart-166v35k (Ljava/util/List;Landroidx/compose/ui/Modifier;Ljava/lang/Integer;Lkotlin/jvm/functions/Function1;FFFJZLkotlin/jvm/functions/Function1;JLkotlin/jvm/functions/Function3;Ljava/lang/String;Landroidx/compose/runtime/Composer;III)V
+	public static final fun JchuPieChart-G5Jr4HE (Ljava/util/List;Landroidx/compose/ui/Modifier;Ljava/lang/Integer;Lkotlin/jvm/functions/Function1;FFZLkotlin/jvm/functions/Function1;JLjava/lang/String;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class com/jeluchu/jchucomponents/charts/JchuDonutSlice {
@@ -81,5 +82,25 @@ public final class com/jeluchu/jchucomponents/charts/JchuDonutSlice {
 
 public final class com/jeluchu/jchucomponents/charts/JchuLineChartKt {
 	public static final fun JchuLineChart-gMrHQkA (Ljava/util/List;Lcom/jeluchu/jchucomponents/charts/JchuChartColors;Landroidx/compose/ui/Modifier;Ljava/lang/Integer;Lkotlin/jvm/functions/Function1;ZLkotlin/jvm/functions/Function1;FLjava/lang/String;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/jeluchu/jchucomponents/charts/JchuRing {
+	public static final field $stable I
+	public synthetic fun <init> (Ljava/lang/String;FJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()F
+	public final fun component3-0d7_KjU ()J
+	public final fun copy-mxwnekA (Ljava/lang/String;FJ)Lcom/jeluchu/jchucomponents/charts/JchuRing;
+	public static synthetic fun copy-mxwnekA$default (Lcom/jeluchu/jchucomponents/charts/JchuRing;Ljava/lang/String;FJILjava/lang/Object;)Lcom/jeluchu/jchucomponents/charts/JchuRing;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getColor-0d7_KjU ()J
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getProgress ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/jeluchu/jchucomponents/charts/JchuRingsChartKt {
+	public static final fun JchuRingsChart-aC-nel8 (Ljava/util/List;Landroidx/compose/ui/Modifier;FFFLkotlin/jvm/functions/Function3;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
 }
 

@@ -24,6 +24,9 @@ import com.jeluchu.jchucomponents.charts.JchuChartPoint
 import com.jeluchu.jchucomponents.charts.JchuDonutChart
 import com.jeluchu.jchucomponents.charts.JchuDonutSlice
 import com.jeluchu.jchucomponents.charts.JchuLineChart
+import com.jeluchu.jchucomponents.charts.JchuPieChart
+import com.jeluchu.jchucomponents.charts.JchuRing
+import com.jeluchu.jchucomponents.charts.JchuRingsChart
 
 private val chartMonths = listOf("J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D")
 private val chartSales = listOf(40.0, 0.0, 120.0, 60.0, 0.0, 210.0, 90.0, 15.0, 300.0, 75.0, 160.0, 95.0)
@@ -90,13 +93,14 @@ JchuLineChart(
             }
         },
         Demo(
-            "Charts", "JchuDonutChart", "Compose", "Donut chart with rounded slice ends: slices sweep in clockwise, a tapped slice grows and centerContent fills the hole.",
+            "Charts", "JchuDonutChart", "Compose", "Donut chart in the style of Apple's SectorMark: ring sectors with rounded corners and a thin gap, values inside the slices, a tapped slice grows and centerContent fills the hole.",
             """var selected by remember { mutableStateOf<Int?>(null) }
 
 JchuDonutChart(
     slices = listOf(JchuDonutSlice("Food", 45.0, green), JchuDonutSlice("Shops", 30.0, orange)),
     selectedIndex = selected,
     onSelectedIndexChange = { selected = it },
+    showValues = true,
     centerContent = { Text(selected?.let { "${'$'}{slices[it].value}%" } ?: "100%") }
 )"""
         ) {
@@ -115,10 +119,62 @@ JchuDonutChart(
                         slices = slices,
                         selectedIndex = selected,
                         onSelectedIndexChange = { selected = it },
+                        showValues = true,
                         trackColor = p.line,
                         centerContent = {
                             Text(selected?.let { "${slices[it].value.toInt()}%" } ?: "100%", color = p.fg, fontSize = 24.sp, fontWeight = FontWeight.Black)
                         }
+                    )
+                }
+            }
+        },
+        Demo(
+            "Charts", "JchuPieChart", "Compose", "Pie chart in the style of Apple's SectorMark: rounded slices that meet in the middle with a thin gap, with values inside and selection.",
+            """var selected by remember { mutableStateOf<Int?>(null) }
+
+JchuPieChart(
+    slices = slices,
+    selectedIndex = selected,
+    onSelectedIndexChange = { selected = it },
+    showValues = true
+)"""
+        ) {
+            val p = LocalPalette.current
+            var selected by remember { mutableStateOf<Int?>(null) }
+            val slices = listOf(
+                JchuDonutSlice("Food", 5.5, Color(0xFF8DD3C7)),
+                JchuDonutSlice("Shops", 4.7, Color(0xFFFFFFB3)),
+                JchuDonutSlice("Services", 4.0, Color(0xFFBEBADA)),
+                JchuDonutSlice("Travel", 3.2, Color(0xFFFB8072)),
+                JchuDonutSlice("Other", 2.4, Color(0xFF80B1D3))
+            )
+            Column(Modifier.widthIn(max = 320.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(selected?.let { slices[it].label } ?: "Tap a slice", color = p.fg, fontSize = 28.sp, fontWeight = FontWeight.Black)
+                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    JchuPieChart(slices = slices, selectedIndex = selected, onSelectedIndexChange = { selected = it }, showValues = true, valueColor = Color(0xFF1F2A23))
+                }
+            }
+        },
+        Demo(
+            "Charts", "JchuRingsChart", "Compose", "Concentric activity rings in the style of Apple's Activity app: rounded ends, a gradient that darkens towards the start and rings that wrap past 100%.",
+            """JchuRingsChart(
+    rings = listOf(
+        JchuRing("Move", .8f, pink),
+        JchuRing("Exercise", 1.15f, green),
+        JchuRing("Stand", .55f, cyan)
+    )
+)"""
+        ) {
+            val p = LocalPalette.current
+            Column(Modifier.widthIn(max = 320.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("Move 80%", color = p.fg, fontSize = 28.sp, fontWeight = FontWeight.Black)
+                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    JchuRingsChart(
+                        rings = listOf(
+                            JchuRing("Move", .8f, Color(0xFFFF2D6F)),
+                            JchuRing("Exercise", 1.15f, Color(0xFF9DF700)),
+                            JchuRing("Stand", .55f, Color(0xFF00E5E0))
+                        )
                     )
                 }
             }

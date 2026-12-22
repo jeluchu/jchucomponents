@@ -530,7 +530,8 @@ private val sourceFiles =
 private const val ChartsPath = "jchucomponents-charts/src/commonMain/kotlin/com/jeluchu/jchucomponents/charts/"
 
 private val chartsSourceFiles =
-    mapOf("JchuBarChart" to "JchuBarChart.kt", "JchuLineChart" to "JchuLineChart.kt", "JchuDonutChart" to "JchuDonutChart.kt")
+    mapOf("JchuBarChart" to "JchuBarChart.kt", "JchuLineChart" to "JchuLineChart.kt", "JchuDonutChart" to "JchuDonutChart.kt",
+        "JchuPieChart" to "JchuDonutChart.kt", "JchuRingsChart" to "JchuRingsChart.kt")
 
 private const val FoundationPath = "jchucomponents-ui/src/commonMain/kotlin/com/jeluchu/jchucomponents/ui/foundation/"
 

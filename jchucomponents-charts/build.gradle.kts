@@ -10,7 +10,7 @@ plugins {
 }
 
 version = libs.versions.jchucomponents.get()
-description = "Compose Multiplatform statistical charts (Apple-style bar chart, line and area chart, donut chart) with animated drawing, selection and a shared scale, for Android, iOS, JVM desktop and the web (Wasm)."
+description = "Compose Multiplatform statistical charts (Apple-style bar chart, line and area chart, rounded donut and pie charts, activity rings) with animated drawing, selection and a shared scale, for Android, iOS, JVM desktop and the web (Wasm)."
 
 kotlin {
     android {

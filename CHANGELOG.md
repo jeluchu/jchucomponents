@@ -11,8 +11,12 @@
     value is zero, so the chart keeps its height between states.
   - `JchuLineChart`: smooth line chart with an optional gradient area. The line draws itself from left to right and a
     marker snaps to the nearest point.
-  - `JchuDonutChart`: Apple-style donut chart whose slices have rounded ends and sweep in clockwise with a gap between them; a tapped slice grows, and
-    `centerContent` fills the hole.
+  - `JchuDonutChart`: donut chart in the style of Apple's `SectorMark`. Every slice is a ring sector with rounded
+    corners (`cornerRadius`) and a thin, even gap between neighbours (`gap`); slices sweep in clockwise, a tapped slice
+    grows, `showValues` writes each value inside its slice and `centerContent` fills the hole.
+  - `JchuPieChart`: the same without the hole, with the rounded slices meeting in the middle.
+  - `JchuRingsChart`: concentric activity rings with rounded ends and a gradient that darkens towards the start; they
+    fill one after another and a ring past 1 wraps around over itself.
   - Selection is hoisted (`selectedIndex` and `onSelectedIndexChange`) so the selected value can be shown elsewhere;
     without them each chart keeps its own. Colours come from `JchuChartColors` and values are formatted by the caller.
   - `JchuChartMath` exposes the pure helpers behind them: tidy scale maximum, average from the first active slot and

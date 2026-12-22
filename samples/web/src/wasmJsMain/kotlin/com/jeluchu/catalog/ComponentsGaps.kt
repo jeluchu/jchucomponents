@@ -3,6 +3,8 @@
 package com.jeluchu.catalog
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -25,6 +27,7 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import com.jeluchu.jchucomponents.ui.extensions.modifier.pressScale
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -83,6 +86,20 @@ private fun Cell(label: String, color: Color, modifier: Modifier = Modifier) {
 
 val gapDemos: List<Demo> by lazy {
     listOf(
+        Demo(
+            "Gestures", "pressScale", "Compose", "Scales the content down while it is pressed and springs back on release; pair it with a clickable that shares the same interaction source.",
+            """val source = remember { MutableInteractionSource() }
+
+Box(
+    Modifier
+        .pressScale(source, pressedScale = 0.92f)
+        .clickable(interactionSource = source, indication = null) { }
+)"""
+        ) {
+            val p = LocalPalette.current
+            val source = remember { MutableInteractionSource() }
+            Cell("Press and hold me", p.accent, Modifier.pressScale(source, pressedScale = 0.92f).clickable(interactionSource = source, indication = null) { })
+        },
         Demo(
             "Gestures", "ReorderableItem", "Compose", "Reorder LazyColumn items by long-pressing and dragging (reorderable list state).",
             """val data = remember { mutableStateListOf("A", "B", "C") }
