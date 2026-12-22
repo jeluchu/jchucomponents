@@ -10,6 +10,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.filled.KeyboardArrowUp
+import androidx.compose.material.icons.filled.KeyboardDoubleArrowRight
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -196,9 +199,9 @@ private fun Charts(onBack: () -> Unit) =
                 Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                     JchuRingsChart(
                         rings = listOf(
-                            JchuRing("Move", .8f, Color(0xFFFF2D6F)),
-                            JchuRing("Exercise", 1.15f, Color(0xFF9DF700)),
-                            JchuRing("Stand", .55f, Color(0xFF00E5E0)),
+                            JchuRing("Move", .8f, Color(0xFFFF2D6F), Icons.AutoMirrored.Filled.ArrowForward),
+                            JchuRing("Exercise", 1.15f, Color(0xFF9DF700), Icons.Filled.KeyboardDoubleArrowRight),
+                            JchuRing("Stand", .55f, Color(0xFF00E5E0), Icons.Filled.KeyboardArrowUp),
                         ),
                         modifier = Modifier.fillMaxWidth(.7f),
                     )

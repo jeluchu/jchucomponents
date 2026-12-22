@@ -5,6 +5,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.filled.KeyboardArrowUp
+import androidx.compose.material.icons.filled.KeyboardDoubleArrowRight
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.foundation.layout.Row
@@ -188,9 +192,9 @@ JchuPieChart(
             "Charts", "JchuRingsChart", "Compose", "Concentric activity rings in the style of Apple's Activity app: rounded ends, a gradient that darkens towards the start and rings that wrap past 100%.",
             """JchuRingsChart(
     rings = listOf(
-        JchuRing("Move", .8f, pink),
-        JchuRing("Exercise", 1.15f, green),
-        JchuRing("Stand", .55f, cyan)
+        JchuRing("Move", .8f, pink, Icons.AutoMirrored.Filled.ArrowForward),
+        JchuRing("Exercise", 1.15f, green, Icons.Filled.KeyboardDoubleArrowRight),
+        JchuRing("Stand", .55f, cyan, Icons.Filled.KeyboardArrowUp)
     )
 )"""
         ) {
@@ -200,9 +204,9 @@ JchuPieChart(
                 Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                     JchuRingsChart(
                         rings = listOf(
-                            JchuRing("Move", .8f, Color(0xFFFF2D6F)),
-                            JchuRing("Exercise", 1.15f, Color(0xFF9DF700)),
-                            JchuRing("Stand", .55f, Color(0xFF00E5E0))
+                            JchuRing("Move", .8f, Color(0xFFFF2D6F), Icons.AutoMirrored.Filled.ArrowForward),
+                            JchuRing("Exercise", 1.15f, Color(0xFF9DF700), Icons.Filled.KeyboardDoubleArrowRight),
+                            JchuRing("Stand", .55f, Color(0xFF00E5E0), Icons.Filled.KeyboardArrowUp)
                         )
                     )
                 }
