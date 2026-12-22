@@ -28,6 +28,8 @@
   - `JchuChartMath` exposes the pure helpers behind them: tidy scale maximum, average from the first active slot and
     hit testing.
   - The charts describe their data to accessibility services through `JchuChartPoint.description`.
+  - The charts are Compose-only by design: there is no SwiftUI counterpart, and iOS apps use them through Compose
+    Multiplatform.
   - `jchucomponents-bom` constrains the new module and the Android, Compose iOS and web catalogs have a Charts example.
 
 ## 3.0.0-beta10 - 2026-12-20

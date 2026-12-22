@@ -24,7 +24,7 @@ Apple targets are ARM64 only: `iosArm64`, `iosSimulatorArm64` and
 | `jchucomponents-prefs` | ✅ | ✅ | ✅ | ✅ | Multiplatform DataStore preferences |
 | `jchucomponents-pay` | ✅ | ✅ | — | — | Shared RevenueCat purchases for Android and iOS (iOS ARM targets) |
 | `jchucomponents-qr` | ✅ | ✅ | — | ✅ | QR encoding and decoding, a QR code composable and a screen that shows, shares and copies it. QR and barcode camera scanner for Android and iOS with a customizable UI (`JchuScannerScreen`, `@NavigateToScan`, `jchuScannerEntry`); on iOS add `NSCameraUsageDescription` |
-| `jchucomponents-charts` | ✅ | ✅ | — | ✅ | Statistical charts (also on Wasm) with animated drawing and selection: Apple-style bar chart with average line (`JchuBarChart`), smooth line and area chart (`JchuLineChart`) rounded donut and pie charts (`JchuDonutChart`, `JchuPieChart`) and activity rings (`JchuRingsChart`) |
+| `jchucomponents-charts` | ✅ | ✅ | — | ✅ | Statistical charts (also on Wasm) with animated drawing and selection: Apple-style bar chart with average line (`JchuBarChart`), smooth line and area chart (`JchuLineChart`) rounded donut and pie charts (`JchuDonutChart`, `JchuPieChart`) and activity rings (`JchuRingsChart`). Compose only: no SwiftUI counterpart |
 | `jchucomponents-room` | ✅ | ✅ | — | ✅ | Room 3 runtime configuration and SQL migrations |
 | `jchucomponents-supabase` | ✅ | ✅ | ✅ | — | Supabase Auth, database, realtime, Edge Functions and Koin setup |
 | `jchucomponents-android` | ✅ | — | — | — | Android-only utilities: Context and lifecycle extensions, ViewModel base, media player and Google Play in-app updates |
