@@ -32,6 +32,7 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import kotlin.math.PI
@@ -62,8 +63,8 @@ public data class JchuRing(
 public fun JchuRingsChart(
     rings: List<JchuRing>,
     modifier: Modifier = Modifier,
-    thickness: Dp = 28.dp,
-    spacing: Dp = 4.dp,
+    thickness: Dp = Dp.Unspecified,
+    spacing: Dp = 2.dp,
     trackAlpha: Float = .22f,
     iconColor: Color = Color.Black,
     centerContent: (@Composable BoxScope.() -> Unit)? = null,
@@ -89,17 +90,23 @@ public fun JchuRingsChart(
             },
     ) {
         Canvas(modifier = Modifier.fillMaxWidth().aspectRatio(1f)) {
-            val stroke = thickness.toPx()
+            val spacingPx = spacing.toPx()
+            // By default the rings leave a hole of about a third of the radius, as Apple's do.
+            val stroke = if (thickness.isSpecified) {
+                thickness.toPx()
+            } else {
+                (size.minDimension / 2f * 0.68f - (rings.size - 1).coerceAtLeast(0) * spacingPx) / rings.size.coerceAtLeast(1)
+            }
             val center = Offset(size.width / 2f, size.height / 2f)
             rings.forEachIndexed { index, ring ->
-                val radius = size.minDimension / 2f - stroke / 2f - index * (stroke + spacing.toPx())
+                val radius = size.minDimension / 2f - stroke / 2f - index * (stroke + spacingPx)
                 if (radius <= stroke / 2f) return@forEachIndexed
                 val topLeft = Offset(center.x - radius, center.y - radius)
                 val arcSize = Size(radius * 2f, radius * 2f)
                 drawCircle(ring.color.copy(alpha = trackAlpha), radius, center, style = Stroke(width = stroke))
                 val progress = filled[index].value
                 if (progress > 0f) {
-                    val dark = lerp(ring.color, Color.Black, .22f)
+                    val dark = lerp(ring.color, Color.Black, .14f)
                     // Starts at 3 o'clock, so it is turned up to 12 o'clock.
                     rotate(-90f, pivot = center) {
                         var lap = 0
@@ -108,7 +115,12 @@ public fun JchuRingsChart(
                             if (lap == 1) {
                                 // The head of the second lap shades the first one, so the overlap reads as depth.
                                 val angle = (part * 360f).toRadiansDegrees()
-                                val head = Offset(center.x + radius * cos(angle), center.y + radius * sin(angle))
+                                // The shadow falls ahead of the head, on the lap underneath.
+                                val ahead = stroke * 0.5f
+                                val shadow = Offset(
+                                    center.x + radius * cos(angle) - ahead * sin(angle),
+                                    center.y + radius * sin(angle) + ahead * cos(angle),
+                                )
                                 val ringBand = Path().apply {
                                     fillType = PathFillType.EvenOdd
                                     addOval(Rect(center, radius + stroke / 2f))
@@ -117,18 +129,19 @@ public fun JchuRingsChart(
                                 clipPath(ringBand) {
                                     drawCircle(
                                         brush = Brush.radialGradient(
-                                            0f to Color.Black.copy(alpha = .5f),
+                                            0f to Color.Black.copy(alpha = .65f),
+                                            .55f to Color.Black.copy(alpha = .25f),
                                             1f to Color.Transparent,
-                                            center = head,
-                                            radius = stroke * 1.1f,
+                                            center = shadow,
+                                            radius = stroke * 1.3f,
                                         ),
-                                        radius = stroke * 1.1f,
-                                        center = head,
+                                        radius = stroke * 1.3f,
+                                        center = shadow,
                                     )
                                 }
                             }
                             drawArc(
-                                brush = Brush.sweepGradient(0f to dark, part.coerceAtLeast(0.01f) to ring.color, 1f to ring.color, center = center),
+                                brush = Brush.sweepGradient(0f to dark, part.coerceAtLeast(0.01f) to lerp(ring.color, Color.White, .08f), 1f to ring.color, center = center),
                                 startAngle = 0f,
                                 sweepAngle = (part * 360f).coerceAtLeast(0.01f),
                                 useCenter = false,
@@ -140,12 +153,10 @@ public fun JchuRingsChart(
                         }
                     }
                 }
-                // The icon sits just before 12 o'clock, on the track, like the arrows of Apple's rings.
+                // The icon sits at 12 o'clock, on the start of the ring, like the arrows of Apple's rings.
                 icons[index]?.let { painter ->
-                    val iconSize = stroke * 0.55f
-                    val angle = (-90f - (stroke * 0.55f / radius) * 180f / PI.toFloat()).toRadiansDegrees()
-                    val at = Offset(center.x + radius * cos(angle), center.y + radius * sin(angle))
-                    translate(at.x - iconSize / 2f, at.y - iconSize / 2f) {
+                    val iconSize = stroke * 0.7f
+                    translate(center.x - iconSize / 2f, center.y - radius - iconSize / 2f) {
                         with(painter) { draw(Size(iconSize, iconSize), colorFilter = ColorFilter.tint(iconColor)) }
                     }
                 }

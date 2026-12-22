@@ -16,7 +16,8 @@
     grows, `showValues` writes each value inside its slice and `centerContent` fills the hole.
   - `JchuPieChart`: the same without the hole, with the rounded slices meeting in the middle.
   - `JchuRingsChart`: a ring can carry an icon at its start (`JchuRing.icon`, tinted with `iconColor`), and the head of a
-    ring that wraps past 100% casts a shadow on the lap below.
+    ring that wraps past 100% casts a shadow ahead of it on the lap below. Without `thickness` the rings size
+    themselves to leave a hole of about a third of the radius, like Apple's.
   - `JchuSectorAnnotation`: labels outside a donut or pie chart (`annotations`), joined to a slice by a dotted line that
     starts at its start, middle or end (`JchuAnnotationAnchor`); the chart leaves room for the widest label and
     pushes apart labels that would overlap, joining them to their line with a dotted elbow. Slices too thin for the full
