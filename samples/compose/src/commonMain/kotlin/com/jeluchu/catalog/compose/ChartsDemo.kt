@@ -1,6 +1,7 @@
 package com.jeluchu.catalog.compose
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,6 +15,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -50,12 +54,20 @@ internal fun ChartsDemo(onOpen: () -> Unit) {
 
 @Composable
 internal fun ChartsDemoScreen(onBack: () -> Unit) {
+    // The catalog theme is always light, so this screen follows the system to show the charts in both.
+    MaterialTheme(colorScheme = if (isSystemInDarkTheme()) darkColorScheme() else lightColorScheme()) {
+        Surface(color = MaterialTheme.colorScheme.background) { ChartsDemoContent(onBack) }
+    }
+}
+
+@Composable
+private fun ChartsDemoContent(onBack: () -> Unit) {
     var empty by remember { mutableStateOf(false) }
     var barSelection by remember { mutableStateOf<Int?>(null) }
     var lineSelection by remember { mutableStateOf<Int?>(null) }
     var donutSelection by remember { mutableStateOf<Int?>(null) }
     val values = if (empty) List(12) { 0.0 } else Sales
-    val colors = JchuChartColors.from(primary = Color(0xFF2E7D32), content = MaterialTheme.colorScheme.onSurface)
+    val colors = JchuChartColors.from(primary = if (isSystemInDarkTheme()) Color(0xFF81C784) else Color(0xFF2E7D32), content = MaterialTheme.colorScheme.onSurface)
     val slices = listOf(
         JchuDonutSlice("Food", 45.0, Color(0xFF66BB6A)),
         JchuDonutSlice("Shops", 30.0, Color(0xFFFFA726)),

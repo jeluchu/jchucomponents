@@ -126,7 +126,8 @@ public fun JchuBarChart(
 
     val textMeasurer = rememberTextMeasurer()
     val density = LocalDensity.current
-    val axisWidthPx = with(density) { AxisWidth.toPx() }
+    // The scale labels grow with the font size, so the axis column does too.
+    val axisWidthPx = with(density) { AxisWidth.toPx() * fontScale.coerceAtLeast(1f) }
     val axisStyle = TextStyle(color = colors.label, fontSize = 11.sp)
 
     Box(

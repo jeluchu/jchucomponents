@@ -88,7 +88,8 @@ public fun JchuLineChart(
 
     val textMeasurer = rememberTextMeasurer()
     val density = LocalDensity.current
-    val axisWidthPx = with(density) { LineAxisWidth.toPx() }
+    // The scale labels grow with the font size, so the axis column does too.
+    val axisWidthPx = with(density) { LineAxisWidth.toPx() * fontScale.coerceAtLeast(1f) }
     val labelStyle = TextStyle(color = colors.label, fontSize = 11.sp)
     // With many points, only some labels fit.
     val labelEvery = if (points.size > 8) 2 else 1
