@@ -1,3 +1,5 @@
+import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
+
 plugins {
     alias(libs.plugins.jetbrains.kotlin.multiplatform)
     alias(libs.plugins.android.kmp.library)
@@ -8,7 +10,7 @@ plugins {
 }
 
 version = libs.versions.jchucomponents.get()
-description = "Compose Multiplatform statistical charts (Apple-style bar chart, line and area chart, donut chart) with animated drawing, selection and a shared scale, for Android, iOS and JVM desktop."
+description = "Compose Multiplatform statistical charts (Apple-style bar chart, line and area chart, donut chart) with animated drawing, selection and a shared scale, for Android, iOS, JVM desktop and the web (Wasm)."
 
 kotlin {
     android {
@@ -27,6 +29,15 @@ kotlin {
     iosArm64()
     iosSimulatorArm64()
     jvm()
+
+    @OptIn(ExperimentalWasmDsl::class)
+    wasmJs {
+        browser {
+            // Compose's skiko binary does not load under Node and browser tests need Chrome. The maths the tests
+            // cover is common code that the JVM and iOS tests already run.
+            testTask { enabled = false }
+        }
+    }
 
     sourceSets {
         commonTest.dependencies {
@@ -48,3 +59,6 @@ mavenPublishing {
         description.set(project.description)
     }
 }
+
+// charts is a library and has no Compose UI tests for Wasm, so it declares no executable binary; skip the check that asks for one.
+tasks.matching { it.name == "checkComposeUiTestConfigurationForWasmJs" }.configureEach { enabled = false }

@@ -35,7 +35,8 @@ import kotlin.math.atan2
 import kotlin.math.sqrt
 
 /**
- * Donut chart whose slices sweep in clockwise, with a small gap between them. Tapping a slice makes it
+ * Donut chart in the Apple style: slices with rounded ends sweep in clockwise, with a small gap between them
+ * ([gapDegrees] is the visible gap between two rounded ends). Tapping a slice makes it
  * grow a little; tapping it again or the centre clears it. [centerContent] is drawn in the hole (the
  * total, or the selected slice). Selection is hoisted like in the other charts.
  */
@@ -46,7 +47,7 @@ public fun JchuDonutChart(
     selectedIndex: Int? = null,
     onSelectedIndexChange: ((Int?) -> Unit)? = null,
     thickness: Dp = 28.dp,
-    gapDegrees: Float = 3f,
+    gapDegrees: Float = 4f,
     trackColor: Color = Color.Gray.copy(alpha = .2f),
     centerContent: (@Composable BoxScope.() -> Unit)? = null,
     contentDescription: String? = null,
@@ -134,18 +135,24 @@ public fun JchuDonutChart(
             )
             if (total <= 0.0) return@Canvas
             var start = -90f
+            val midRadius = rect.width / 2f
             slices.forEachIndexed { index, slice ->
                 val span = JchuChartMath.fraction(slice.value.coerceAtLeast(0.0), total) * 360f
                 val gap = if (slices.size > 1 && span > gapDegrees) gapDegrees else 0f
                 val f = focus[index].value
+                val width = stroke + grow * f
+                // The round caps stick out half a stroke past each end of the arc, so the arc is shortened by that
+                // angle and the visible slice still ends where the gap starts.
+                val capDegrees = (width / 2f / (midRadius + grow * f)) * 180f / PI.toFloat()
+                val visible = (span - gap) * sweep.value
                 drawArc(
                     color = slice.color,
-                    startAngle = start + gap / 2f,
-                    sweepAngle = ((span - gap) * sweep.value).coerceAtLeast(0f),
+                    startAngle = start + gap / 2f + capDegrees,
+                    sweepAngle = (visible - capDegrees * 2f).coerceAtLeast(0.01f),
                     useCenter = false,
                     topLeft = topLeft - Offset(grow * f, grow * f),
                     size = Size(rect.width + grow * 2f * f, rect.height + grow * 2f * f),
-                    style = Stroke(width = stroke + grow * f, cap = StrokeCap.Butt),
+                    style = Stroke(width = width, cap = StrokeCap.Round),
                 )
                 start += span * sweep.value
             }

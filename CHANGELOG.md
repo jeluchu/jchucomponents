@@ -4,14 +4,14 @@
 
 ### Added
 
-- `jchucomponents-charts`: a new module of statistical charts for Android, iOS and JVM desktop, in Compose.
+- `jchucomponents-charts`: a new module of statistical charts in Compose Multiplatform for Android, iOS, JVM desktop and the web (Wasm).
   - `JchuBarChart`: Apple-style bar chart. Bars are flat on the baseline with a rounded top and rise one after another
     with a small bounce; dashed gridlines carry the scale on the right, an optional line marks the average and a
     highlight glides between bars when you tap or drag. An optional `emptyContent` is drawn over the bars when every
     value is zero, so the chart keeps its height between states.
   - `JchuLineChart`: smooth line chart with an optional gradient area. The line draws itself from left to right and a
     marker snaps to the nearest point.
-  - `JchuDonutChart`: donut chart whose slices sweep in clockwise with a gap between them; a tapped slice grows, and
+  - `JchuDonutChart`: Apple-style donut chart whose slices have rounded ends and sweep in clockwise with a gap between them; a tapped slice grows, and
     `centerContent` fills the hole.
   - Selection is hoisted (`selectedIndex` and `onSelectedIndexChange`) so the selected value can be shown elsewhere;
     without them each chart keeps its own. Colours come from `JchuChartColors` and values are formatted by the caller.
