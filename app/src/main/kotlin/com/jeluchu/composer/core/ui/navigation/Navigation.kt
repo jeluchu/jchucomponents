@@ -12,6 +12,7 @@ import com.jeluchu.composer.features.cards.view.navigation.cardsEntries
 import com.jeluchu.composer.features.chips.view.navigation.chipsEntries
 import com.jeluchu.composer.features.dashboard.view.navigation.CatalogRoutes
 import com.jeluchu.composer.features.dashboard.view.navigation.catalogEntries
+import com.jeluchu.composer.features.charts.view.navigation.chartsEntries
 import com.jeluchu.composer.features.dividers.view.navigation.dividersEntries
 import com.jeluchu.composer.features.extensions.view.navigation.extensionsEntries
 import com.jeluchu.composer.features.inputs.view.navigation.inputsEntries
@@ -53,6 +54,7 @@ fun Navigation() {
                 buttonsEntries(backStack)
                 cardsEntries(backStack)
                 chipsEntries(backStack)
+                chartsEntries(backStack)
                 dividersEntries(backStack)
                 extensionsEntries(backStack)
                 inputsEntries(backStack)

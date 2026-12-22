@@ -90,6 +90,7 @@ dependencies {
     implementation(libs.koin.androidx.compose)
     implementation(project(":jchucomponents-android"))
     implementation(project(":jchucomponents-qr"))
+    implementation(project(":jchucomponents-charts"))
     implementation(project(":jchucomponents-pay"))
     implementation(project(":jchucomponents-room"))
     implementation(project(":jchucomponents-supabase"))

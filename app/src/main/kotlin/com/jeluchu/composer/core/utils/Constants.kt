@@ -28,6 +28,7 @@ object DestinationsIds {
     const val lazyStaticGrids = "lazyStaticGrids"
 
     const val dividers = "dividers"
+    const val charts = "charts"
 
     const val toolbars = "toolbars"
     const val simpleToolbars = "toolbars"
@@ -83,6 +84,7 @@ object Names {
     const val lazyGrids = "LazyGrids"
     const val lazyStaticGrids = "LazyStaticGrids"
     const val dividers = "Dividers"
+    const val charts = "Charts"
     const val toolbars = "Toolbars"
     const val centerToolbars = "CenterToolbars"
     const val largeToolbars = "LargeToolbars"

@@ -84,6 +84,10 @@ data class MenuOptions(
                     name = Names.dividers
                 ),
                 MenuOptions(
+                    id = DestinationsIds.charts,
+                    name = Names.charts
+                ),
+                MenuOptions(
                     id = DestinationsIds.toolbars,
                     name = CatalogCategory.TOOLBARS.title
                 )

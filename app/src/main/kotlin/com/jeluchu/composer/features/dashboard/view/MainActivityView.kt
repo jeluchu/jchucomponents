@@ -21,6 +21,7 @@ import com.jeluchu.composer.core.utils.DestinationsIds
 import com.jeluchu.composer.features.bottons.view.navigation.ButtonsRoutes
 import com.jeluchu.composer.features.cards.view.navigation.CardsRoutes
 import com.jeluchu.composer.features.chips.view.navigation.ChipsRoutes
+import com.jeluchu.composer.features.charts.view.navigation.ChartsRoutes
 import com.jeluchu.composer.features.dividers.view.navigation.DividersRoutes
 import com.jeluchu.composer.features.extensions.view.navigation.ExtensionsRoutes
 import com.jeluchu.composer.features.inputs.view.navigation.InputsRoutes
@@ -57,6 +58,7 @@ fun MainView(
     @NavigateTo(route = ProgressRoutes.ProgressView::class) onOpenProgress: () -> Unit,
     @NavigateTo(route = SurfacesRoutes.SurfacesView::class) onOpenSurfaces: () -> Unit,
     @NavigateTo(route = DividersRoutes.DividersView::class) onOpenDividers: () -> Unit,
+    @NavigateTo(route = ChartsRoutes.ChartsView::class) onOpenCharts: () -> Unit,
     @NavigateTo(route = ToolbarsRoutes.ToolbarsView::class) onOpenToolbars: () -> Unit,
     @NavigateTo(route = ListsRoutes.LazyGridsView::class) onOpenLazyGrids: () -> Unit,
     @NavigateTo(route = MobilityRoutes.MobilityHomeRoute::class) onOpenMobility: () -> Unit,
@@ -106,6 +108,7 @@ fun MainView(
                     DestinationsIds.buttons -> onOpenButtons()
                     DestinationsIds.previews -> onOpenPreviews()
                     DestinationsIds.dividers -> onOpenDividers()
+                    DestinationsIds.charts -> onOpenCharts()
                     DestinationsIds.toolbars -> onOpenToolbars()
                     DestinationsIds.mobility -> onOpenMobility()
                     DestinationsIds.progress -> onOpenProgress()
