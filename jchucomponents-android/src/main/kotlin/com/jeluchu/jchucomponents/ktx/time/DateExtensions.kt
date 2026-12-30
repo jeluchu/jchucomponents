@@ -71,7 +71,7 @@ fun isFetchFiveDays(lastFetchTime: Long): Boolean = Date().time - lastFetchTime 
 
 fun isFetchSixDays(lastFetchTime: Long): Boolean = Date().time - lastFetchTime >= 144 * 60 * 60 * 1000
 
-fun isFetchSevenDays(lastFetchTime: Long): Boolean = Date().time - lastFetchTime >= 144 * 60 * 60 * 1000
+fun isFetchSevenDays(lastFetchTime: Long): Boolean = Date().time - lastFetchTime >= 168 * 60 * 60 * 1000
 
 fun isFetchTenDays(lastFetchTime: Long): Boolean = Date().time - lastFetchTime >= 240 * 60 * 60 * 1000
 

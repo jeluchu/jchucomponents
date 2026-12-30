@@ -691,6 +691,20 @@ public final class com/jeluchu/jchucomponents/ui/composables/structures/Composab
 	public final fun getLambda$486978170$io_github_jeluchu_jchucomponents_ui ()Lkotlin/jvm/functions/Function2;
 }
 
+public final class com/jeluchu/jchucomponents/ui/composables/structures/ComposableSingletons$JchuScreenScaffoldKt {
+	public static final field INSTANCE Lcom/jeluchu/jchucomponents/ui/composables/structures/ComposableSingletons$JchuScreenScaffoldKt;
+	public fun <init> ()V
+	public final fun getLambda$-1093419347$io_github_jeluchu_jchucomponents_ui ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1167510066$io_github_jeluchu_jchucomponents_ui ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1283090484$io_github_jeluchu_jchucomponents_ui ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1437045534$io_github_jeluchu_jchucomponents_ui ()Lkotlin/jvm/functions/Function4;
+	public final fun getLambda$-715162196$io_github_jeluchu_jchucomponents_ui ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1058407134$io_github_jeluchu_jchucomponents_ui ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1098118844$io_github_jeluchu_jchucomponents_ui ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$421556171$io_github_jeluchu_jchucomponents_ui ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$816969710$io_github_jeluchu_jchucomponents_ui ()Lkotlin/jvm/functions/Function2;
+}
+
 public final class com/jeluchu/jchucomponents/ui/composables/structures/ComposableSingletons$ScaffoldKt {
 	public static final field INSTANCE Lcom/jeluchu/jchucomponents/ui/composables/structures/ComposableSingletons$ScaffoldKt;
 	public fun <init> ()V
@@ -700,6 +714,10 @@ public final class com/jeluchu/jchucomponents/ui/composables/structures/Composab
 	public final fun getLambda$-512379497$io_github_jeluchu_jchucomponents_ui ()Lkotlin/jvm/functions/Function3;
 	public final fun getLambda$-842382718$io_github_jeluchu_jchucomponents_ui ()Lkotlin/jvm/functions/Function3;
 	public final fun getLambda$1750459898$io_github_jeluchu_jchucomponents_ui ()Lkotlin/jvm/functions/Function2;
+}
+
+public final class com/jeluchu/jchucomponents/ui/composables/structures/JchuEmptyStateKt {
+	public static final fun JchuEmptyState-VibTJaI (Landroidx/compose/ui/Modifier;Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;FJJLandroidx/compose/ui/text/TextStyle;JLandroidx/compose/ui/text/TextStyle;Landroidx/compose/foundation/layout/PaddingValues;Landroidx/compose/foundation/layout/Arrangement$Vertical;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;III)V
 }
 
 public final class com/jeluchu/jchucomponents/ui/composables/structures/JchuItemsScaffoldKt {
@@ -712,6 +730,30 @@ public final class com/jeluchu/jchucomponents/ui/composables/structures/JchuRemo
 	public static final fun JchuRemoteScreenContent (ZLjava/lang/String;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;I)V
 }
 
+public final class com/jeluchu/jchucomponents/ui/composables/structures/JchuScaffoldLayout {
+	public static final field $stable I
+	public fun <init> ()V
+	public synthetic fun <init> (Landroidx/compose/foundation/layout/WindowInsets;FZFZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Landroidx/compose/foundation/layout/WindowInsets;FZFZZLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Landroidx/compose/foundation/layout/WindowInsets;
+	public final fun component2-D9Ej5fM ()F
+	public final fun component3 ()Z
+	public final fun component4-D9Ej5fM ()F
+	public final fun component5 ()Z
+	public final fun component6 ()Z
+	public final fun copy-jTug3wk (Landroidx/compose/foundation/layout/WindowInsets;FZFZZ)Lcom/jeluchu/jchucomponents/ui/composables/structures/JchuScaffoldLayout;
+	public static synthetic fun copy-jTug3wk$default (Lcom/jeluchu/jchucomponents/ui/composables/structures/JchuScaffoldLayout;Landroidx/compose/foundation/layout/WindowInsets;FZFZZILjava/lang/Object;)Lcom/jeluchu/jchucomponents/ui/composables/structures/JchuScaffoldLayout;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAvoidKeyboard ()Z
+	public final fun getContentHorizontalPadding-D9Ej5fM ()F
+	public final fun getContentWindowInsets ()Landroidx/compose/foundation/layout/WindowInsets;
+	public final fun getHideBottomBarWithKeyboard ()Z
+	public final fun getKeepSidesClear ()Z
+	public final fun getMaxWidth-D9Ej5fM ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class com/jeluchu/jchucomponents/ui/composables/structures/JchuScaffoldTabItem {
 	public static final field $stable I
 	public fun <init> (Ljava/lang/String;Lkotlin/jvm/functions/Function2;Z)V
@@ -719,6 +761,11 @@ public final class com/jeluchu/jchucomponents/ui/composables/structures/JchuScaf
 	public final fun getAlwaysShowLabel ()Z
 	public final fun getIcon ()Lkotlin/jvm/functions/Function2;
 	public final fun getLabel ()Ljava/lang/String;
+}
+
+public final class com/jeluchu/jchucomponents/ui/composables/structures/JchuScreenScaffoldKt {
+	public static final fun JchuDetailsScaffold-K4yi-hk (Ljava/lang/Object;ZLjava/lang/String;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function4;Landroidx/compose/ui/Modifier;ZLkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;IJJLcom/jeluchu/jchucomponents/ui/composables/structures/JchuScaffoldLayout;Lkotlin/jvm/functions/Function4;Lkotlin/jvm/functions/Function4;Landroidx/compose/runtime/Composer;III)V
+	public static final fun JchuScreenScaffold-TvnljyQ (Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;IJJLcom/jeluchu/jchucomponents/ui/composables/structures/JchuScaffoldLayout;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class com/jeluchu/jchucomponents/ui/composables/structures/ScaffoldKt {
@@ -990,6 +1037,10 @@ public final class com/jeluchu/jchucomponents/ui/composables/toolbars/Composable
 	public fun <init> ()V
 	public final fun getLambda$-2095182759$io_github_jeluchu_jchucomponents_ui ()Lkotlin/jvm/functions/Function3;
 	public final fun getLambda$1918991607$io_github_jeluchu_jchucomponents_ui ()Lkotlin/jvm/functions/Function2;
+}
+
+public final class com/jeluchu/jchucomponents/ui/composables/toolbars/JchuBarGradientKt {
+	public static final fun JchuBarGradient-JqkWdHE (JLandroidx/compose/ui/Modifier;JFLandroidx/compose/runtime/Composer;II)V
 }
 
 public final class com/jeluchu/jchucomponents/ui/composables/toolbars/SlotToolbarKt {
@@ -1440,6 +1491,38 @@ public final class com/jeluchu/jchucomponents/ui/modifiers/DashedBorderKt {
 	public static synthetic fun dashedBorder-oZzcvok$default (Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/BorderStroke;Landroidx/compose/ui/graphics/Shape;FFILjava/lang/Object;)Landroidx/compose/ui/Modifier;
 }
 
+public final class com/jeluchu/jchucomponents/ui/navigation/JchuBackHandler_jvmKt {
+	public static final fun JchuBackHandler (ZLkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
+}
+
+public abstract interface class com/jeluchu/jchucomponents/ui/platform/JchuSystemActions {
+	public abstract fun copyToClipboard (Ljava/lang/String;)Z
+	public abstract fun dial (Ljava/lang/String;)Z
+	public abstract fun openAppSettings ()Z
+	public abstract fun openNotificationSettings ()Z
+	public abstract fun openStorePage (Ljava/lang/String;)Z
+	public static synthetic fun openStorePage$default (Lcom/jeluchu/jchucomponents/ui/platform/JchuSystemActions;Ljava/lang/String;ILjava/lang/Object;)Z
+	public abstract fun openUrl (Ljava/lang/String;)Z
+	public abstract fun sendEmail (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Z
+	public static synthetic fun sendEmail$default (Lcom/jeluchu/jchucomponents/ui/platform/JchuSystemActions;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Z
+	public abstract fun shareFile ([BLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Z
+	public static synthetic fun shareFile$default (Lcom/jeluchu/jchucomponents/ui/platform/JchuSystemActions;[BLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Z
+	public abstract fun shareText (Ljava/lang/String;Ljava/lang/String;)Z
+	public static synthetic fun shareText$default (Lcom/jeluchu/jchucomponents/ui/platform/JchuSystemActions;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Z
+}
+
+public final class com/jeluchu/jchucomponents/ui/platform/JchuSystemActions$DefaultImpls {
+	public static synthetic fun openStorePage$default (Lcom/jeluchu/jchucomponents/ui/platform/JchuSystemActions;Ljava/lang/String;ILjava/lang/Object;)Z
+	public static synthetic fun sendEmail$default (Lcom/jeluchu/jchucomponents/ui/platform/JchuSystemActions;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Z
+	public static synthetic fun shareFile$default (Lcom/jeluchu/jchucomponents/ui/platform/JchuSystemActions;[BLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Z
+	public static synthetic fun shareText$default (Lcom/jeluchu/jchucomponents/ui/platform/JchuSystemActions;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Z
+}
+
+public final class com/jeluchu/jchucomponents/ui/platform/JchuSystemActions_jvmKt {
+	public static final fun JchuSystemActions ()Lcom/jeluchu/jchucomponents/ui/platform/JchuSystemActions;
+	public static final fun rememberJchuSystemActions (Landroidx/compose/runtime/Composer;I)Lcom/jeluchu/jchucomponents/ui/platform/JchuSystemActions;
+}
+
 public final class com/jeluchu/jchucomponents/ui/runtime/remember/RememberCountdownTimerKt {
 	public static final fun rememberCountdownTimerState (JJLandroidx/compose/runtime/Composer;II)Landroidx/compose/runtime/MutableState;
 }
@@ -1510,6 +1593,10 @@ public final class com/jeluchu/jchucomponents/ui/shapes/WavyShape : androidx/com
 	public synthetic fun <init> (FFLkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun createOutline-Pq9zytI (JLandroidx/compose/ui/unit/LayoutDirection;Landroidx/compose/ui/unit/Density;)Landroidx/compose/ui/graphics/Outline$Generic;
 	public synthetic fun createOutline-Pq9zytI (JLandroidx/compose/ui/unit/LayoutDirection;Landroidx/compose/ui/unit/Density;)Landroidx/compose/ui/graphics/Outline;
+}
+
+public final class com/jeluchu/jchucomponents/ui/theme/ColorSchemeExtensionsKt {
+	public static final fun lerpColorScheme (Landroidx/compose/material3/ColorScheme;Landroidx/compose/material3/ColorScheme;F)Landroidx/compose/material3/ColorScheme;
 }
 
 public final class com/jeluchu/jchucomponents/ui/theme/ColorsKt {
@@ -1599,6 +1686,42 @@ public final class com/jeluchu/jchucomponents/ui/theme/JchuTheme {
 	public final fun getFontSizes (Landroidx/compose/runtime/Composer;I)Lcom/jeluchu/jchucomponents/ui/theme/FontSizes;
 	public final fun getShapes (Landroidx/compose/runtime/Composer;I)Lcom/jeluchu/jchucomponents/ui/theme/Shapes;
 	public final fun getSpacing (Landroidx/compose/runtime/Composer;I)Lcom/jeluchu/jchucomponents/ui/theme/Spacing;
+}
+
+public final class com/jeluchu/jchucomponents/ui/theme/JchuThemeMode : java/lang/Enum {
+	public static final field Companion Lcom/jeluchu/jchucomponents/ui/theme/JchuThemeMode$Companion;
+	public static final field DARK Lcom/jeluchu/jchucomponents/ui/theme/JchuThemeMode;
+	public static final field FOLLOW_SYSTEM Lcom/jeluchu/jchucomponents/ui/theme/JchuThemeMode;
+	public static final field LIGHT Lcom/jeluchu/jchucomponents/ui/theme/JchuThemeMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getKey ()Ljava/lang/String;
+	public final fun isDark (Z)Z
+	public static fun valueOf (Ljava/lang/String;)Lcom/jeluchu/jchucomponents/ui/theme/JchuThemeMode;
+	public static fun values ()[Lcom/jeluchu/jchucomponents/ui/theme/JchuThemeMode;
+}
+
+public final class com/jeluchu/jchucomponents/ui/theme/JchuThemeMode$Companion {
+	public final fun fromName (Ljava/lang/String;)Lcom/jeluchu/jchucomponents/ui/theme/JchuThemeMode;
+}
+
+public final class com/jeluchu/jchucomponents/ui/theme/JchuThemeModeController {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Lcom/jeluchu/jchucomponents/ui/theme/JchuThemeMode;Lkotlin/jvm/functions/Function1;)V
+	public synthetic fun <init> (Lcom/jeluchu/jchucomponents/ui/theme/JchuThemeMode;Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/jeluchu/jchucomponents/ui/theme/JchuThemeMode;
+	public final fun component2 ()Lkotlin/jvm/functions/Function1;
+	public final fun copy (Lcom/jeluchu/jchucomponents/ui/theme/JchuThemeMode;Lkotlin/jvm/functions/Function1;)Lcom/jeluchu/jchucomponents/ui/theme/JchuThemeModeController;
+	public static synthetic fun copy$default (Lcom/jeluchu/jchucomponents/ui/theme/JchuThemeModeController;Lcom/jeluchu/jchucomponents/ui/theme/JchuThemeMode;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/jeluchu/jchucomponents/ui/theme/JchuThemeModeController;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOnThemeSelected ()Lkotlin/jvm/functions/Function1;
+	public final fun getSelectedTheme ()Lcom/jeluchu/jchucomponents/ui/theme/JchuThemeMode;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/jeluchu/jchucomponents/ui/theme/JchuThemeModeKt {
+	public static final fun getLocalJchuThemeModeController ()Landroidx/compose/runtime/ProvidableCompositionLocal;
 }
 
 public final class com/jeluchu/jchucomponents/ui/theme/Shapes {

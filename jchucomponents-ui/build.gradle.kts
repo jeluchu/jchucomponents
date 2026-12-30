@@ -72,6 +72,7 @@ kotlin {
             api(libs.coil.compose)
             api(libs.coil.compose.ktor)
             api(libs.kotlinx.datetime)
+            implementation(libs.jetbrains.navigationevent.compose)
             implementation(libs.compose.ui.tooling.preview.kmp)
         }
 

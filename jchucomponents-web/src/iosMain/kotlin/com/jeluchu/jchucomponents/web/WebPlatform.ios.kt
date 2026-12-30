@@ -5,9 +5,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.viewinterop.UIKitView
-import androidx.navigationevent.NavigationEventInfo
-import androidx.navigationevent.compose.NavigationBackHandler
-import androidx.navigationevent.compose.rememberNavigationEventState
+import com.jeluchu.jchucomponents.ui.navigation.JchuBackHandler
 import kotlinx.cinterop.ObjCSignatureOverride
 import kotlinx.coroutines.delay
 import platform.CoreGraphics.CGRectMake
@@ -160,11 +158,7 @@ private class IosWebLinks : WebLinks {
 
 @Composable
 internal actual fun WebBackHandler(hasHistory: Boolean, onBack: () -> Unit) =
-    NavigationBackHandler(
-        state = rememberNavigationEventState(NavigationEventInfo.None),
-        isBackEnabled = hasHistory,
-        onBackCompleted = onBack,
-    )
+    JchuBackHandler(enabled = hasHistory, onBack = onBack)
 
 private const val POLL_MILLIS = 150L
 private const val CANCELLED = -999L

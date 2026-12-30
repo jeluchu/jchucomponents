@@ -10,6 +10,16 @@
   - `JchuOptionsSheet` and `JchuSheetOption`: a list of choices with icons, groups, selection and disabled items, to
     use instead of a dropdown menu.
 - `jchucomponents-network`: `flowCollector` takes an optional `onError`.
+- `jchucomponents-ui`: pieces that every app had copied.
+  - `JchuScreenScaffold`: a customizable base for the scaffold of each app. `JchuScaffoldLayout` covers the insets, the
+    side padding, the maximum width and the keyboard; with its defaults it lays out as a Material `Scaffold`.
+  - `JchuDetailsScaffold`: the same for a screen that loads one thing, with its loading, failure and content.
+  - `JchuThemeMode`, `JchuThemeModeController` and `LocalJchuThemeModeController` to follow the system or force light or
+    dark, and `lerpColorScheme` to animate the change.
+  - `JchuBackHandler`: the back button and gestures of every platform.
+  - `JchuSystemActions`: open a web, the mail, the phone, the settings or the store, share text or a file, and copy.
+  - `JchuBarGradient` and `JchuEmptyState`.
+- `jchucomponents-foundation`: `Long.isOlderThan(7.days)` and `Long.isBeforeToday()` to know when a cache expires.
 
 ### Changed
 
@@ -26,6 +36,9 @@
 - `jchucomponents-ui`: `Animations.FadeAndSlide` and `Animations.SlideUp` only faded; now they also slide.
 - `jchucomponents-gallery`: the iOS back gesture closes the viewer instead of leaving the gallery.
 - `jchucomponents-web`: the iOS back gesture goes back in the history of the page before leaving the screen.
+- `jchucomponents-network`: on Apple, `isWifiConnected` could answer true on mobile data the first time it was called. It
+  now waits a few milliseconds for the system to report the network, and never assumes Wi-Fi.
+- `jchucomponents-android`: `isFetchSevenDays` was true after six days.
 - `jchucomponents-foundation`: `generateUUID` returned uppercase letters on Apple and lowercase ones elsewhere; now it
   is lowercase everywhere.
 

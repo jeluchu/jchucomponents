@@ -53,10 +53,6 @@ kotlin {
             implementation(libs.androidx.activity.activity.compose)
         }
 
-        iosMain.dependencies {
-            implementation(libs.jetbrains.navigationevent.compose)
-        }
-
         commonTest.dependencies {
             implementation(kotlin("test"))
         }

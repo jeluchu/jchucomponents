@@ -148,6 +148,13 @@ public final class com/jeluchu/jchucomponents/foundation/extensions/time/DatePro
 	public static final fun toLocalDateTime (Ljava/lang/String;Ljava/lang/String;)Lkotlinx/datetime/LocalDateTime;
 }
 
+public final class com/jeluchu/jchucomponents/foundation/extensions/time/ExpirationExtensionsKt {
+	public static final fun isBeforeToday (JJLkotlinx/datetime/TimeZone;)Z
+	public static synthetic fun isBeforeToday$default (JJLkotlinx/datetime/TimeZone;ILjava/lang/Object;)Z
+	public static final fun isOlderThan-8Mi8wO0 (JJJ)Z
+	public static synthetic fun isOlderThan-8Mi8wO0$default (JJJILjava/lang/Object;)Z
+}
+
 public final class com/jeluchu/jchucomponents/foundation/extensions/time/LocalDateExtensionsKt {
 	public static final fun daysUntil (Lkotlinx/datetime/DayOfWeek;Lkotlinx/datetime/DayOfWeek;)I
 	public static final fun endOfMonth (Lkotlinx/datetime/LocalDate;)Lkotlinx/datetime/LocalDate;
