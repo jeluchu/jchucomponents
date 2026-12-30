@@ -60,6 +60,8 @@ import com.jeluchu.jchucomponents.foundation.serialization.decodeOrNull
 import com.jeluchu.jchucomponents.foundation.serialization.defaultJson
 import com.jeluchu.jchucomponents.foundation.serialization.toJsonObject
 import com.jeluchu.jchucomponents.foundation.serialization.toObject
+import com.jeluchu.jchucomponents.ui.extensions.color.toComposeColor
+import com.jeluchu.jchucomponents.ui.extensions.color.toComposeColorOrNull
 import com.jeluchu.jchucomponents.ui.extensions.toImageVector
 import com.jeluchu.jchucomponents.ui.extensions.toPainter
 import com.jeluchu.jchucomponents.ui.extensions.toStringRes
@@ -95,6 +97,7 @@ import com.jeluchu.jchucomponents.foundation.text.onlyDigits
 import com.jeluchu.jchucomponents.foundation.text.removeDiacritics
 import com.jeluchu.jchucomponents.foundation.text.removeFirstLastChar
 import com.jeluchu.jchucomponents.foundation.text.toHttpsUrl
+import com.jeluchu.jchucomponents.foundation.text.toIsoDateOrNull
 import com.jeluchu.jchucomponents.foundation.text.wordCount
 import com.jeluchu.jchucomponents.foundation.validators.CreditCardValidator
 import com.jeluchu.jchucomponents.foundation.extensions.bytesToMeg
@@ -186,6 +189,18 @@ val utilities: List<UtilCard> by lazy {
         textCard("Text", "removeFirstLastChar", "Removes the first and last characters.", "(hello)", { "\"$it\".removeFirstLastChar()" }, { it.removeFirstLastChar() }),
         textCard("Text", "getCurrencyString", "Currency symbol of an ISO code; unknown codes fall back to the euro sign.", "USD", { "\"$it\".getCurrencyString()" }, { it.getCurrencyString() }),
         textCard("Text", "isBuyNotAvailability", "True for store codes that mean not available (empty, 0, na, nts, NFS).", "NA", { "\"$it\".isBuyNotAvailability()" }, { it.isBuyNotAvailability().toString() }),
+        textCard("Text", "toIsoDateOrNull", "Keeps the leading yyyy-MM-dd of an ISO date or date-time, or null when there is none.", "2026-12-11T10:00:00Z", { "\"$it\".toIsoDateOrNull()" }, { it.toIsoDateOrNull().toString() }),
+        UtilCard("Color", "toComposeColorOrNull, toComposeColor", "Parses RRGGBB or AARRGGBB text, with or without #, into a Color.") {
+            val p = LocalPalette.current
+            var hex by remember { mutableStateOf("#B9C78F") }
+            val parsed = hex.toComposeColorOrNull()
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                UtilInput(hex, { hex = it }, "Hex color")
+                Box(Modifier.fillMaxWidth().height(56.dp).clip(RoundedCornerShape(12.dp)).background(hex.toComposeColor(default = p.stage)))
+                UtilOutput("toComposeColorOrNull()", if (parsed == null) "null, so toComposeColor() uses the default" else "valid color")
+                CodeBlock("val hex = \"${hex.replace("\"", "\\\"")}\"\nhex.toComposeColorOrNull()              // null when it is not valid\nhex.toComposeColor(default = Color.Gray)")
+            }
+        },
         textCard("Validation", "CreditCardValidator", "Detects the card brand and validates the number with the Luhn check.", "4111111111111111", { "CreditCardValidator.getCardType(\"$it\")\nCreditCardValidator.isValidCard(\"$it\")" }, {
             "${CreditCardValidator.getCardType(it).name} · valid=${CreditCardValidator.isValidCard(it)}"
         }),
