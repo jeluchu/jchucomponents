@@ -3,7 +3,6 @@ package com.jeluchu.jchucomponents.media
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
-import android.os.Build
 import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -33,7 +32,7 @@ internal actual fun videoScreenLifecycle(player: JchuMediaPlayer): Boolean {
 
     val activity = LocalContext.current.activity()
     var isInPictureInPicture by remember {
-        mutableStateOf(Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && activity?.isInPictureInPictureMode == true)
+        mutableStateOf(activity?.isInPictureInPictureMode == true)
     }
     DisposableEffect(activity) {
         val provider = activity as? OnPictureInPictureModeChangedProvider
