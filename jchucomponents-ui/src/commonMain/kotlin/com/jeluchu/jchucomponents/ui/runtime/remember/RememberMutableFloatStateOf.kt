@@ -75,7 +75,7 @@ fun rememberMutableFloatStateOf(
  * @see MutableLongState
  */
 @Composable
-fun <T> rememberMutableFloatStateOf(
+fun rememberMutableFloatStateOf(
     key1: Any?,
     key2: Any?,
     value: Float
@@ -98,7 +98,7 @@ fun <T> rememberMutableFloatStateOf(
  * @see MutableState
  */
 @Composable
-fun <T> rememberMutableFloatStateOf(
+fun rememberMutableFloatStateOf(
     key1: Any?,
     key2: Any?,
     key3: Any?,
@@ -125,4 +125,4 @@ fun <T> rememberMutableFloatStateOf(
 fun rememberMutableFloatStateOf(
     vararg keys: Any?,
     value: Float
-): MutableFloatState = remember(keys) { mutableFloatStateOf(value) }
+): MutableFloatState = remember(*keys) { mutableFloatStateOf(value) }

@@ -16,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.graphicsLayer
+import kotlinx.coroutines.launch
 
 /**
  *
@@ -71,34 +72,44 @@ fun Modifier.animateItem(
                     remember { Animatable(initialValue = -animatedProgressSpec.toFloat()) }
                 val opacityProgress = remember { Animatable(initialValue = 0f) }
                 LaunchedEffect(Unit) {
-                    animatedProgress.animateTo(
-                        targetValue = 0f,
-                        animationSpec = tween(animatedProgressSpec, easing = LinearEasing)
-                    )
+                    // At the same time: one after the other, the item would slide while it is still transparent.
+                    launch {
+                        animatedProgress.animateTo(
+                            targetValue = 0f,
+                            animationSpec = tween(animatedProgressSpec, easing = LinearEasing)
+                        )
+                    }
                     opacityProgress.animateTo(
                         targetValue = 1f,
                         animationSpec = tween(opacityAnimationSpec)
                     )
                 }
-                graphicsLayer(translationX = animatedProgress.value)
-                alpha(opacityProgress.value)
+                graphicsLayer {
+                    translationX = animatedProgress.value
+                    alpha = opacityProgress.value
+                }
             }
             Animations.SlideUp -> {
                 val animatedProgress =
                     remember { Animatable(initialValue = animatedProgressSpec.toFloat()) }
                 val opacityProgress = remember { Animatable(initialValue = 0f) }
                 LaunchedEffect(Unit) {
-                    animatedProgress.animateTo(
-                        targetValue = 0f,
-                        animationSpec = tween(animatedProgressSpec, easing = LinearEasing)
-                    )
+                    // At the same time: one after the other, the item would slide while it is still transparent.
+                    launch {
+                        animatedProgress.animateTo(
+                            targetValue = 0f,
+                            animationSpec = tween(animatedProgressSpec, easing = LinearEasing)
+                        )
+                    }
                     opacityProgress.animateTo(
                         targetValue = 1f,
                         animationSpec = tween(opacityAnimationSpec)
                     )
                 }
-                graphicsLayer(translationY = animatedProgress.value)
-                alpha(opacityProgress.value)
+                graphicsLayer {
+                    translationY = animatedProgress.value
+                    alpha = opacityProgress.value
+                }
             }
             Animations.RotateX -> {
                 val animatedProgress = remember { Animatable(initialValue = 0f) }

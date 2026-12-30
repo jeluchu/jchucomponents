@@ -115,4 +115,4 @@ fun <T> rememberDerivedStateOf(
 fun <T> rememberDerivedStateOf(
     vararg keys: Any?,
     calculation: () -> T
-): State<T> = remember(keys) { derivedStateOf(calculation) }
+): State<T> = remember(*keys) { derivedStateOf(calculation) }

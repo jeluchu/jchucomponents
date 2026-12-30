@@ -83,6 +83,11 @@ kotlin {
             implementation(project(":jchucomponents-android"))
         }
 
+        jvmTest.dependencies {
+            implementation(kotlin("test"))
+            implementation(libs.compose.ui.test.kmp)
+        }
+
         getByName("androidHostTest").dependencies {
             implementation(libs.junit)
         }

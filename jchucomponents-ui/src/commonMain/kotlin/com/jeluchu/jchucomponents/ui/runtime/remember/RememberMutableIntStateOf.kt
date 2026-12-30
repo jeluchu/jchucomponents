@@ -74,7 +74,7 @@ fun rememberMutableIntStateOf(
  * @see MutableIntState
  */
 @Composable
-fun <T> rememberMutableIntStateOf(
+fun rememberMutableIntStateOf(
     key1: Any?,
     key2: Any?,
     value: Int
@@ -97,7 +97,7 @@ fun <T> rememberMutableIntStateOf(
  * @see MutableState
  */
 @Composable
-fun <T> rememberMutableIntStateOf(
+fun rememberMutableIntStateOf(
     key1: Any?,
     key2: Any?,
     key3: Any?,
@@ -124,4 +124,4 @@ fun <T> rememberMutableIntStateOf(
 fun rememberMutableIntStateOf(
     vararg keys: Any?,
     value: Int
-): MutableIntState = remember(keys) { mutableIntStateOf(value) }
+): MutableIntState = remember(*keys) { mutableIntStateOf(value) }

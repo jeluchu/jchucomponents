@@ -74,7 +74,7 @@ fun rememberMutableDoubleStateOf(
  * @see MutableDoubleState
  */
 @Composable
-fun <T> rememberMutableDoubleStateOf(
+fun rememberMutableDoubleStateOf(
     key1: Any?,
     key2: Any?,
     value: Double
@@ -97,7 +97,7 @@ fun <T> rememberMutableDoubleStateOf(
  * @see MutableState
  */
 @Composable
-fun <T> rememberMutableDoubleStateOf(
+fun rememberMutableDoubleStateOf(
     key1: Any?,
     key2: Any?,
     key3: Any?,
@@ -124,4 +124,4 @@ fun <T> rememberMutableDoubleStateOf(
 fun rememberMutableDoubleStateOf(
     vararg keys: Any?,
     value: Double
-): MutableDoubleState = remember(keys) { mutableDoubleStateOf(value) }
+): MutableDoubleState = remember(*keys) { mutableDoubleStateOf(value) }

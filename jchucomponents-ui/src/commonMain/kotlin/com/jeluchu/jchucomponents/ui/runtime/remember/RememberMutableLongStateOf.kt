@@ -74,7 +74,7 @@ fun rememberMutableLongStateOf(
  * @see MutableLongState
  */
 @Composable
-fun <T> rememberMutableLongStateOf(
+fun rememberMutableLongStateOf(
     key1: Any?,
     key2: Any?,
     value: Long
@@ -97,7 +97,7 @@ fun <T> rememberMutableLongStateOf(
  * @see MutableState
  */
 @Composable
-fun <T> rememberMutableLongStateOf(
+fun rememberMutableLongStateOf(
     key1: Any?,
     key2: Any?,
     key3: Any?,
@@ -124,4 +124,4 @@ fun <T> rememberMutableLongStateOf(
 fun rememberMutableLongStateOf(
     vararg keys: Any?,
     value: Long
-): MutableLongState = remember(keys) { mutableLongStateOf(value) }
+): MutableLongState = remember(*keys) { mutableLongStateOf(value) }

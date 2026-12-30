@@ -142,4 +142,4 @@ fun <T> rememberMutableStateOf(
     vararg keys: Any?,
     value: T,
     policy: SnapshotMutationPolicy<T> = structuralEqualityPolicy()
-): MutableState<T> = remember(keys) { mutableStateOf(value, policy) }
+): MutableState<T> = remember(*keys) { mutableStateOf(value, policy) }
