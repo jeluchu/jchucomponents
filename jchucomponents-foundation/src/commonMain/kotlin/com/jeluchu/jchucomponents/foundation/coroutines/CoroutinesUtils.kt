@@ -24,6 +24,7 @@ fun noCrash(
         it.message
     }
 
+/** Launches [func] on the main thread, in a scope of its own: cancel the returned job to stop it. */
 fun doOnUI(
     enableLog: Boolean = true,
     onLog: (text: String) -> Unit = {},
@@ -32,6 +33,10 @@ fun doOnUI(
     noCrashSuspend(enableLog) { func() }?.also { onLog(it) }
 }
 
+/**
+ * Launches [func] in the background on [Dispatchers.Default], not on the main thread despite its name; for that use
+ * [doOnUI]. It runs in a scope of its own: cancel the returned job to stop it.
+ */
 fun doOnMain(
     enableLog: Boolean = true,
     onLog: (text: String) -> Unit = {},
