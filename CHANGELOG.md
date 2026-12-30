@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- `jchucomponents-ui`: a generic modal sheet in Compose Multiplatform.
+  - `JchuSheetLayout`: fixed header and footer around a list that fades out under a gradient at both ends.
+  - `JchuModalSheet`: a `ModalBottomSheet` with a title and that layout.
+  - `JchuOptionsSheet` and `JchuSheetOption`: a list of choices with icons, groups, selection and disabled items, to
+    use instead of a dropdown menu.
+
 ## 3.0.0-beta11 - 2026-12-22
 
 ### Added

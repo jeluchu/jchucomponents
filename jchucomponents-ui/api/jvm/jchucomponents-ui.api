@@ -624,8 +624,37 @@ public final class com/jeluchu/jchucomponents/ui/composables/sheets/ComposableSi
 	public final fun getLambda$1741670043$io_github_jeluchu_jchucomponents_ui ()Lkotlin/jvm/functions/Function2;
 }
 
+public final class com/jeluchu/jchucomponents/ui/composables/sheets/ComposableSingletons$JchuSheetLayoutKt {
+	public static final field INSTANCE Lcom/jeluchu/jchucomponents/ui/composables/sheets/ComposableSingletons$JchuSheetLayoutKt;
+	public fun <init> ()V
+	public final fun getLambda$-1006317663$io_github_jeluchu_jchucomponents_ui ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-1150727358$io_github_jeluchu_jchucomponents_ui ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$2023728306$io_github_jeluchu_jchucomponents_ui ()Lkotlin/jvm/functions/Function4;
+}
+
 public final class com/jeluchu/jchucomponents/ui/composables/sheets/JchuAnimatedBottomSheetKt {
 	public static final fun JchuAnimatedBottomSheet-ppWM-Es (Ljava/lang/Object;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;Landroidx/compose/material3/SheetState;FLandroidx/compose/ui/graphics/Shape;JJFZJLkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/material3/ModalBottomSheetProperties;Lkotlin/jvm/functions/Function4;Landroidx/compose/runtime/Composer;III)V
+}
+
+public final class com/jeluchu/jchucomponents/ui/composables/sheets/JchuModalSheetKt {
+	public static final fun JchuModalSheet-3f6hBDE (Ljava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/material3/SheetState;JLkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+	public static final fun JchuOptionsSheet-3f6hBDE (Ljava/lang/String;Ljava/util/List;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;JLandroidx/compose/ui/graphics/Shape;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/jeluchu/jchucomponents/ui/composables/sheets/JchuSheetLayoutKt {
+	public static final fun JchuSheetLayout-tEV47LM (Landroidx/compose/ui/Modifier;JFZLandroidx/compose/foundation/layout/PaddingValues;Landroidx/compose/foundation/layout/Arrangement$Vertical;Landroidx/compose/foundation/layout/PaddingValues;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/jeluchu/jchucomponents/ui/composables/sheets/JchuSheetOption {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Landroidx/compose/ui/graphics/vector/ImageVector;ZZLjava/lang/String;Lkotlin/jvm/functions/Function0;)V
+	public synthetic fun <init> (Ljava/lang/String;Landroidx/compose/ui/graphics/vector/ImageVector;ZZLjava/lang/String;Lkotlin/jvm/functions/Function0;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getEnabled ()Z
+	public final fun getIcon ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getOnClick ()Lkotlin/jvm/functions/Function0;
+	public final fun getSection ()Ljava/lang/String;
+	public final fun getSelected ()Z
 }
 
 public final class com/jeluchu/jchucomponents/ui/composables/shimmer/MiniPostItemShimmerKt {
