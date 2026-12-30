@@ -9,6 +9,25 @@
   - `JchuModalSheet`: a `ModalBottomSheet` with a title and that layout.
   - `JchuOptionsSheet` and `JchuSheetOption`: a list of choices with icons, groups, selection and disabled items, to
     use instead of a dropdown menu.
+- `jchucomponents-network`: `flowCollector` takes an optional `onError`.
+
+### Changed
+
+- The minimum Android version is now API 24, the one Compose Multiplatform 1.13 requires.
+- `jchucomponents-network`: `flowCollector` prints the exception that ends a collection instead of hiding it.
+
+### Fixed
+
+- `jchucomponents-network`: every `flowResourceCollector` call left a coroutine alive until its scope was cancelled. The
+  returned job now completes with the flow, and `onLoading` is no longer called twice at the start.
+- `jchucomponents-ui`: the `rememberMutable*StateOf` and `rememberDerivedStateOf` overloads with more than three keys
+  reset their state on every recomposition, and the `Int`, `Long`, `Float` and `Double` ones with two or three keys
+  asked for a type argument that they never used.
+- `jchucomponents-ui`: `Animations.FadeAndSlide` and `Animations.SlideUp` only faded; now they also slide.
+- `jchucomponents-gallery`: the iOS back gesture closes the viewer instead of leaving the gallery.
+- `jchucomponents-web`: the iOS back gesture goes back in the history of the page before leaving the screen.
+- `jchucomponents-foundation`: `generateUUID` returned uppercase letters on Apple and lowercase ones elsewhere; now it
+  is lowercase everywhere.
 
 ## 3.0.0-beta11 - 2026-12-22
 
