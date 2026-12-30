@@ -102,6 +102,7 @@ class JchuSheetOption(
  * option's own action.
  *
  * @param optionShape shape of each row.
+ * @param selectedIcon drawn at the end of the selected option.
  * @param optionModifier applied to each row before it is made clickable, for instance to draw a focus ring on TV.
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -113,7 +114,8 @@ fun JchuOptionsSheet(
     modifier: Modifier = Modifier,
     containerColor: Color = BottomSheetDefaults.ContainerColor,
     optionShape: Shape = MaterialTheme.shapes.large,
-    optionModifier: Modifier = Modifier
+    optionModifier: Modifier = Modifier,
+    selectedIcon: ImageVector = Icons.Filled.Check
 ) {
     JchuModalSheet(title, onDismiss, modifier, containerColor = containerColor) {
         options.forEach { option ->
@@ -128,7 +130,7 @@ fun JchuOptionsSheet(
                 }
             }
             item {
-                SheetOptionRow(option, optionShape, optionModifier) {
+                SheetOptionRow(option, optionShape, optionModifier, selectedIcon) {
                     onDismiss()
                     option.onClick()
                 }
@@ -142,6 +144,7 @@ private fun SheetOptionRow(
     option: JchuSheetOption,
     shape: Shape,
     modifier: Modifier,
+    selectedIcon: ImageVector,
     onClick: () -> Unit
 ) {
     Surface(
@@ -174,7 +177,7 @@ private fun SheetOptionRow(
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = alpha),
                 modifier = Modifier.weight(1f)
             )
-            if (option.selected) Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(20.dp))
+            if (option.selected) Icon(selectedIcon, contentDescription = null, modifier = Modifier.size(20.dp))
         }
     }
 }
@@ -182,5 +185,5 @@ private fun SheetOptionRow(
 @Preview(showBackground = true)
 @Composable
 private fun SheetOptionRowPreview() {
-    SheetOptionRow(JchuSheetOption("Selected option", Icons.Filled.Check, selected = true) {}, MaterialTheme.shapes.large, Modifier) {}
+    SheetOptionRow(JchuSheetOption("Selected option", Icons.Filled.Check, selected = true) {}, MaterialTheme.shapes.large, Modifier, Icons.Filled.Check) {}
 }

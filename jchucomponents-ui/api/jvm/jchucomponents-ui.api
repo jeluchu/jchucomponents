@@ -638,7 +638,7 @@ public final class com/jeluchu/jchucomponents/ui/composables/sheets/JchuAnimated
 
 public final class com/jeluchu/jchucomponents/ui/composables/sheets/JchuModalSheetKt {
 	public static final fun JchuModalSheet-3f6hBDE (Ljava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/material3/SheetState;JLkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
-	public static final fun JchuOptionsSheet-3f6hBDE (Ljava/lang/String;Ljava/util/List;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;JLandroidx/compose/ui/graphics/Shape;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun JchuOptionsSheet-NpZTi58 (Ljava/lang/String;Ljava/util/List;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;JLandroidx/compose/ui/graphics/Shape;Landroidx/compose/ui/Modifier;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class com/jeluchu/jchucomponents/ui/composables/sheets/JchuSheetLayoutKt {
