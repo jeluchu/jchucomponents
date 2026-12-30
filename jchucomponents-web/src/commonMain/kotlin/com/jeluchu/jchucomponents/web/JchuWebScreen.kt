@@ -86,7 +86,7 @@ fun JchuWebScreen(
     val links = rememberWebLinks()
     val current = state.url.ifBlank { url }
     val back = { if (state.canGoBack) state.goBack() else onBack() }
-    WebBackHandler(enabled = true, onBack = back)
+    WebBackHandler(hasHistory = state.canGoBack, onBack = back)
 
     JchuSystemBarsStyle(darkBackground = colors.topBarContainer.takeOrElse { colors.container }.takeOrElse { MaterialTheme.colorScheme.background }.luminance() < 0.5f)
 

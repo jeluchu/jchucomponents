@@ -2,6 +2,9 @@ package com.jeluchu.jchucomponents.gallery
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.navigationevent.NavigationEventInfo
+import androidx.navigationevent.compose.NavigationBackHandler
+import androidx.navigationevent.compose.rememberNavigationEventState
 import kotlinx.cinterop.addressOf
 import kotlinx.cinterop.convert
 import kotlinx.cinterop.usePinned
@@ -34,7 +37,11 @@ import platform.posix.fwrite
 internal actual fun rememberGalleryExporter(): GalleryExporter = remember { IosGalleryExporter() }
 
 @Composable
-internal actual fun GalleryBackHandler(onBack: () -> Unit) = Unit
+internal actual fun GalleryBackHandler(onBack: () -> Unit) =
+    NavigationBackHandler(
+        state = rememberNavigationEventState(NavigationEventInfo.None),
+        onBackCompleted = onBack,
+    )
 
 private class IosGalleryExporter : GalleryExporter {
     // Writing to Photos without this Info.plist key terminates the app.

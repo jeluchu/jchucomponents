@@ -134,4 +134,4 @@ internal actual fun rememberWebLinks(): WebLinks {
 }
 
 @Composable
-internal actual fun WebBackHandler(enabled: Boolean, onBack: () -> Unit) = BackHandler(enabled, onBack)
+internal actual fun WebBackHandler(hasHistory: Boolean, onBack: () -> Unit) = BackHandler(onBack = onBack)

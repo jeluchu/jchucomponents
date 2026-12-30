@@ -26,5 +26,9 @@ internal interface WebLinks {
 @Composable
 internal expect fun rememberWebLinks(): WebLinks
 
+/**
+ * System back on the web screen. On iOS it only takes the gesture while the page [hasHistory]; otherwise the host keeps
+ * it, with its own animation to leave the screen.
+ */
 @Composable
-internal expect fun WebBackHandler(enabled: Boolean, onBack: () -> Unit)
+internal expect fun WebBackHandler(hasHistory: Boolean, onBack: () -> Unit)

@@ -6,6 +6,7 @@ import androidx.compose.runtime.Composable
 @Composable
 internal actual fun videoScreenLifecycle(player: JchuMediaPlayer): Boolean = false
 
+// There is no landscape mode to leave first, so the host keeps the gesture and its animation to leave the screen.
 @Composable
 internal actual fun VideoBackHandler(onBack: () -> Unit) = Unit
 
