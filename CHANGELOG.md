@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- `jchucomponents-ui`: helpers to adapt a screen to the size of its window, in Compose Multiplatform.
+  - `rememberJchuWindowLayout` and `JchuWindowLayout`: size of the window with the Material width and height classes,
+    plus `isLandscape`, `isCompactHeight`, `isWide` and `useTwoPane`.
+  - `JchuContentMaxWidth`: centers the content and caps its width so wide windows do not stretch it.
+  - `JchuHorizontalSafeArea`: keeps a screen clear of the side cutout and system bars and paints the gutters.
+
 ## 3.0.0-beta11 - 2026-12-22
 
 ### Added

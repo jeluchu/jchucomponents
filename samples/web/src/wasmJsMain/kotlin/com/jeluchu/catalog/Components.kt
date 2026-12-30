@@ -513,6 +513,8 @@ private val sourceFiles =
         "Dividers" to "divider/JchuDividers.kt", "Tooltip" to "accessibility/Tooltip.kt",
         "ScrollableChipTabRow" to "tabs/ScrollableChipTabRow.kt", "SnackbarCustomized" to "snackbar/SnackbarCustomized.kt",
         "JchuAnimatedBottomSheet" to "sheets/JchuAnimatedBottomSheet.kt",
+        "JchuWindowLayout" to "layouts/JchuWindowLayout.kt", "JchuContentMaxWidth" to "layouts/JchuWindowLayout.kt",
+        "JchuHorizontalSafeArea" to "layouts/JchuWindowLayout.kt",
         "SnackbarController" to "snackbar/SnackbarController.kt",
         "jchuSnapBackZoomable" to "images/JchuZoomable.kt", "ProgressIndicator" to "loaders/DotsLoading.kt",
         "DashedDivider" to "divider/DashDivider.kt", "ScaffoldStates" to "structures/Scaffold.kt",
