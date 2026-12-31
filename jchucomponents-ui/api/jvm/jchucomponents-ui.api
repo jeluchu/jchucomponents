@@ -527,6 +527,50 @@ public final class com/jeluchu/jchucomponents/ui/composables/particles/Particles
 	public static final fun Particles (Landroidx/compose/ui/Modifier;ILjava/lang/String;ZLandroidx/compose/runtime/Composer;I)V
 }
 
+public final class com/jeluchu/jchucomponents/ui/composables/player/ComposableSingletons$JchuPlayerOptionRowKt {
+	public static final field INSTANCE Lcom/jeluchu/jchucomponents/ui/composables/player/ComposableSingletons$JchuPlayerOptionRowKt;
+	public fun <init> ()V
+	public final fun getLambda$151927096$io_github_jeluchu_jchucomponents_ui ()Lkotlin/jvm/functions/Function2;
+}
+
+public final class com/jeluchu/jchucomponents/ui/composables/player/ComposableSingletons$JchuPlayerTopBarKt {
+	public static final field INSTANCE Lcom/jeluchu/jchucomponents/ui/composables/player/ComposableSingletons$JchuPlayerTopBarKt;
+	public fun <init> ()V
+	public final fun getLambda$-770837616$io_github_jeluchu_jchucomponents_ui ()Lkotlin/jvm/functions/Function2;
+}
+
+public final class com/jeluchu/jchucomponents/ui/composables/player/JchuPlayerAction {
+	public static final field $stable I
+	public fun <init> (Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;ZLkotlin/jvm/functions/Function0;)V
+	public synthetic fun <init> (Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;ZLkotlin/jvm/functions/Function0;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getEnabled ()Z
+	public final fun getIcon ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun getOnClick ()Lkotlin/jvm/functions/Function0;
+}
+
+public final class com/jeluchu/jchucomponents/ui/composables/player/JchuPlayerButtonKt {
+	public static final fun JchuPlayerButton-xW6FUog (Lkotlin/jvm/functions/Function0;FLandroidx/compose/ui/Modifier;ZZJJFZLkotlin/jvm/functions/Function4;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;III)V
+}
+
+public final class com/jeluchu/jchucomponents/ui/composables/player/JchuPlayerOptionRowKt {
+	public static final fun JchuPlayerOptionRow-lcaOOVk (Ljava/lang/String;ZLkotlin/jvm/functions/Function0;JJLandroidx/compose/ui/Modifier;Ljava/lang/String;Ljava/lang/String;JILandroidx/compose/ui/graphics/Shape;Landroidx/compose/ui/graphics/Shape;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;III)V
+}
+
+public final class com/jeluchu/jchucomponents/ui/composables/player/JchuPlayerSliderKt {
+	public static final fun JchuPlayerSlider-TDl0-_s (FLkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;ZLkotlin/jvm/functions/Function0;JLjava/util/List;ZZFFLandroidx/compose/runtime/Composer;III)V
+}
+
+public final class com/jeluchu/jchucomponents/ui/composables/player/JchuPlayerTopBarKt {
+	public static final fun JchuPlayerTopBar-rT3HnGc (Ljava/lang/String;Landroidx/compose/ui/Modifier;Ljava/lang/String;JFLkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/jeluchu/jchucomponents/ui/composables/player/JchuPlayerTransportKt {
+	public static final fun JchuPlayerToggleButton-tUrWTGE (ZLkotlin/jvm/functions/Function0;JJLandroidx/compose/ui/Modifier;JLkotlin/jvm/functions/Function4;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun JchuPlayerTransport-owtK_Bk (ZLcom/jeluchu/jchucomponents/ui/composables/player/JchuPlayerAction;Lcom/jeluchu/jchucomponents/ui/composables/player/JchuPlayerAction;Lcom/jeluchu/jchucomponents/ui/composables/player/JchuPlayerAction;Landroidx/compose/ui/Modifier;Lcom/jeluchu/jchucomponents/ui/composables/player/JchuPlayerAction;Lcom/jeluchu/jchucomponents/ui/composables/player/JchuPlayerAction;ZJJLandroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function4;Landroidx/compose/runtime/Composer;III)V
+	public static final fun JchuPlayerTransportGroup-Hc_cuYs (ZLcom/jeluchu/jchucomponents/ui/composables/player/JchuPlayerAction;Lcom/jeluchu/jchucomponents/ui/composables/player/JchuPlayerAction;Lcom/jeluchu/jchucomponents/ui/composables/player/JchuPlayerAction;Lcom/jeluchu/jchucomponents/ui/composables/player/JchuPlayerAction;Lcom/jeluchu/jchucomponents/ui/composables/player/JchuPlayerAction;JJLandroidx/compose/ui/Modifier;ZZJJLandroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function4;Landroidx/compose/runtime/Composer;III)V
+}
+
 public final class com/jeluchu/jchucomponents/ui/composables/preferences/ComposableSingletons$PreferenceSwitchWithContainerKt {
 	public static final field INSTANCE Lcom/jeluchu/jchucomponents/ui/composables/preferences/ComposableSingletons$PreferenceSwitchWithContainerKt;
 	public fun <init> ()V
@@ -634,6 +678,10 @@ public final class com/jeluchu/jchucomponents/ui/composables/sheets/ComposableSi
 
 public final class com/jeluchu/jchucomponents/ui/composables/sheets/JchuAnimatedBottomSheetKt {
 	public static final fun JchuAnimatedBottomSheet-ppWM-Es (Ljava/lang/Object;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;Landroidx/compose/material3/SheetState;FLandroidx/compose/ui/graphics/Shape;JJFZJLkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/material3/ModalBottomSheetProperties;Lkotlin/jvm/functions/Function4;Landroidx/compose/runtime/Composer;III)V
+}
+
+public final class com/jeluchu/jchucomponents/ui/composables/sheets/JchuFullScreenSheetKt {
+	public static final fun JchuFullScreenSheet-fWhpE4E (Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/material3/SheetState;JLandroidx/compose/ui/graphics/Shape;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class com/jeluchu/jchucomponents/ui/composables/sheets/JchuModalSheetKt {

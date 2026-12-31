@@ -9,6 +9,10 @@
   - `JchuModalSheet`: a `ModalBottomSheet` with a title and that layout.
   - `JchuOptionsSheet` and `JchuSheetOption`: a list of choices with icons, groups, selection and disabled items, to
     use instead of a dropdown menu.
+- `jchucomponents-ui`: `JchuFullScreenSheet`, a sheet over the whole window with an optional shape for its top.
+- `jchucomponents-ui`: player controls that work with any engine: `JchuPlayerButton`, `JchuPlayerSlider`,
+  `JchuPlayerTopBar`, `JchuPlayerTransport`, `JchuPlayerTransportGroup`, `JchuPlayerToggleButton` and
+  `JchuPlayerOptionRow`.
 - `jchucomponents-network`: `flowCollector` takes an optional `onError`.
 - `jchucomponents-ui`: pieces that every app had copied.
   - `JchuScreenScaffold`: a customizable base for the scaffold of each app. `JchuScaffoldLayout` covers the insets, the
