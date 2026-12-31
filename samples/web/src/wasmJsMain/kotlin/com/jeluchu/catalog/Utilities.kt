@@ -118,6 +118,11 @@ import com.jeluchu.jchucomponents.foundation.text.returnNullIfEmpty
 import com.jeluchu.jchucomponents.foundation.text.safeValue
 import com.jeluchu.jchucomponents.foundation.version.compareVersionTo
 import com.jeluchu.jchucomponents.ui.extensions.time.fixedDecimalsTime
+import com.jeluchu.jchucomponents.foundation.extensions.time.isBeforeToday
+import com.jeluchu.jchucomponents.foundation.extensions.time.isOlderThan
+import kotlin.time.Clock
+import kotlin.time.Duration.Companion.days
+import kotlin.time.Duration.Companion.hours
 import com.jeluchu.jchucomponents.foundation.version.compareVersions
 
 @Serializable
@@ -391,6 +396,18 @@ val utilities: List<UtilCard> by lazy {
                 UtilOutput("b.orFalse()  /  b.isTrue()", "${b.orFalse()}  /  ${b.isTrue()}")
                 UtilOutput("s.isNull()", s.isNull().toString())
                 CodeBlock("val s: String? = ${if (present) "\"hello\"" else "null"}\ns.orEmpty(\"none\")\ni.orZero(-1)\nb.orFalse()\ns.isNull()")
+            }
+        },
+        UtilCard("Expiration", "isOlderThan, isBeforeToday", "Tell when something saved, such as a cache, has expired.") {
+            var hoursAgo by remember { mutableStateOf(1) }
+            val savedAt = remember(hoursAgo) { Clock.System.now().minus(hoursAgo.hours).toEpochMilliseconds() }
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    listOf(1 to "1 hour ago", 24 to "1 day ago", 24 * 8 to "8 days ago").forEach { (h, label) -> Pill(label, hoursAgo == h, { hoursAgo = h }) }
+                }
+                UtilOutput("savedAt.isOlderThan(7.days)", savedAt.isOlderThan(7.days).toString())
+                UtilOutput("savedAt.isBeforeToday()", savedAt.isBeforeToday().toString())
+                CodeBlock("if (savedAt.isOlderThan(7.days)) refresh()\nif (savedAt.isBeforeToday()) resetDailyGoal()")
             }
         },
         UtilCard("Functional", "Either", "A result that is either Left (failure) or Right (success), with map and getOrElse.") {

@@ -493,7 +493,7 @@ JchuAnimatedBottomSheet(
     )
 }
 
-val demos: List<Demo> by lazy { baseDemos + moreDemos + closeDemos + gapDemos + aboutDemos + chartsDemos }
+val demos: List<Demo> by lazy { baseDemos + moreDemos + closeDemos + gapDemos + aboutDemos + chartsDemos + sharedDemos }
 
 private const val UiPath = "jchucomponents-ui/src/commonMain/kotlin/com/jeluchu/jchucomponents/ui/composables/"
 
@@ -525,6 +525,14 @@ private val sourceFiles =
         "SwipeableActionsBox" to "swipe/SwipeableActionsBox.kt", "jchuZoomable" to "images/JchuZoomable.kt",
         "jchuSkeleton" to "skeleton/JchuSkeletonModifier.kt", "JchuSkeletonStyle" to "skeleton/JchuSkeletonTheme.kt",
         "JchuSkeletonCard" to "skeleton/JchuSkeletons.kt",
+        "JchuModalSheet" to "sheets/JchuModalSheet.kt", "JchuOptionsSheet" to "sheets/JchuModalSheet.kt",
+        "JchuFullScreenSheet" to "sheets/JchuFullScreenSheet.kt", "JchuSheetLayout" to "sheets/JchuSheetLayout.kt",
+        "JchuScreenScaffold" to "structures/JchuScreenScaffold.kt", "JchuDetailsScaffold" to "structures/JchuScreenScaffold.kt",
+        "JchuEmptyState" to "structures/JchuEmptyState.kt", "JchuBarGradient" to "toolbars/JchuBarGradient.kt",
+        "JchuBackHandler" to "../navigation/JchuBackHandler.kt", "JchuPlayerTransport" to "player/JchuPlayerTransport.kt",
+        "JchuPlayerTransportGroup" to "player/JchuPlayerTransport.kt", "JchuPlayerSlider" to "player/JchuPlayerSlider.kt",
+        "JchuPlayerTopBar" to "player/JchuPlayerTopBar.kt", "JchuPlayerButton" to "player/JchuPlayerButton.kt",
+        "JchuPlayerOptionRow" to "player/JchuPlayerOptionRow.kt",
         "MiniPostItemShimmer" to "shimmer/MiniPostItemShimmer.kt", "MovieItemShimmer" to "shimmer/MovieItemShimmer.kt",
         "ShimmerItemBig" to "shimmer/PostItemShimmer.kt", "Particles" to "particles/Particles.kt",
         "PreferenceSwitchWithContainer" to "preferences/PreferenceSwitchWithContainer.kt",
