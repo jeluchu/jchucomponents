@@ -37,6 +37,11 @@
 - `jchucomponents-ui`: `JchuHiddenImage` hides locked or sensitive images, also below Android 12, where blur does nothing.
 - `jchucomponents-foundation`: `toDecimalString` formats a number with a fixed amount of decimals on every platform.
 - `jchucomponents-foundation`: `Long.isOlderThan(7.days)` and `Long.isBeforeToday()` to know when a cache expires.
+- `jchucomponents-ui`: helpers to adapt a screen to the size of its window, in Compose Multiplatform.
+  - `rememberJchuWindowLayout` and `JchuWindowLayout`: size of the window with the Material width and height classes,
+    plus `isLandscape`, `isCompactHeight`, `isWide` and `useTwoPane`.
+  - `JchuContentMaxWidth`: centers the content and caps its width so wide windows do not stretch it.
+  - `JchuHorizontalSafeArea`: keeps a screen clear of the side cutout and system bars and paints the gutters.
 
 ### Changed
 

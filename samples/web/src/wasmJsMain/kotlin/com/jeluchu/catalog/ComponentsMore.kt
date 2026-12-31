@@ -75,6 +75,9 @@ import com.jeluchu.jchucomponents.ui.composables.chips.TypeColors
 import com.jeluchu.jchucomponents.ui.composables.column.JchuScrollableColumn
 import com.jeluchu.jchucomponents.ui.composables.images.jchuZoomable
 import com.jeluchu.jchucomponents.ui.composables.images.rememberJchuZoomState
+import com.jeluchu.jchucomponents.ui.composables.layouts.JchuContentMaxWidth
+import com.jeluchu.jchucomponents.ui.composables.layouts.JchuHorizontalSafeArea
+import com.jeluchu.jchucomponents.ui.composables.layouts.rememberJchuWindowLayout
 import com.jeluchu.jchucomponents.ui.composables.pager.Pager
 import com.jeluchu.jchucomponents.ui.composables.pager.PagerState
 import com.jeluchu.jchucomponents.ui.composables.particles.Particles
@@ -220,6 +223,49 @@ Pager(state = state) {
             Box(narrow().height(130.dp).clip(RoundedCornerShape(12.dp)).background(p.panel)) {
                 JchuScrollableColumn(verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(8.dp)) {
                     repeat(8) { Tile("Row ${it + 1}", p.accent, Modifier.fillMaxWidth()) }
+                }
+            }
+        },
+        Demo(
+            "Layout", "JchuWindowLayout", "Compose", "Size of the window with the Material width and height classes.",
+            """val layout = rememberJchuWindowLayout()
+
+if (layout.useTwoPane) {
+    Row { List(); Detail() }
+} else {
+    List()
+}"""
+        ) {
+            val p = LocalPalette.current
+            val layout = rememberJchuWindowLayout()
+            Column(narrow(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Tile("${layout.width.value.toInt()} x ${layout.height.value.toInt()} dp", p.accent, Modifier.fillMaxWidth())
+                Tile("Width: ${layout.widthClass}", p.accent, Modifier.fillMaxWidth())
+                Tile("Height: ${layout.heightClass}", p.accent, Modifier.fillMaxWidth())
+                Tile(if (layout.useTwoPane) "Two panes" else "One pane", p.accent, Modifier.fillMaxWidth())
+            }
+        },
+        Demo(
+            "Layout", "JchuContentMaxWidth", "Compose", "Centers the content and caps its width on wide windows.",
+            """JchuContentMaxWidth(maxWidth = 640.dp) {
+    Article()
+}"""
+        ) {
+            val p = LocalPalette.current
+            Box(narrow().clip(RoundedCornerShape(12.dp)).background(p.panel).padding(vertical = 8.dp)) {
+                JchuContentMaxWidth(maxWidth = 180.dp) { Tile("180 dp at most", p.accent, Modifier.fillMaxWidth()) }
+            }
+        },
+        Demo(
+            "Layout", "JchuHorizontalSafeArea", "Compose", "Keeps a screen clear of the side cutout and system bars.",
+            """JchuHorizontalSafeArea(color = MaterialTheme.colorScheme.background) {
+    Screen()
+}"""
+        ) {
+            val p = LocalPalette.current
+            Box(narrow().height(90.dp).clip(RoundedCornerShape(12.dp))) {
+                JchuHorizontalSafeArea(color = p.panel, maxContentWidth = 180.dp) {
+                    Tile("Screen", p.accent, Modifier.fillMaxWidth())
                 }
             }
         },

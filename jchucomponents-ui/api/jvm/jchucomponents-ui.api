@@ -422,6 +422,57 @@ public final class com/jeluchu/jchucomponents/ui/composables/images/JchuZoomable
 	public static synthetic fun toggleScale-38CYSgM$default (Lcom/jeluchu/jchucomponents/ui/composables/images/JchuZoomState;FJLandroidx/compose/animation/core/AnimationSpec;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 }
 
+public final class com/jeluchu/jchucomponents/ui/composables/layouts/JchuWindowHeightClass : java/lang/Enum {
+	public static final field Compact Lcom/jeluchu/jchucomponents/ui/composables/layouts/JchuWindowHeightClass;
+	public static final field Expanded Lcom/jeluchu/jchucomponents/ui/composables/layouts/JchuWindowHeightClass;
+	public static final field Medium Lcom/jeluchu/jchucomponents/ui/composables/layouts/JchuWindowHeightClass;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/jeluchu/jchucomponents/ui/composables/layouts/JchuWindowHeightClass;
+	public static fun values ()[Lcom/jeluchu/jchucomponents/ui/composables/layouts/JchuWindowHeightClass;
+}
+
+public final class com/jeluchu/jchucomponents/ui/composables/layouts/JchuWindowLayout {
+	public static final field $stable I
+	public synthetic fun <init> (FFLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-D9Ej5fM ()F
+	public final fun component2-D9Ej5fM ()F
+	public final fun copy-YgX7TsA (FF)Lcom/jeluchu/jchucomponents/ui/composables/layouts/JchuWindowLayout;
+	public static synthetic fun copy-YgX7TsA$default (Lcom/jeluchu/jchucomponents/ui/composables/layouts/JchuWindowLayout;FFILjava/lang/Object;)Lcom/jeluchu/jchucomponents/ui/composables/layouts/JchuWindowLayout;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHeight-D9Ej5fM ()F
+	public final fun getHeightClass ()Lcom/jeluchu/jchucomponents/ui/composables/layouts/JchuWindowHeightClass;
+	public final fun getUseTwoPane ()Z
+	public final fun getWidth-D9Ej5fM ()F
+	public final fun getWidthClass ()Lcom/jeluchu/jchucomponents/ui/composables/layouts/JchuWindowWidthClass;
+	public fun hashCode ()I
+	public final fun isCompactHeight ()Z
+	public final fun isLandscape ()Z
+	public final fun isWide ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/jeluchu/jchucomponents/ui/composables/layouts/JchuWindowLayoutDefaults {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/jeluchu/jchucomponents/ui/composables/layouts/JchuWindowLayoutDefaults;
+	public final fun getContentMaxWidth-D9Ej5fM ()F
+	public final fun getScreenMaxWidth-D9Ej5fM ()F
+}
+
+public final class com/jeluchu/jchucomponents/ui/composables/layouts/JchuWindowLayoutKt {
+	public static final fun JchuContentMaxWidth-uFdPcIQ (Landroidx/compose/ui/Modifier;FLkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+	public static final fun JchuHorizontalSafeArea-YJYuY3k (JLandroidx/compose/ui/Modifier;FLkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+	public static final fun rememberJchuWindowLayout (Landroidx/compose/runtime/Composer;I)Lcom/jeluchu/jchucomponents/ui/composables/layouts/JchuWindowLayout;
+}
+
+public final class com/jeluchu/jchucomponents/ui/composables/layouts/JchuWindowWidthClass : java/lang/Enum {
+	public static final field Compact Lcom/jeluchu/jchucomponents/ui/composables/layouts/JchuWindowWidthClass;
+	public static final field Expanded Lcom/jeluchu/jchucomponents/ui/composables/layouts/JchuWindowWidthClass;
+	public static final field Medium Lcom/jeluchu/jchucomponents/ui/composables/layouts/JchuWindowWidthClass;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/jeluchu/jchucomponents/ui/composables/layouts/JchuWindowWidthClass;
+	public static fun values ()[Lcom/jeluchu/jchucomponents/ui/composables/layouts/JchuWindowWidthClass;
+}
+
 public final class com/jeluchu/jchucomponents/ui/composables/loaders/CircularLoadingKt {
 	public static final fun CircularLoading-iJQMabo (ZJLandroidx/compose/runtime/Composer;II)V
 	public static final fun CircularLoadingPreview (Landroidx/compose/runtime/Composer;I)V
