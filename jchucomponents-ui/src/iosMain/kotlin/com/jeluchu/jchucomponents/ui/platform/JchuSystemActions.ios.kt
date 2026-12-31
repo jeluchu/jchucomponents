@@ -16,6 +16,7 @@ import platform.UIKit.UIActivityViewController
 import platform.UIKit.UIApplication
 import platform.UIKit.UIApplicationOpenNotificationSettingsURLString
 import platform.UIKit.UIApplicationOpenSettingsURLString
+import platform.UIKit.UIDocumentPickerViewController
 import platform.UIKit.UIPasteboard
 import platform.UIKit.UISceneActivationStateForegroundActive
 import platform.UIKit.UIViewController
@@ -51,11 +52,16 @@ private object IosSystemActions : JchuSystemActions {
         text: String?,
         title: String?
     ): Boolean {
-        if (bytes.isEmpty()) return false
-        val file = NSURL.fileURLWithPath(NSTemporaryDirectory() + safeFileName(fileName))
-        val data = bytes.usePinned { NSData.create(bytes = it.addressOf(0), length = bytes.size.convert()) }
-        if (!data.writeToURL(file, atomically = true)) return false
+        val file = temporaryFile(bytes, fileName) ?: return false
         return share(listOfNotNull(file, text))
+    }
+
+    override fun saveFile(bytes: ByteArray, fileName: String, mimeType: String): Boolean {
+        val presenter = topViewController() ?: return false
+        val file = temporaryFile(bytes, fileName) ?: return false
+        val picker = UIDocumentPickerViewController(forExportingURLs = listOf(file), asCopy = true)
+        presenter.presentViewController(picker, animated = true, completion = null)
+        return true
     }
 
     override fun copyToClipboard(text: String): Boolean {
@@ -69,6 +75,13 @@ private object IosSystemActions : JchuSystemActions {
 
     override fun openStorePage(appStoreId: String?): Boolean =
         appStoreId != null && openUrl("https://apps.apple.com/app/id$appStoreId?action=write-review")
+
+    private fun temporaryFile(bytes: ByteArray, fileName: String): NSURL? {
+        if (bytes.isEmpty()) return null
+        val file = NSURL.fileURLWithPath(NSTemporaryDirectory() + safeFileName(fileName))
+        val data = bytes.usePinned { NSData.create(bytes = it.addressOf(0), length = bytes.size.convert()) }
+        return file.takeIf { data.writeToURL(it, atomically = true) }
+    }
 
     private fun share(items: List<Any>): Boolean {
         val presenter = topViewController() ?: return false

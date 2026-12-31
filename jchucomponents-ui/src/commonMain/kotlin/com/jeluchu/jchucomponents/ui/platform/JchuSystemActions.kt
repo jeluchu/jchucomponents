@@ -34,6 +34,12 @@ interface JchuSystemActions {
         title: String? = null
     ): Boolean
 
+    /**
+     * Lets the user keep a file made of [bytes]: they choose where, except on the web, where it goes to the downloads. It
+     * needs no permission. True means that the choice was offered, as the user can still cancel it.
+     */
+    fun saveFile(bytes: ByteArray, fileName: String, mimeType: String): Boolean
+
     fun copyToClipboard(text: String): Boolean
 
     /** Opens the page of this app in the settings of the device. Android and iOS only. */

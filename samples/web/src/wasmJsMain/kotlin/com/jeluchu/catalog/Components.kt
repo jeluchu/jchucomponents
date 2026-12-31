@@ -521,6 +521,8 @@ private val sourceFiles =
         "JchuRemoteScreenContent" to "structures/JchuRemoteScreenContent.kt", "JchuDefaultEmptyContent" to "structures/JchuItemsScaffold.kt",
         "JchuDefaultLoadingContent" to "structures/JchuItemsScaffold.kt", "Pager" to "pager/Pager.kt",
         "SwipeableActionsBox" to "swipe/SwipeableActionsBox.kt", "jchuZoomable" to "images/JchuZoomable.kt",
+        "jchuSkeleton" to "skeleton/JchuSkeletonModifier.kt", "JchuSkeletonStyle" to "skeleton/JchuSkeletonTheme.kt",
+        "JchuSkeletonCard" to "skeleton/JchuSkeletons.kt",
         "MiniPostItemShimmer" to "shimmer/MiniPostItemShimmer.kt", "MovieItemShimmer" to "shimmer/MovieItemShimmer.kt",
         "ShimmerItemBig" to "shimmer/PostItemShimmer.kt", "Particles" to "particles/Particles.kt",
         "PreferenceSwitchWithContainer" to "preferences/PreferenceSwitchWithContainer.kt",

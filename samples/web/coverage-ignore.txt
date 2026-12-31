@@ -4,3 +4,4 @@ isFontScalingEnabled # reads a platform accessibility setting
 JchuNetworkImage # needs a Coil network engine and a remote image; a live demo would depend on third-party hosts
 toJpegBytesOrNull # needs a rendered ImageBitmap and a platform encoder; the captureable demo renders the bitmap
 JchuSystemBarsStyle # styles the system bars of phones; a browser page has none
+bringIntoViewOnFocus # reacts to the on-screen keyboard, which a desktop browser does not open

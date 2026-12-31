@@ -21,8 +21,21 @@
   - `JchuThemeMode`, `JchuThemeModeController` and `LocalJchuThemeModeController` to follow the system or force light or
     dark, and `lerpColorScheme` to animate the change.
   - `JchuBackHandler`: the back button and gestures of every platform.
-  - `JchuSystemActions`: open a web, the mail, the phone, the settings or the store, share text or a file, and copy.
+  - `JchuSystemActions`: open a web, the mail, the phone, the settings or the store, share text or a file, save a
+    file where the user chooses, and copy.
   - `JchuBarGradient` and `JchuEmptyState`.
+- `jchucomponents-ui`: skeletons for the content that is loading.
+  - `Modifier.jchuSkeleton(visible)`: covers the real layout with its same size and fades out to reveal it.
+  - Four styles, `Shimmer`, `Pulse`, `Wave` and `Still`, in step across the whole screen. `LocalJchuSkeletonTheme` sets the
+    style, colors and shape once for the app. They stay still when the device asks to remove animations.
+  - `JchuSkeletonBox`, `JchuSkeletonCircle`, `JchuSkeletonText`, `JchuSkeletonListItem`, `JchuSkeletonCard` and
+    `JchuSkeletonRail`.
+- `jchucomponents-ui`: `Modifier.staggeredEntrance` makes the items of a list appear one after another, and
+  `Modifier.bringIntoViewOnFocus` keeps a whole field, with its label and error, above the keyboard.
+- `jchucomponents-ui`: `addAnimatedImages` plays animated GIF and WebP images in Coil on iOS, desktop and web. Android keeps
+  using `coil-gif`, which the app adds if it wants it.
+- `jchucomponents-ui`: `JchuHiddenImage` hides locked or sensitive images, also below Android 12, where blur does nothing.
+- `jchucomponents-foundation`: `toDecimalString` formats a number with a fixed amount of decimals on every platform.
 - `jchucomponents-foundation`: `Long.isOlderThan(7.days)` and `Long.isBeforeToday()` to know when a cache expires.
 
 ### Changed

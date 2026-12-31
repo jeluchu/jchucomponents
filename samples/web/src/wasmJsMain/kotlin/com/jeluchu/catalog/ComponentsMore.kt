@@ -2,6 +2,26 @@
 
 package com.jeluchu.catalog
 
+import com.jeluchu.jchucomponents.ui.platform.rememberJchuSystemActions
+import com.jeluchu.jchucomponents.ui.composables.images.addAnimatedImages
+import com.jeluchu.jchucomponents.ui.composables.images.JchuHiddenImage
+import kotlin.io.encoding.Base64
+import coil3.compose.LocalPlatformContext
+import coil3.compose.AsyncImage
+import coil3.ImageLoader
+import androidx.compose.foundation.layout.FlowRow
+import com.jeluchu.jchucomponents.ui.composables.skeleton.jchuSkeleton
+import com.jeluchu.jchucomponents.ui.composables.skeleton.LocalJchuSkeletonTheme
+import com.jeluchu.jchucomponents.ui.composables.skeleton.JchuSkeletonTheme
+import com.jeluchu.jchucomponents.ui.composables.skeleton.JchuSkeletonText
+import com.jeluchu.jchucomponents.ui.composables.skeleton.JchuSkeletonStyle
+import com.jeluchu.jchucomponents.ui.composables.skeleton.JchuSkeletonRail
+import com.jeluchu.jchucomponents.ui.composables.skeleton.JchuSkeletonListItem
+import com.jeluchu.jchucomponents.ui.composables.skeleton.JchuSkeletonCircle
+import com.jeluchu.jchucomponents.ui.composables.skeleton.JchuSkeletonCard
+import com.jeluchu.jchucomponents.ui.composables.skeleton.JchuSkeletonBox
+import com.jeluchu.jchucomponents.ui.extensions.modifier.staggeredEntrance
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
@@ -367,6 +387,103 @@ Box(Modifier.jchuZoomable(zoomState)) {
             JchuDefaultLoadingContent()
         },
         Demo(
+            "States", "jchuSkeleton", "Compose", "Covers the real layout while it loads, with the same size, and fades out to reveal it.",
+            """Text(
+    text = user?.name ?: "Name Surname",
+    modifier = Modifier.jchuSkeleton(visible = user == null)
+)"""
+        ) {
+            val p = LocalPalette.current
+            var loading by remember { mutableStateOf(true) }
+            val theme = JchuSkeletonTheme(color = p.line)
+            Column(narrow(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text("Jeluchu", color = p.fg, modifier = Modifier.jchuSkeleton(loading, theme))
+                Text("Compose Multiplatform components", color = p.fg, modifier = Modifier.jchuSkeleton(loading, theme))
+                Pill(if (loading) "Load" else "Reset", !loading, { loading = !loading })
+            }
+        },
+        Demo(
+            "States", "JchuSkeletonStyle", "Compose", "Shimmer, Pulse, Wave or Still. Set it once for the app in LocalJchuSkeletonTheme.",
+            """CompositionLocalProvider(
+    LocalJchuSkeletonTheme provides JchuSkeletonTheme(style = JchuSkeletonStyle.Wave())
+) {
+    JchuSkeletonListItem()
+}"""
+        ) {
+            val styles =
+                listOf("Shimmer" to JchuSkeletonStyle.Shimmer(), "Pulse" to JchuSkeletonStyle.Pulse(), "Wave" to JchuSkeletonStyle.Wave(), "Still" to JchuSkeletonStyle.Still)
+            var selected by remember { mutableStateOf(0) }
+            Column(narrow()) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    styles.forEachIndexed { i, (name, _) -> Pill(name, selected == i, { selected = i }) }
+                }
+                SkeletonStage(styles[selected].second) { repeat(3) { JchuSkeletonListItem() } }
+            }
+        },
+        Demo(
+            "States", "JchuSkeletonCard", "Compose", "Ready-made shapes: box, circle, text, list item, card and rail.",
+            """JchuSkeletonCard(aspectRatio = 16f / 9f, lines = 2)
+
+JchuSkeletonRail(count = 8, itemWidth = 120.dp)"""
+        ) {
+            SkeletonStage {
+                Column(narrow(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        JchuSkeletonCircle()
+                        JchuSkeletonText(lines = 2)
+                    }
+                    JchuSkeletonCard()
+                    JchuSkeletonRail(itemWidth = 90.dp)
+                    JchuSkeletonBox(Modifier.fillMaxWidth().height(40.dp))
+                }
+            }
+        },
+        Demo(
+            "Effects", "staggeredEntrance", "Compose", "Each row fades in and rises after the previous one, only the first time.",
+            """itemsIndexed(items, key = { _, it -> it.id }) { index, item ->
+    ItemRow(item, Modifier.staggeredEntrance(index, key = item.id))
+}"""
+        ) {
+            val p = LocalPalette.current
+            var round by remember { mutableStateOf(0) }
+            Column(narrow(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Pill("Replay", false, { round++ })
+                repeat(4) { i -> Text("Row ${i + 1}", color = p.fg, modifier = Modifier.staggeredEntrance(i, key = "$round-$i")) }
+            }
+        },
+        Demo(
+            "Graphics", "addAnimatedImages", "Compose", "Plays animated GIF and WebP images on iOS, desktop and web.",
+            """ImageLoader.Builder(context)
+    .components { addAnimatedImages() }
+    .build()"""
+        ) {
+            val context = LocalPlatformContext.current
+            val loader = remember { ImageLoader.Builder(context).components { addAnimatedImages() }.build() }
+            AsyncImage(model = remember { Base64.decode(SampleGif) }, contentDescription = null, imageLoader = loader, modifier = Modifier.size(96.dp))
+        },
+        Demo(
+            "Graphics", "JchuHiddenImage", "Compose", "Hides locked or sensitive images, also where the device cannot blur.",
+            """JchuHiddenImage(
+    model = url,
+    isHidden = !isUnlocked
+)"""
+        ) {
+            var hidden by remember { mutableStateOf(true) }
+            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                JchuHiddenImage(model = remember { Base64.decode(SampleGif) }, isHidden = hidden, modifier = Modifier.size(96.dp), blurRadius = 12.dp)
+                Pill(if (hidden) "Show" else "Hide", !hidden, { hidden = !hidden })
+            }
+        },
+        Demo(
+            "Graphics", "saveFile", "Compose", "rememberJchuSystemActions() also opens links, shares, copies and lets the user keep a file.",
+            """val actions = rememberJchuSystemActions()
+
+actions.saveFile(bytes, "report.pdf", "application/pdf")"""
+        ) {
+            val actions = rememberJchuSystemActions()
+            Pill("Save a GIF", false, { actions.saveFile(Base64.decode(SampleGif), "sample.gif", "image/gif") })
+        },
+        Demo(
             "States", "ShimmerItemBig", "Compose", "Animated placeholder for a large list item.",
             """val transition = rememberInfiniteTransition()
 val anim by transition.animateFloat(0f, 1000f, infiniteRepeatable(tween(1200)))
@@ -507,3 +624,33 @@ ShimmerItemBig(
 @Composable
 private fun shimmerAnim(): androidx.compose.runtime.State<Float> =
     rememberInfiniteTransition().animateFloat(0f, 1000f, infiniteRepeatable(tween(1200)))
+
+@Composable
+private fun SkeletonStage(style: JchuSkeletonStyle = JchuSkeletonStyle.Shimmer(), content: @Composable () -> Unit) {
+    val p = LocalPalette.current
+    CompositionLocalProvider(
+        LocalJchuSkeletonTheme provides JchuSkeletonTheme(style = style, color = p.line),
+        content = content
+    )
+}
+
+private const val SampleGif =
+    "R0lGODlhMAAwAPf/MSEkLL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/I" +
+        "kL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/I" +
+        "kL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/I" +
+        "kL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/I" +
+        "kL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/I" +
+        "kL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/I" +
+        "kL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/I" +
+        "kL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/I" +
+        "kL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkL/IkAD/ACH/C05FVFNDQVBFMi4wAwEAAAAh+QQEDQAfACwA" +
+        "AAAAMAAwAAAIawABCBxIsKDBgwgTKlzIsKHDhxAjSpxIsaLFixgzatzIsaPHjyBDihxJsqTJkyhTlgzAsqVLliRfygwQc6bLmjZhjszZEmdOnzaBzhQqk+hL" +
+        "ozd38qSpsqnTp1CjSp1KtarVq1izat3K9WFAACH5BAUMAP8ALBwAEgASABYAAAhTAP8JHAigoMGDBQcSRMhQoUCGDR1CROjw38SDFS8azKgRAEeNHy+GnBig" +
+        "pMmRAEyelIhQpcuVCl++rCjTJc2aMAfizClwZ8mbO4HiFFqTqMyKAQEAIfkEBQ0A/wAsEgAcABYAEgAACFMA/wkcSBCAwYMIDRJc+C+hQwAMCz5EGHHgRIoV" +
+        "G15UmHGjwQAgQ4oUuFGkyQAkL54cqXHiypApXb5E2fLhTJolb9KsqHNnxJ4Z/wHNOJSnzqABAQAh+QQFDAD/ACwGABwAGAASAAAIUAADCBxIUOC/gwgTHizI" +
+        "MIDCh/8aFoSoUCJBigktDsSIUKNBjhE9AhhJsuRIjwFMqgSAcqXJli5JwozJUiRNACD/3cQJcmdOnz1v/hQalGZAACH5BAUNAP8ALAIAEgAQABYAAAhSAAMI" +
+        "HEhQ4L+D/woqDIAw4UKCDR9CRChxYMSKDClivFiRo0SPDz02bAigJICJI/+ZBEBypcuSLV+ujCkTJsKaM2/itHlwJ0+VPmnWFCqT6MuAAAAh+QQFDAD/ACwC" +
+        "AAYAEAAYAAAIUwD/CfwXoKDBgwUHEkTIUCHDhgMfInQo0SDFigEuVtQokeNDjxAFYkwYcSSAkyhTnlSosiUAli5Twoy5ciBNlDNp5oy502XPlj9VBpVp8+bL" +
+        "gQEBACH5BAUNAP8ALAYAAgAWABAAAAhQAP8JHEgwgMGDCA0SXPgvocMADAs+RBhx4ESEADJq3CjwYoCNIAF0vBiSY0OSJTOOnJhS5UmWLVc+bCny5cyYNh3S" +
+        "dFlxZ82eOysK9Cn0X0AAIfkEBQ0A/wAsEAACABgAEAAACEsAAQgcSFDgv4MIEx4syBCAwof/GhaEqFAiQYoJLQ4MwLGjR44aBX4cGSAkAJIfTaL0qHIlyJAu" +
+        "X2qMWRJmTIwIaeI8qHNnT5w0AwIAOw=="

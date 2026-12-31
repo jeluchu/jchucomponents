@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.jeluchu.jchucomponents.foundation.extensions.milliSecondsToTimer
 import com.jeluchu.jchucomponents.foundation.extensions.thousandsFormat
+import com.jeluchu.jchucomponents.foundation.extensions.toDecimalString
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -133,6 +134,7 @@ private fun NumbersCard() {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Result("milliSecondsToTimer", n.milliSecondsToTimer(), Modifier.weight(1f))
             Result("thousandsFormat", n.thousandsFormat(), Modifier.weight(1f))
+            Result("toDecimalString", (n / 7.0).toDecimalString(), Modifier.weight(1f))
         }
         CodeBlock("$n.milliSecondsToTimer()  // \"${n.milliSecondsToTimer()}\"\n$n.thousandsFormat()        // \"${n.thousandsFormat()}\"")
     }

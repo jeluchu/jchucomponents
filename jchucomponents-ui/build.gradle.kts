@@ -1,3 +1,4 @@
+import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 
 plugins {
@@ -56,6 +57,18 @@ kotlin {
     }
     iosArm64()
     iosSimulatorArm64()
+
+    // Every target but Android draws with Skia.
+    @OptIn(ExperimentalKotlinGradlePluginApi::class)
+    applyDefaultHierarchyTemplate {
+        common {
+            group("skiko") {
+                withJvm()
+                withWasmJs()
+                group("ios") { withIos() }
+            }
+        }
+    }
 
     sourceSets {
         commonMain.dependencies {

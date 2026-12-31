@@ -121,6 +121,10 @@ public final class com/jeluchu/jchucomponents/foundation/extensions/NumberFormat
 	public static final fun milliSecondsToTimer (I)Ljava/lang/String;
 	public static final fun roundUpToNearestTen (Ljava/lang/Integer;)I
 	public static final fun thousandsFormat (I)Ljava/lang/String;
+	public static final fun toDecimalString (DIC)Ljava/lang/String;
+	public static final fun toDecimalString (FIC)Ljava/lang/String;
+	public static synthetic fun toDecimalString$default (DICILjava/lang/Object;)Ljava/lang/String;
+	public static synthetic fun toDecimalString$default (FICILjava/lang/Object;)Ljava/lang/String;
 }
 
 public final class com/jeluchu/jchucomponents/foundation/extensions/StringExtensionsKt {

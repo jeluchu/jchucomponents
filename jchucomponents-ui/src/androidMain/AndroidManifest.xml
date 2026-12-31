@@ -12,5 +12,10 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/jchu_share_file_paths" />
         </provider>
+        <activity
+            android:name="com.jeluchu.jchucomponents.ui.platform.JchuSaveFileActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
     </application>
 </manifest>

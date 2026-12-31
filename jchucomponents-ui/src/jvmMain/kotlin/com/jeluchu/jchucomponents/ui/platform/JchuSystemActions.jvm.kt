@@ -3,6 +3,8 @@ package com.jeluchu.jchucomponents.ui.platform
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import java.awt.Desktop
+import java.awt.FileDialog
+import java.awt.Frame
 import java.awt.Toolkit
 import java.awt.datatransfer.StringSelection
 import java.net.URI
@@ -30,6 +32,14 @@ private object DesktopSystemActions : JchuSystemActions {
         text: String?,
         title: String?
     ): Boolean = false
+
+    override fun saveFile(bytes: ByteArray, fileName: String, mimeType: String): Boolean =
+        runCatching {
+            val dialog = FileDialog(null as Frame?, "", FileDialog.SAVE)
+            dialog.file = safeFileName(fileName)
+            dialog.isVisible = true
+            dialog.files.firstOrNull()?.writeBytes(bytes)
+        }.isSuccess
 
     override fun copyToClipboard(text: String): Boolean =
         runCatching { Toolkit.getDefaultToolkit().systemClipboard.setContents(StringSelection(text), null) }.isSuccess

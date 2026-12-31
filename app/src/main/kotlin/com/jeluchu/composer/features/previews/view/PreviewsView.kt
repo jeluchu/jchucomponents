@@ -46,6 +46,8 @@ import com.jeluchu.jchucomponents.ui.composables.preferences.JchuSwitchPreferenc
 import com.jeluchu.jchucomponents.ui.composables.preferences.JchuSwitchPreferenceColors
 import com.jeluchu.jchucomponents.ui.composables.shimmer.MiniPostItemShimmer
 import com.jeluchu.jchucomponents.ui.composables.shimmer.MovieItemShimmer
+import com.jeluchu.jchucomponents.ui.composables.skeleton.JchuSkeletonCard
+import com.jeluchu.jchucomponents.ui.composables.skeleton.JchuSkeletonListItem
 import com.jeluchu.jchucomponents.ui.composables.snackbar.SnackbarCustomized
 import com.jeluchu.jchucomponents.ui.composables.tabs.ChipTab
 import com.jeluchu.jchucomponents.ui.composables.tabs.ScrollableChipTabRow
@@ -197,6 +199,11 @@ private fun PreviewsCatalog(onBack: () -> Unit) {
                     )
                 }
             }
+        }
+
+        CatalogSection("Skeleton") {
+            JchuSkeletonListItem()
+            JchuSkeletonCard()
         }
 
         CatalogSection("Snackbar") {

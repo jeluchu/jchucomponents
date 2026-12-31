@@ -69,6 +69,15 @@ private class AndroidSystemActions(
         return start(Intent.createChooser(send, title).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))
     }
 
+    override fun saveFile(bytes: ByteArray, fileName: String, mimeType: String): Boolean {
+        val file =
+            runCatching {
+                val folder = File(context.cacheDir, SAVE_FOLDER).apply { mkdirs() }
+                File.createTempFile("save", null, folder).apply { writeBytes(bytes) }
+            }.getOrNull() ?: return false
+        return start(JchuSaveFileActivity.intent(context, file, safeFileName(fileName), mimeType)).also { if (!it) file.delete() }
+    }
+
     override fun copyToClipboard(text: String): Boolean =
         runCatching {
             val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
@@ -99,3 +108,4 @@ private class AndroidSystemActions(
 }
 
 private const val SHARE_FOLDER = "jchu-share"
+private const val SAVE_FOLDER = "jchu-save"

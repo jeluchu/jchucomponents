@@ -2,6 +2,7 @@ package com.jeluchu.jchucomponents.foundation.extensions
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
@@ -54,5 +55,27 @@ class NumberFormatExtensionsTest {
         assertTrue((-1.5).isNegative())
         assertTrue(0L.isNegativeOrZero())
         assertFalse(2f.isNegative())
+    }
+
+    @Test
+    fun toDecimalStringRoundsAndFills() {
+        assertEquals("3.14", 3.14159.toDecimalString())
+        assertEquals("2.00", 2.0.toDecimalString())
+        assertEquals("0.13", 0.125.toDecimalString())
+        assertEquals("-0.13", (-0.125).toDecimalString())
+        assertEquals("10.0", 9.96.toDecimalString(1))
+        assertEquals("3", 2.5.toDecimalString(0))
+        assertEquals("0.05", 0.05f.toDecimalString())
+        assertEquals("19,99", 19.99.toDecimalString(separator = ','))
+    }
+
+    @Test
+    fun toDecimalStringCopesWithTheEdges() {
+        assertEquals("0.00", (-0.001).toDecimalString())
+        assertEquals("NaN", Double.NaN.toDecimalString())
+        assertEquals("123456789012.35", 123_456_789_012.345678.toDecimalString())
+        assertEquals("9007199254740991.000000000", 9_007_199_254_740_991.0.toDecimalString(9))
+        assertEquals(1e300.toString(), 1e300.toDecimalString())
+        assertFailsWith<IllegalArgumentException> { 1.0.toDecimalString(-1) }
     }
 }
